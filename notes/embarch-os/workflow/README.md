@@ -10,7 +10,7 @@ How every aspect of EmbArchOS gets explored and decided. **The process is the ow
 | [map.md](map.md) | The coverage tree: every note's Open items and every leaf, with its state. **Generated** |
 | [queue.md](queue.md) | Every card not yet decided, in dependency order, ready ones first. **Generated** |
 | [build.py](build.py) | Writes `map.md` and `queue.md` from the tree; `--check` fails when either is stale |
-| `research-pass.js` | The research lane, run by path. **Not yet written**: the runner is still open (below) |
+| [research-pass.js](research-pass.js) | The research lane as a Workflow script, run by path with one or two folder names |
 | `passes/<date>-<folder>/` | One pass's working files: the explorer's question list and the two advocates' briefs |
 
 ## The research lane
@@ -21,7 +21,13 @@ A pass takes **one or two folders** and runs **four agents per folder**, so a tw
 2. **Innovative advocate** and **buildable advocate**, in parallel. Each reads every leaf of the folder and argues every question: the first for the most innovative design, the second for the most buildable one. Either may add an option the explorer missed. Each writes its brief to the pass folder and rates every option on its own scale.
 3. **Judge.** Reads the leaves and both briefs, and writes one `card.md` per leaf from [card-template.md](card-template.md): 2–4 options, both cases, both ratings, a recommendation, and what the card depends on and unblocks. In each numbered note it replaces a carded Open item's text with a link to the card, so the map can tell carded from unexplored. It never decides: every card leaves the judge as `draft`.
 
+The judges run one at a time, because each edits shared files ([01-interview.md](../01-interview.md), `map.md`, `queue.md`) and checks its cards against the cards the other judge wrote. A card's Depends on and Unblocks name only leaves that already have a card; a dependency on an uncarded leaf goes in the card's Open list until that leaf is carded.
+
+**Running a pass.** The owner asks for it by folder name. The session calls the Workflow tool with `scriptPath` set to this folder's `research-pass.js` and `args` set to the folders, e.g. `["bench-box", "boot-image"]`, and watches each pass folder's `progress.log`. **Workflows are the owner's choice of runner (2026-11-29)**: on a login where they are off, the owner switches Dynamic workflows on in `/config`. The script writes only under `notes/embarch-os/` and never commits.
+
 After a pass, in the owner's session: run `python3 workflow/build.py`, run the gate, commit, push.
+
+**The keystone questions the notes already held were argued first (owner, 2026-11-29)**: both advocates argued them and a judge wrote their cards before the owner saw them, as [the keystone pass](passes/2026-11-29-keystones/questions.md), with plain agents rather than this script.
 
 ## The decision lane
 
@@ -45,7 +51,6 @@ A folder is **done** when every Open item in every note it holds is either carde
 
 ## Open
 
-1. **The runner.** The owner chose a saved Workflow script run by path, but the session that wrote these files has no Workflow tool, and neither does a `claude -p` run (checked 2026-11-29). Where a pass starts from is open until that is understood.
-2. Whether the keystone questions already in the notes are argued by the two advocates before the owner answers them, or asked as they stand.
-3. Whether a decided card that a later card contradicts reopens automatically, or waits for the owner.
-4. Whether the advocates' briefs stay in `passes/` after their cards are decided, or are deleted then.
+1. Whether a decided card that a later card contradicts reopens automatically, or waits for the owner.
+2. Whether the advocates' briefs stay in `passes/` after their cards are decided, or are deleted then.
+3. Whether a two-folder pass of eight agents runs on a login whose workflow size guideline is "small", under five agents, or each pass there takes one folder.
