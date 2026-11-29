@@ -35,8 +35,8 @@ Options A, C and D all keep the Linux kernel, so they differ in what sits above 
 
 ## Open
 
-1. Which option, or whether the first proof uses one and the design another.
+1. Carded → [kernel/family](family/card.md), [kernel/base](base/card.md): Which option, or whether the first proof uses one and the design another.
 2. Whether "the agent never sees the kernel" holds, or some kernel concept (a process, a signal, a file descriptor) leaks into what the agent reads.
-3. Whether the suite running unchanged rules out option B for good, or only for now.
+3. Whether the suite running unchanged rules out option B for good, or only for now. → see [kernel/family](family/card.md)
 4. Whether the base is the same on both roles.
 5. Whether a real-time core for pin timing is worth having.

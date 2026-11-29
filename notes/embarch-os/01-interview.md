@@ -65,13 +65,26 @@ Asked after the first notes were written, 2026-11-29.
 | Where the notes live | **`notes/embarch-os/`**, renamed from `notes/embarchos/` | — |
 | Web lookups | **Facts yes, prior art no.** Hardware and tool feasibility facts may be looked up and cited; nothing about other agent operating systems is used as a reason | — |
 
+## Round 7: the pass, the order, the runner
+
+Asked while the [workflow/](workflow/README.md) files were written, 2026-11-29.
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| The shape of a research pass | **Explore, argue, judge: four agents per folder.** An explorer, then an innovative and a buildable advocate in parallel, then a judge. Two folders per pass is eight agents, under the cap of ten | — |
+| Where cards live | **In their leaf folders**, as `<folder>/<leaf>/card.md` beside the leaf's `README.md`; [workflow/queue.md](workflow/queue.md) is generated | — |
+| The keystone questions the notes already hold | **Argued first.** Both advocates argue them and a judge writes the cards before the owner sees them; those agents run as plain agents, not as a workflow script → [the keystone pass](workflow/passes/2026-11-29-keystones/questions.md) | — |
+| What is settled first | **The kernel: Linux, or a kernel built for EmbArchOS such as a Rust microkernel.** The base splits in two: `kernel/family` is asked first, and `kernel/base`, which shape of the base, is asked last | — |
+| What runs a pass | **Workflows, switched on.** The owner turns Dynamic workflows on in `/config` on a login where they are off | — |
+| When a pass runs | **Only when the owner asks for it.** No pass runs unasked | — |
+
 ## Open
 
 The questions the owner kept open, each owned by a folder:
 
-1. What EmbArchOS boots on → [kernel/01-base-options.md](kernel/01-base-options.md).
-2. The unit of work → [processes/01-unit-of-work.md](processes/01-unit-of-work.md).
-3. How the agent sees the OS's state → [shell/01-agent-view.md](shell/01-agent-view.md).
-4. What the remote pipeline carries → [network/03-what-crosses.md](network/03-what-crosses.md).
-5. What the box agent remembers → [filesystem/02-memory.md](filesystem/02-memory.md).
-6. How the engineer reaches a box with no screen → [ui/01-human-surface.md](ui/01-human-surface.md).
+1. Carded → [kernel/family](kernel/family/card.md), [kernel/base](kernel/base/card.md): What EmbArchOS boots on → [kernel/01-base-options.md](kernel/01-base-options.md).
+2. Carded → [processes/unit](processes/unit/card.md): The unit of work → [processes/01-unit-of-work.md](processes/01-unit-of-work.md).
+3. Carded → [shell/view](shell/view/card.md): How the agent sees the OS's state → [shell/01-agent-view.md](shell/01-agent-view.md).
+4. Carded → [network/crosses](network/crosses/card.md): What the remote pipeline carries → [network/03-what-crosses.md](network/03-what-crosses.md).
+5. Carded → [filesystem/memory](filesystem/memory/card.md): What the box agent remembers → [filesystem/02-memory.md](filesystem/02-memory.md).
+6. Carded → [ui/surface](ui/surface/card.md): How the engineer reaches a box with no screen → [ui/01-human-surface.md](ui/01-human-surface.md).

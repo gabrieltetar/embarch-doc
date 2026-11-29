@@ -44,7 +44,7 @@ Not designed yet: the box comes first (owner, round 4). The workstation has no p
 
 ## Open
 
-1. Option A, B, C or D.
+1. Carded → [drivers/pins](pins/card.md): Option A, B, C or D.
 2. Whether Core's instrument declaration can name a port that is not USB (decides option A).
 3. Which acts the pins carry first: reset and boot lines only, or general reads and writes as well.
 4. Whether pin reads become a study stream with timestamps, beside the [outpost](../../../embarch-outpost/spec.md) trace.

@@ -42,7 +42,7 @@ Not designed yet: the box comes first (owner, [round 4](../01-interview.md#round
 
 ## Open
 
-1. The unit of work: tasks over sessions, agent sessions, or classic processes.
+1. Carded → [processes/unit](unit/card.md): The unit of work: tasks over sessions, agent sessions, or classic processes.
 2. Whether the box agent may start work of its own, with no one submitting it, for example re-running a plan overnight.
 3. What "done" means for a unit, and who decides it: the plan's verdict, the agent, or the person.
 4. Whether two units may run at once on one box, given one bench.

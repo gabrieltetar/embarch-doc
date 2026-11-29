@@ -45,7 +45,7 @@ On a conventional computer the agent runs as the engineer's user, and permission
 
 ## Open
 
-1. Root of what: the whole box, or a sandbox on it. Resolve the tension above.
+1. Carded → [permissions/root](permissions/root/card.md): Root of what: the whole box, or a sandbox on it. Resolve the tension above.
 2. When a snapshot is taken.
 3. Exactly what survives a rollback.
 4. Whether fetching from the internet is a consequence, and whether spending tokens is.

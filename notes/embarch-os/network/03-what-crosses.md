@@ -51,7 +51,7 @@ Not designed yet: the box comes first ([round 4](../01-interview.md#round-4-the-
 
 ## Open
 
-1. A, B, C, or a combination.
+1. Carded → [network/crosses](crosses/card.md): A, B, C, or a combination.
 2. If A: who defines the request types, and whether they are Core's routes renamed or a new vocabulary.
 3. If B: what stops a shell from reaching the hardware without an approval.
 4. If C: where the box agent's tasks and reports travel.

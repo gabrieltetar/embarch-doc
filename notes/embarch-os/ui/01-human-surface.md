@@ -46,7 +46,7 @@ Not designed yet: the box comes first ([round 4](../01-interview.md#round-4-the-
 
 ## Open
 
-1. Which candidate, or which combination.
+1. Carded → [ui/surface](surface/card.md): Which candidate, or which combination.
 2. Whether chat with the box's agent lives in `embarch-ui` (a new tab), in `embarch-chat`, or in a new surface.
 3. Whether a phone gets the full surface or only approvals and status.
 4. How the remote dev host is reconciled with "the box does not host development", if it is kept at all.

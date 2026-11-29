@@ -39,7 +39,7 @@ Not designed yet: the box comes first (owner, round 4). The workstation agent se
 
 ## Open
 
-1. Which option: A, B, C or a combination.
+1. Carded → [shell/view](view/card.md): Which option: A, B, C or a combination.
 2. Whose view it is: the OS's own model, or Core's `GET /status` extended. The second keeps one source of hardware truth but changes the suite, which round 2 said runs unchanged.
 3. How the agent learns the view, and what that costs per session in prompt tokens.
 4. Whether writes go through the same view (a file write that flashes) or only through tools. The [consequence model](../permissions/01-consequences.md) gets harder to enforce when a write can be a consequence.

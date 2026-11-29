@@ -46,7 +46,7 @@ K1, K7 and K8 decide most of the question: they are the needs a Linux userland m
 ## Open
 
 1. Whether K1–K10 is the full list, and which are must-haves for the first proof.
-2. How K6 is met: what "root" means for the agent when Core must stay protected.
+2. How K6 is met: what "root" means for the agent when Core must stay protected. → see [permissions/root](../permissions/root/card.md)
 3. The boot-time target for K9.
 4. The timestamp precision for K4, and whether the base can meet it without a real-time core.
 5. Whether K7 rules out a processor family for the box ([bench-box/02-hardware.md](../bench-box/02-hardware.md)).

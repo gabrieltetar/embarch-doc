@@ -40,7 +40,7 @@ Not designed yet: the box comes first (owner, [round 4](../01-interview.md#round
 
 ## Open
 
-1. Which option: a bench journal, agent memory files, or both linked.
+1. Carded → [filesystem/memory](memory/card.md): Which option: a bench journal, agent memory files, or both linked.
 2. Whether the journal, if there is one, is also the evidence store, or a separate record.
 3. Who may edit or delete memory: the agent, the person, nobody.
 4. Whether memory is per bench, per project, per board, or all three.
