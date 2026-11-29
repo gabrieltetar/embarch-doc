@@ -1,0 +1,51 @@
+# bench-box: its role
+
+**Status:** draft, 2026-11-29.
+
+What the bench box is for, what it does without being asked, and what it never does. The box is one of EmbArchOS's two roles; the other is the [workstation](../workstation/01-role.md). The two run the same OS ([11-idea-one-os-two-roles.md](../11-idea-one-os-two-roles.md)).
+
+## Decided
+
+- **The box runs tests and owns the bench; it does not host the engineer's development** (owner, [round 3's fork and round 4](../01-interview.md#round-4-the-fork)).
+- **It builds firmware itself, from a commit**, so every result traces back to source ([round 4](../01-interview.md#round-4-the-fork), [16-idea-builds-from-a-commit.md](../16-idea-builds-from-a-commit.md)).
+- **It has its own LLM agent**, reasoning on a cloud model. The agent takes tasks, runs tests, sorts failures and reports; the engineer's agent hands it work agent-to-agent ([round 4](../01-interview.md#round-4-the-fork), [17-idea-agent-to-agent.md](../17-idea-agent-to-agent.md)).
+- **When the internet drops, planned tests keep running and reasoning waits** ([round 5](../01-interview.md#round-5-the-box-on-its-own), [13-idea-plans-run-reasoning-waits.md](../13-idea-plans-run-reasoning-waits.md)).
+- **The box is disposable**: its agent is root and the box rolls back to a snapshot; only acts with consequences ask ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
+- **Its own pins are wired to the DUT** ([round 5](../01-interview.md#round-5-the-box-on-its-own), [03-instrument-pins.md](03-instrument-pins.md)).
+- **The existing suite runs on it unchanged**: Core, the API and the rest install as they would on any host ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)).
+- **It is the owner's bench first**, one engineer, one Core, one machine ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience), [goals](../../goals/00-goals.md#built-for)).
+
+## What the box does
+
+**Recommended**, assembled from the decisions above:
+
+1. **Receives work**: a commit and what to run against it, from the engineer or the engineer's agent.
+2. **Builds** the firmware at that commit with toolchains it holds.
+3. **Flashes and runs** through Core, which owns the probes and serial ports ([embarch-core/spec.md](../../../embarch-core/spec.md) §1).
+4. **Drives and reads the DUT's lines** with its own pins.
+5. **Sorts what happened**: a pass, a known failure, a new failure, a bench fault. This step needs the model; the rest does not.
+6. **Reports** through the remote pipeline and keeps the record.
+
+## What the box never does
+
+**Recommended**:
+
+- **Hosts the engineer's editing.** The source on the box is a checkout at a commit, not a working tree someone types into.
+- **Pushes, sends or publishes without asking.** These are consequences ([permissions/01-consequences.md](../permissions/01-consequences.md)).
+- **Serves a general shell to the network.** Reaching the box is the pipeline's job, and what crosses it is still open ([network/03-what-crosses.md](../network/03-what-crosses.md)).
+
+## Ideas
+
+- **The box keeps testing while the engineer is away**: nightly runs of the last commit on the main branch, with a short report waiting in the morning (recommended).
+- **A failing test triggers a bisect on the box**: the agent builds earlier commits until it finds the first failing one, all without the engineer (recommended; it needs builds on the box, which are decided).
+- **The box tells a bench fault from a firmware fault** before reporting: a probe that does not answer, a loose wire read through its own pins (inference: depends on what the pins can sense).
+- **One box per bench**, with the box's name being the bench's name (recommended; matches the owner's bench first).
+
+## Open
+
+1. Whether the box takes work only from the engineer's agent, or also directly from the engineer.
+2. Whether it may start work on its own (a nightly run, a bisect), or only on a request.
+3. What "sorting a failure" means concretely, and what it may conclude without the model.
+4. Whether the box ever edits source, for example to try a one-line fix during a bisect.
+5. How many DUTs one box serves: one, or several on the same bench.
+6. Whether the box needs to know the engineer's project layout (EmbArch's `embarch/embarch.toml`), or only a commit and a test plan.

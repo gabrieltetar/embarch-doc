@@ -1,0 +1,66 @@
+# EmbArchOS: the interview
+
+**Status:** draft, 2026-11-29.
+
+The owner's answers from the first interview, 2026-11-29, in the order they were given. **Every answer here is the owner's.** A recommendation the owner did not take is recorded beside the answer, because the folder that holds it may want it back. Where an answer was "keep open", the folder that owns the question lists it under Open.
+
+## Round 1: method, scope, layout, model
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| How to research | **Derive the parts from what an LLM agent needs, then cross-check against a classic OS's parts.** No prior-art survey: "LLMs are a new area", so prior art is neither researched nor trusted | — |
+| What "OS" means | **An LLM-native OS**: the agent is the main user; processes, files, permissions and the human surface are redesigned around an agent's context window and tool calls | — |
+| Physical layout | **One small box** (refined in round 4 into two roles) | A bench-distributed layout, nodes at each instrument |
+| Where the model runs | **Cloud only**: the OS is the hands and the memory; reasoning is a remote model | Hybrid: a small local model for watching and safety |
+
+## Round 2: base, suite, unit of work, builds
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| What it boots on | **Open** → [kernel/](kernel/README.md) | Linux kernel, new userland |
+| The existing suite | **Runs on it unchanged.** EmbArchOS is a better host; the suite installs like any other software and keeps its own boundaries | The suite becomes the OS's own services |
+| The unit of work | **Open** → [processes/](processes/README.md) | Tasks over sessions: tokens, context and bench time scheduled like CPU and memory |
+| Where builds run | **On the box** (confirmed in round 4) | — |
+
+## Round 3: human view, agent view, trust, audience
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| How the engineer reaches a headless box | **Answered with a fork, not a pick** (below) → [ui/](ui/README.md), [network/](network/README.md) | A browser surface, chat-first |
+| How the agent sees the OS's state | **Open** → [shell/](shell/README.md) | One self-describing state with a change feed |
+| What the agent may do unasked | **Disposable box**: the agent is root on the box, the OS can roll the box back to a snapshot, and only acts with real consequences ask first — touching hardware, pushing, sending, publishing. **Permissions follow consequences, not files** | — |
+| Who it is for | **The owner's own bench first**, inside EmbArch's boundary of one engineer, one Core, one machine | — |
+
+**The fork, in the owner's words (paraphrased):** EmbArch hardware could be **(1) a simple box that runs tests and does not host the firmware engineer's development**, or **(2) a normal computer**. If it is the simple box, it needs remote control, and **EmbArchOS could own a safe remote pipeline for that: on the LAN first, over the internet after.**
+
+## Round 4: the fork
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| Which hardware | **Both roles of one OS, the bench box first.** The bench box runs tests and owns the probes; the workstation is the normal computer the engineer develops on; the remote pipeline joins them | — |
+| An agent on the box | **Yes: the box has its own agent**, reasoning on the cloud model. It takes tasks, runs tests, sorts failures, reports; the engineer's agent hands it work agent-to-agent | — |
+| What the pipeline carries | **Open**, "later on we'll have a better idea" → [network/03-what-crosses.md](network/03-what-crosses.md) | Intents and evidence, no remote shell |
+| Builds, given a box that does not host development | **The box builds from a commit**, so every test result traces back to source; this sizes the box at 8–16 GB of RAM | — |
+
+## Round 5: the box on its own
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| The internet drops | **Plans run, reasoning waits.** Planned tests need no model and keep running; results queue; the agent resumes when the network returns | — |
+| What the box agent remembers | **Open** → [filesystem/02-memory.md](filesystem/02-memory.md) | A bench journal |
+| The box as an instrument | **Yes: the box's own pins are wired to the DUT**, driving reset and boot lines and reading its signals, so a simple bench needs no extra boards | — |
+
+## The folder architecture
+
+Three architectures were offered: by agent need (recommended), by classic OS layer, by role. **The owner picked classic layer and role together**, then the combination recommended for them: **the layer folders hold the software, designed once because it is one OS; the role folders hold the machines.** Each layer note covers the bench box first and the workstation after. The pipeline lives in [network/](network/README.md).
+
+## Open
+
+The questions the owner kept open, each owned by a folder:
+
+1. What EmbArchOS boots on → [kernel/01-base-options.md](kernel/01-base-options.md).
+2. The unit of work → [processes/01-unit-of-work.md](processes/01-unit-of-work.md).
+3. How the agent sees the OS's state → [shell/01-agent-view.md](shell/01-agent-view.md).
+4. What the remote pipeline carries → [network/03-what-crosses.md](network/03-what-crosses.md).
+5. What the box agent remembers → [filesystem/02-memory.md](filesystem/02-memory.md).
+6. How the engineer reaches a box with no screen → [ui/01-human-surface.md](ui/01-human-surface.md).
