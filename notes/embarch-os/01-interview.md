@@ -54,6 +54,17 @@ The owner's answers from the first interview, 2026-11-29, in the order they were
 
 Three architectures were offered: by agent need (recommended), by classic OS layer, by role. **The owner picked classic layer and role together**, then the combination recommended for them: **the layer folders hold the software, designed once because it is one OS; the role folders hold the machines.** Each layer note covers the bench box first and the workstation after. The pipeline lives in [network/](network/README.md).
 
+## Round 6: the process from here
+
+Asked after the first notes were written, 2026-11-29.
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| What replaces the simple interview | **Two lanes plus debate.** A research lane explores the folders, splits them into subfolders and writes decision cards; before a card reaches the owner, two agents argue it, one for the most innovative design and one for the most buildable. A decision lane asks the owner the cards in dependency order, up to four per round. **The owner wants many subfolders, and every aspect explored and decided** | Two lanes, cards without the debate |
+| What runs the research lane | **A saved workflow script**, kept in this folder's `workflow/` and run by path | — |
+| Where the notes live | **`notes/embarch-os/`**, renamed from `notes/embarchos/` | — |
+| Web lookups | **Facts yes, prior art no.** Hardware and tool feasibility facts may be looked up and cited; nothing about other agent operating systems is used as a reason | — |
+
 ## Open
 
 The questions the owner kept open, each owned by a folder:

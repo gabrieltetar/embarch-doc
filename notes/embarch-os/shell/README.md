@@ -1,4 +1,4 @@
-# notes/embarchos/shell: what the agent sees
+# notes/embarch-os/shell: what the agent sees
 
 **The classic part it replaces: the shell and `/proc`**, the places a person looks to learn what a computer is doing. On a conventional computer that state is spread over process lists, device folders, logs and tool output, all shaped for a person reading a screen. **In EmbArchOS the main reader is an LLM agent whose window of attention is a context window, paid for in tokens**, so this layer is about two things: what form the OS's state takes when the agent asks for it, and how the OS keeps output short enough to fit. It serves **N1, to see what is attached, running and changed in few tokens**, and feeds **N8, to spend within a budget** ([02-method.md](../02-method.md)).
 

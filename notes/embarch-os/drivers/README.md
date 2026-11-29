@@ -1,4 +1,4 @@
-# notes/embarchos/drivers: the box's hands
+# notes/embarch-os/drivers: the box's hands
 
 **The classic part it replaces: drivers**, the code that lets the OS talk to devices. On the bench box the devices that matter are debug probes, serial ports, USB bootloaders, bench instruments and the box's own pins. **Core already owns the probes and serial ports and runs unchanged on EmbArchOS** (owner, round 2, [01-interview.md](../01-interview.md#round-2-base-suite-unit-of-work-builds)), so this layer is mostly about what the OS must give Core, and how the box's own pins, which are new, reach the bench without going around Core. It serves **N2, to act on hardware** ([02-method.md](../02-method.md)).
 

@@ -1,4 +1,4 @@
-# notes/embarchos/network: how the box is reached, and how it reaches the model
+# notes/embarch-os/network: how the box is reached, and how it reaches the model
 
 In a classic OS the network layer is the sockets and interfaces, plus a remote shell such as SSH for whoever administers the machine. **In EmbArchOS it is two links the OS owns and can reason about**: the **remote pipeline** that joins the bench box to the workstation and the engineer, on the LAN first and over the internet after, and the **model link** that carries the box agent's reasoning to the cloud model. It serves **N6** (be reached, and report, without a screen) and **N7** (keep working without the model) from [02-method.md](../02-method.md), and carries **N5** (the person told apart from the agent) on every request it signs.
 

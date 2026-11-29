@@ -39,9 +39,11 @@ Each classic OS part becomes a folder, and each folder states which need it now 
 
 **What the cross-check found.** Two needs have no classic part of their own, and were placed rather than given a folder: **N8 budgets** sit in `processes/` beside the scheduler they extend, and **N9 evidence** in `filesystem/` beside what it records. **One classic part serves no agent need and is dropped**: the desktop, window manager and multi-user login, which `ui/` replaces with a remote surface.
 
-## Step 3: rounds, folder by folder
+## Step 3: two lanes, research and decisions
 
-The research continues in **interview rounds of up to four questions, one folder at a time**. A round moves items from a folder's Open list into its notes as decided, dated and marked the owner's; an item the owner leaves open stays under Open. **A recommendation the owner has not answered is marked "recommended"**; an inference is marked "inference"; a claim about the suite's code cites the doc it came from ([notes/README.md](../README.md)).
+**Decided in round 6** ([01-interview.md](01-interview.md#round-6-the-process-from-here)): a research lane, run by a saved workflow script in `workflow/` (not yet written), explores folders, splits them into subfolders until each leaf holds one decision, and writes **decision cards** (2–4 options, trade-offs, an innovation rating, a recommendation, what the card depends on and unblocks), each argued by two agents, one for the most innovative design and one for the most buildable. A decision lane asks the owner the cards in dependency order, up to four per round. Web lookups are allowed for hardware and tool facts, never for prior art. Until `workflow/` exists, the interview rounds below still apply.
+
+A round moves items from a folder's Open list into its notes as decided, dated and marked the owner's; an item the owner leaves open stays under Open. **A recommendation the owner has not answered is marked "recommended"**; an inference is marked "inference"; a claim about the suite's code cites the doc it came from ([notes/README.md](../README.md)).
 
 **Suggested order**, box first:
 
