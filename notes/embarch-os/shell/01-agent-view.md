@@ -6,7 +6,7 @@ How the box's agent learns what is attached, what is running and what changed. *
 
 ## Decided
 
-- **The view is open** (round 3, [01-interview](../01-interview.md#round-3-human-view-agent-view-trust-audience)). One self-describing state with a change feed was recommended and not taken.
+- **The OS composes the agent's opening context** (owner, 2026-11-29, [shell/view](view/card.md)): a budget-sized digest of what changed, each value's age and the acts open now, kept in the task's log, first built as one digest tool over the logs Core already writes. In round 3 the view was left open, and one self-describing state with a change feed was recommended and not taken ([01-interview](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
 - **The OS is LLM-native** (round 1): the agent is the main user, so the view is designed for the agent first.
 - **The model is in the cloud** (round 1): every token of state the agent reads travels to the model and is paid for.
 - **The suite runs unchanged** (round 2): Core and embarch-api keep their own surfaces. Whatever view the OS adds sits beside them, not in place of them.

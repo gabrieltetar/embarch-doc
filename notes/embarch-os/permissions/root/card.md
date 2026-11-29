@@ -49,8 +49,6 @@ Owner, 2026-11-29, on Open item 1: root of the agent's own virtual machine, with
 
 Owner, 2026-11-29, once the first box turned out to host development too ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)): **the engineer works inside the agent's virtual machine, as in WSL today**, so the host stays sealed and this answer stands.
 
-Not yet asked.
-
 ## Open
 
 1. **What "root on the box" covers.** Answered by the owner above: root of a guest machine with nobody root of the host is round 3's answer.

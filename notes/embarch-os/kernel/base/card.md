@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `kernel/base` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/family`, `permissions/root`, `shell/view`, `drivers/pins`, `filesystem/memory`, `ui/surface` |
 | Unblocks | — |
 | Recommended | F |
@@ -41,12 +41,12 @@ Once `permissions/root` puts the agent in its own part, rollback belongs to that
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through C.** EmbArchOS is a repository: the sealed host image and the guest image are built from one pinned definition at a commit, every result names the OS commit beside the firmware commit, and what the agent changes in its guest is kept as a diff it can propose. The first proof runs a stock-distribution host and a stock guest, and F's definition is written once both have been tried on the box. Asked in this round, after every other keystone card (owner, 2026-11-29, answering Open item 3).
 
 ## Open
 
 1. **ARM or x86 for the first box.** The owner has since named the first real box: a spare ThinkPad T480, an x86 laptop ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)), so this item stands for the boxes after it. For ARM: Core already builds Linux aarch64; J-Link and nRF Util ship for ARM64 Linux; the Zephyr SDK ships an aarch64 host; an ARM board has a pin header. For x86: the HIL agent container's image is `x86_64` only today; nRF Util's ARM64 support is Tier 1 without toolchain management, and users report gaps by chip family and J-Link driver mode; under [kernel/family](../family/card.md) E, a Pi 5's GICv2 rules out Firecracker and Cloud Hypervisor, while an N100 has VT-x and VT-d. With the pins on a USB chip ([drivers/pins](../../drivers/pins/card.md)), the header no longer decides it. **These facts point to an x86 mini PC for the first box, which is the buildable brief's inference; nobody has flashed the target chip from either host.** The owner may also want the class decided at [bench-box/02-hardware.md](../../bench-box/02-hardware.md#open) item 1, where it is open, rather than here.
 2. **The tool that defines the images** under F, and whether the first proof waits for it.
-3. **Whether this card is asked in this round at all**, or only once the layer folders have each had a research pass ([questions.md](../../workflow/passes/2026-11-29-keystones/questions.md#open) item 1).
+3. **Answered by the owner: asked in this round.** It was asked whether this card is asked in this round at all, or only once the layer folders have each had a research pass ([questions.md](../../workflow/passes/2026-11-29-keystones/questions.md#open) item 1).
 4. **Whether the base is the same on both roles** ([kernel/01](../01-base-options.md#open) item 4); the workstation is likely a layer on the engineer's own OS, not an image (inference, [boot-image/01](../../boot-image/01-image.md#workstation)).
 5. **Whether a real-time core for pin timing is still wanted on the base** ([kernel/01](../01-base-options.md#open) item 5), once [drivers/pins](../../drivers/pins/card.md) has moved timing onto a chip.

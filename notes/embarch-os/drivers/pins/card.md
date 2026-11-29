@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `drivers/pins` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/family`, `permissions/root` |
 | Unblocks | `ui/surface`, `kernel/base` |
 | Recommended | F |
@@ -41,7 +41,7 @@ B is the only option that keeps Core unchanged and keeps every pin act inside Co
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, staged.** One chip in the case, on the box's USB, is an SCPI instrument for driving lines with sequences it times itself, a stream of edges it stamps, declared as a DUT signal, and the bench's gate. The first board carries the whole circuit, its first firmware runs E with the gate held open, and a later signed release turns the grant check on.
 
 ## Open
 

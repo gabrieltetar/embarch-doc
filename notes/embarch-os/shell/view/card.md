@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `shell/view` |
-| State | draft |
+| State | decided |
 | Depends on | `processes/unit` |
 | Unblocks | `filesystem/memory`, `network/crosses`, `ui/surface`, `kernel/base` |
 | Recommended | E |
@@ -41,7 +41,7 @@ Every fact a change feed would carry is already appended, in order, to a record 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, built on D.** The OS composes the agent's opening context: a digest sized to the agent's budget, holding what changed, every value's age, and the acts open now with what each would have to ask for, and every digest given is kept in the task's log. D's digest tool is its first build. With [processes/unit](../../processes/unit/card.md) kept open, the digest starts as a tool the agent calls first.
 
 ## Open
 

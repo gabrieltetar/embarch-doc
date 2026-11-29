@@ -6,7 +6,7 @@
 
 ## Decided
 
-- **The question is open** ([round 4](../01-interview.md#round-4-the-fork)).
+- **Two signed logs, replicated, reached through a tunnel and a task route** (owner, 2026-11-29, [network/crosses](crosses/card.md)): each side appends signed, hash-named objects and copies the other's log whenever it can reach it; nothing crosses as a request, **except one live window** that opens `embarch-ui` to one paired device under a signed, expiring grant. The first box runs a WireGuard tunnel and the task runner's route, writing the same signed objects from the start. In round 4 the question was left open ([round 4](../01-interview.md#round-4-the-fork)).
 - **The suite runs unchanged** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)). Whichever option is picked, Core's HTTP API with its bearer token keeps working as it does today. The pipeline is the transport underneath it, or beside it, not a replacement for it.
 - **Permissions follow consequences** ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)). What crosses decides how much of that the box can see.
 

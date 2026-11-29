@@ -22,4 +22,4 @@ The keystone pass: the nine questions the notes already lay out with options, ar
 
 ## Open
 
-1. Whether `kernel/base` is asked in this round at all, or only once the layer folders have each had a research pass.
+1. Answered by the owner, 2026-11-29: `kernel/base` was asked in this round, after the other eight ([kernel/base](../../../kernel/base/card.md)). It was asked whether `kernel/base` is asked in this round at all, or only once the layer folders have each had a research pass.

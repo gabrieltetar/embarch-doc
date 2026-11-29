@@ -6,7 +6,7 @@
 
 ## Decided
 
-- **Open**: what the box agent remembers from one session to the next ([round 5](../01-interview.md#round-5-the-box-on-its-own)). "A bench journal" was recommended and not taken.
+- **Lessons that test themselves, on Core's logs** (owner, 2026-11-29, [filesystem/memory](memory/card.md)): Core's logs and a task log are the journal, lessons cite their entries, and each lesson about the bench or the board carries a model-free check the box re-runs inside a grant, retiring the lesson when it fails. In round 5 the question was left open, and "a bench journal" was recommended and not taken ([round 5](../01-interview.md#round-5-the-box-on-its-own)).
 - **The box has its own agent** that takes work, runs tests, sorts failures and reports ([round 4](../01-interview.md#round-4-the-fork)). Sorting a failure well needs to know what failed before.
 - **Disposable box** ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)): whatever the memory is, a rollback must not erase it ([boot-image/02-snapshots.md](../boot-image/02-snapshots.md)).
 

@@ -90,6 +90,12 @@ The [decision lane](workflow/README.md#the-decision-lane) over the [keystone pas
 | The first machines | **The first test hosts EmbArchOS on the owner's main PC, a Lenovo T14. The first real bench box is a spare Lenovo ThinkPad T480** | — |
 | The bench box and development | **The box may host development as well as run tests and studies.** This revises round 4, where the box did not host development | — |
 | Where the engineer works on the box | **Inside the agent's virtual machine, as in WSL today**; the host stays sealed with Core and the probes | — |
+| [shell/view](shell/view/card.md) | **E, built on D**: the OS composes the agent's opening context, a budget-sized digest of what changed and what the agent may do now, kept in the task's log; first built as one digest tool | — |
+| [drivers/pins](drivers/pins/card.md) | **F, staged**: one chip in the case is an SCPI instrument, an edge stream declared as a DUT signal, and the bench's gate, held open at first | — |
+| [network/crosses](network/crosses/card.md) | **E, reached through D**: two signed logs, replicated, nothing crossing as a request; the first box runs a tunnel and a task route that already write signed objects. **The live window is admitted** as the one exception | — |
+| [filesystem/memory](filesystem/memory/card.md) | **D, built on C**: lessons that test themselves, each carrying a check the box re-runs; Core's logs are the journal | — |
+| [ui/surface](ui/surface/card.md) | **E, reached through D**: the person's devices draw the two logs and steer by appending signed objects; the face hangs off the gate chip; `embarch-ui` through the live window. The first box serves `embarch-ui` through the tunnel plus a task page | — |
+| [kernel/base](kernel/base/card.md) | **F, reached through C**: host and guest images built from one pinned definition at a commit, every result naming the OS commit; the first proof runs a stock-distribution host and guest. Asked in this round, not after the layer passes | — |
 | Pass size | **Eight agents on any login.** A two-folder pass runs on a login whose workflow size guideline is "small" too; the owner's cap of ten sets the scale | — |
 
 ## Open

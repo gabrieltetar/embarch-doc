@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `ui/surface` |
-| State | draft |
+| State | decided |
 | Depends on | `permissions/root`, `processes/unit`, `shell/view`, `network/crosses`, `drivers/pins` |
 | Unblocks | `kernel/base` |
 | Recommended | E |
@@ -41,7 +41,7 @@ All three of the note's candidates are something the box serves or something on 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through D.** The person's own devices hold copies of the two logs and draw them, and the person steers by appending signed objects; the box's lights, button and stop hang off the gate chip; `embarch-ui` runs unchanged on the host and is reached through the live window ([network/crosses](../../network/crosses/card.md), where the owner admitted it). The first box serves D: `embarch-ui` through the tunnel, plus a read-only task page. Asked for the times the engineer is not at the box, since the first box has a screen and may host development ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)).
 
 ## Open
 

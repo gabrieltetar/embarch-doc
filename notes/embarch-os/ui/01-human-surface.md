@@ -6,8 +6,8 @@ How the engineer watches and steers a bench box that has no screen, from a lapto
 
 ## Decided
 
-- **The question is open.** The owner's answer in round 3 opened the bench-box/workstation fork and the remote pipeline, and named no surface ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
-- **The box does not host the engineer's development** ([round 4](../01-interview.md#round-4-the-fork)).
+- **The surface is the log, drawn on the person's own devices** (owner, 2026-11-29, [ui/surface](surface/card.md)): the person steers by appending signed objects, the box's face hangs off the gate chip, and `embarch-ui` is reached through the live window. The first box serves `embarch-ui` through the tunnel plus a read-only task page. Round 3 had named no surface ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
+- **The box may host the engineer's development as well as run tests** ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines), revising [round 4](../01-interview.md#round-4-the-fork)); this note is about the times the engineer is not at it.
 - **The suite runs unchanged** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)), so `embarch-ui` runs on EmbArchOS as it does today.
 - **The person is reached through the OS's own remote pipeline** ([round 4](../01-interview.md#round-4-the-fork), [../network/01-remote-pipeline.md](../network/01-remote-pipeline.md)).
 

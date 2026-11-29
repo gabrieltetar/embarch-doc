@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `filesystem/memory` |
-| State | draft |
+| State | decided |
 | Depends on | `processes/unit`, `permissions/root`, `shell/view` |
 | Unblocks | `kernel/base` |
 | Recommended | D |
@@ -41,7 +41,7 @@ Core already writes most of what a journal would hold, hash-chained, and on an a
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **D, built on C.** Core's logs, plus a task log for what Core never sees, are the journal; lessons are memory files that cite their entries, and every lesson about the bench or the board carries a small check the box re-runs with no model, inside a grant. A lesson whose check fails is retired, and the retirement is itself an entry.
 
 ## Open
 

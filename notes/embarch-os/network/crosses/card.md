@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `network/crosses` |
-| State | draft |
+| State | decided |
 | Depends on | `permissions/root`, `processes/unit`, `shell/view` |
 | Unblocks | `ui/surface` |
 | Recommended | E |
@@ -41,11 +41,13 @@ D runs in the first week on stock parts: WireGuard encrypts the hop, Core keeps 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through D.** Two signed logs, each side appending its own objects and copying the other's whenever it can reach it; nothing crosses as a request. The first box runs D's tunnel and task route, writing every task, approval and result as a signed, hash-named object from the start.
+
+Owner, 2026-11-29, on Open item 1: **the live window is admitted**, as the one exception to "nothing crosses as a request": `embarch-ui`'s HTTP opened to one paired device under a signed, expiring grant, its open and close recorded in the log.
 
 ## Open
 
-1. **Whether E's "nothing crosses as a request" admits one exception, the live window** that [ui/surface](../../ui/surface/card.md) D needs for `embarch-ui`'s hands-on work (watching a capture as it streams, confirming an enrolment, the study designer): one paired device, a signed and expiring grant, its open and close recorded in the log. If it does not, the surface card's D loses hands-on work on the box.
+1. **Answered by the owner above: the live window is admitted.** It was asked as whether E's "nothing crosses as a request" admits one exception, the live window that [ui/surface](../../ui/surface/card.md) D needs for `embarch-ui`'s hands-on work (watching a capture as it streams, confirming an enrolment, the study designer): one paired device, a signed and expiring grant, its open and close recorded in the log. If it does not, the surface card's D loses hands-on work on the box.
 2. **The encrypted channel and the relay under E**, and who runs the relay ([network/01](../01-remote-pipeline.md#open) item 3).
 3. **Whether the pipeline replaces Core's bearer token on the wire or carries it unchanged** inside the channel ([network/01](../01-remote-pipeline.md#open) item 6).
 4. **Large artifacts**: carried, or pointed at by hash and fetched on request ([network/03](../03-what-crosses.md#open) item 5).

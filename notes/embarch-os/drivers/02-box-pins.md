@@ -8,6 +8,7 @@
 
 - **The box is an instrument** (round 5, [01-interview](../01-interview.md#round-5-the-box-on-its-own)): its own pins drive the DUT's reset and boot lines and read its signals.
 - **The suite runs unchanged** (round 2).
+- **The pins reach Core through one chip in the case, which is also the bench's gate** (owner, 2026-11-29, [drivers/pins](pins/card.md)): an SCPI instrument for driving lines, an edge stream declared as a DUT signal, and a gate under a grant the person signs, held open until a later firmware release.
 - **Touching hardware is a consequence and asks first** (round 3) → [permissions/01-consequences.md](../permissions/01-consequences.md).
 - Electrical protection, levels and wiring: [bench-box/03-instrument-pins.md](../bench-box/03-instrument-pins.md).
 
