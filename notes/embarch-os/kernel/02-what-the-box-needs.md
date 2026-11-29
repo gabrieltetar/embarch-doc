@@ -12,6 +12,7 @@ The decisions the list is derived from, all the owner's:
 - **Its own pins are wired to the DUT** ([round 5](../01-interview.md#round-5-the-box-on-its-own)).
 - **It builds from a commit** ([round 4](../01-interview.md#round-4-the-fork)).
 - **It is disposable**: root, snapshots, rollback ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
+- **It runs Linux twice** ([kernel/family](family/card.md), 2026-11-29): a host Linux kernel owns the bench, and the agent's world is a virtual machine with its own Linux kernel. **The agent is root of that machine, and nobody is root of the host** ([permissions/root](../permissions/root/card.md), 2026-11-29), which is how K6 is met.
 - **It has its own remote pipeline** ([round 3's fork](../01-interview.md#round-3-human-view-agent-view-trust-audience)) **and reaches a cloud model** ([round 1](../01-interview.md#round-1-method-scope-layout-model)).
 
 ## The needs

@@ -78,6 +78,20 @@ Asked while the [workflow/](workflow/README.md) files were written, 2026-11-29.
 | What runs a pass | **Workflows, switched on.** The owner turns Dynamic workflows on in `/config` on a login where they are off | — |
 | When a pass runs | **Only when the owner asks for it.** No pass runs unasked | — |
 
+## Round 8: the keystone cards and the first machines
+
+The [decision lane](workflow/README.md#the-decision-lane) over the [keystone pass](workflow/passes/2026-11-29-keystones/questions.md)'s cards, 2026-11-29, one row per card. The `processes/unit` card brought out which machines the first tests run on, and that revises round 4.
+
+| Card | Answer | Recommended, not taken |
+|---|---|---|
+| [kernel/family](kernel/family/card.md) | **E, Linux twice**: a host Linux kernel owns the bench, and the agent's world is a virtual machine with a Linux kernel of its own | — |
+| [permissions/root](permissions/root/card.md) | **E, staged**: the agent is root of its own virtual machine, nobody is root of the host, and later the bench sits behind a gate the person signs. Root of its own machine **is** round 3's "root on the box": "Yes, that is what I meant" | — |
+| [processes/unit](processes/unit/card.md) | **Kept open**, to decide once handing work from the main PC to the bench box has been tried. The owner first asked whether there is a unit of work at all on a machine they also work at | E, a task as a log of steps |
+| The first machines | **The first test hosts EmbArchOS on the owner's main PC, a Lenovo T14. The first real bench box is a spare Lenovo ThinkPad T480** | — |
+| The bench box and development | **The box may host development as well as run tests and studies.** This revises round 4, where the box did not host development | — |
+| Where the engineer works on the box | **Inside the agent's virtual machine, as in WSL today**; the host stays sealed with Core and the probes | — |
+| Pass size | **Eight agents on any login.** A two-folder pass runs on a login whose workflow size guideline is "small" too; the owner's cap of ten sets the scale | — |
+
 ## Open
 
 The questions the owner kept open, each owned by a folder:

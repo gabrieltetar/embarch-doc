@@ -6,7 +6,8 @@ What EmbArchOS boots on. **Left open by the owner** ([round 2](../01-interview.m
 
 ## Decided
 
-- **The base is open.** The recommendation offered, a Linux kernel with a new userland, was not taken; neither was a purpose-built kernel ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)).
+- **The kernel family is Linux twice** (owner, 2026-11-29, [kernel/family](family/card.md)): a host Linux kernel owns the bench, and the agent gets a virtual machine with its own Linux kernel. A purpose-built kernel is not the base.
+- **The shape of the base is open** ([kernel/base](base/card.md)). In round 2 the recommendation offered, a Linux kernel with a new userland, was not taken; neither was a purpose-built kernel ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)).
 - **The suite runs on it unchanged** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)), so the base must run the suite's binaries as they are built today.
 - **The OS is LLM-native** in the layers the agent touches ([round 1](../01-interview.md#round-1-method-scope-layout-model)).
 

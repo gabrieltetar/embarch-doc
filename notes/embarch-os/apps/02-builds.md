@@ -7,7 +7,7 @@ The bench box builds firmware itself, from a commit, so that every test result t
 ## Decided
 
 - **The box builds from a commit** ([round 4](../01-interview.md#round-4-the-fork)). The option the owner picked sized the box at 8–16 GB of RAM.
-- **The box does not host the engineer's development** ([round 4](../01-interview.md#round-4-the-fork)).
+- **A test's build is from a commit, though the box may also host the engineer's development** ([round 4](../01-interview.md#round-4-the-fork), revised in [round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)).
 - **The suite runs unchanged** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)), so the build runs through `embarch-api` as it does today.
 
 ## Today's build path

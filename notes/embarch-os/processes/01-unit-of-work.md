@@ -6,7 +6,7 @@
 
 ## Decided
 
-- **Open**: the unit of work ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)). "Tasks over sessions" was recommended and not taken.
+- **Open**: the unit of work ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)). "Tasks over sessions" was recommended and not taken. **Kept open again** (owner, 2026-11-29, [processes/unit](unit/card.md)), to decide once handing work from the main PC to the bench box has been tried; when the engineer develops at the box, the unit is their own session.
 - **The box has its own agent**, which takes work from the engineer's agent, runs tests, sorts failures and reports (owner, [round 4](../01-interview.md#round-4-the-fork)). Whichever unit is picked has to carry that hand-over.
 - **Plans run, reasoning waits** ([round 5](../01-interview.md#round-5-the-box-on-its-own)): whichever unit is picked has to survive the model going away mid-work ([02-plans-and-reasoning.md](02-plans-and-reasoning.md)).
 

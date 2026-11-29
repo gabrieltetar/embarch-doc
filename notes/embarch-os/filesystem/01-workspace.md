@@ -2,11 +2,11 @@
 
 **Status:** draft, 2026-11-29.
 
-**Where the source and the build live on the bench box.** On the engineer's computer a workspace is a working tree that changes by the minute, with uncommitted edits, stale builds and files nobody remembers adding. **The bench box does not host development** (owner, round 4); it receives a commit and builds that. Its workspace can therefore be something a working tree cannot: **exactly one commit, clean, and known.**
+**Where the source and the build live on the bench box.** On the engineer's computer a workspace is a working tree that changes by the minute, with uncommitted edits, stale builds and files nobody remembers adding. **A test on the bench box receives a commit and builds that** (owner, round 4). The box may also host development since [round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines), inside the agent's virtual machine, but a test's workspace can therefore be something a working tree cannot: **exactly one commit, clean, and known.**
 
 ## Decided
 
-- **The bench box runs tests and does not host the engineer's development** (owner, [round 3's fork](../01-interview.md#round-3-human-view-agent-view-trust-audience), [round 4](../01-interview.md#round-4-the-fork)).
+- **The bench box runs tests from a commit, and may also host the engineer's development inside the agent's virtual machine** (owner, [round 4](../01-interview.md#round-4-the-fork), revised in [round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)).
 - **The box builds from a commit, so every test result traces back to source** ([round 4](../01-interview.md#round-4-the-fork)).
 - **What the pipeline carries, including how a commit reaches the box, is open** ([round 4](../01-interview.md#round-4-the-fork), [network/03-what-crosses.md](../network/03-what-crosses.md)).
 

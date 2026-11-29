@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `permissions/root` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/family` |
 | Unblocks | `drivers/pins`, `filesystem/memory`, `network/crosses`, `ui/surface`, `kernel/base` |
 | Recommended | E |
@@ -43,11 +43,17 @@ The owner already decided, for HIL, that the agent runs in its own boundary with
 
 ## Decision
 
+Owner, 2026-11-29: **E, staged.** The agent is root of its own virtual machine; the host runs Core under its own account, has no login, and changes only by an image the person approves. The bench later sits behind the case chip's gate, which opens only under an unexpired grant the person signed off the box.
+
+Owner, 2026-11-29, on Open item 1: root of the agent's own virtual machine, with nobody root of the host, **is** round 3's "root on the box": "Yes, that is what I meant."
+
+Owner, 2026-11-29, once the first box turned out to host development too ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)): **the engineer works inside the agent's virtual machine, as in WSL today**, so the host stays sealed and this answer stands.
+
 Not yet asked.
 
 ## Open
 
-1. **What "root on the box" covers.** A reads round 3 as root inside a user namespace; D and E read it as root of a guest machine with nobody root of the host. Only the owner can say whether either is the round-3 answer or a narrowing of it.
+1. **What "root on the box" covers.** Answered by the owner above: root of a guest machine with nobody root of the host is round 3's answer.
 2. **The person's key type.** The chip in E was timed verifying Ed25519; a phone's secure hardware holds only P-256 keys, whose verification time on the chip is unmeasured. Also whether the HIL notes' passkey becomes the same key (inference: a passkey assertion over a grant's hash, checked by the chip). [ui/surface](../../ui/surface/card.md) signs approvals on the person's devices and follows this answer.
 3. **The grant the chip checks**: what it scopes (ports, pins, a time window, a plan's hash), and how its expiry is counted on a chip with no trusted wall clock (inference: a duration counted from acceptance, with a nonce from the chip against replay).
 4. **Whether a firewall outside a rootless container can be kept out of reach of root inside it** (A's one new mechanism, unmeasured).

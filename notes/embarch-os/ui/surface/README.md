@@ -5,7 +5,7 @@
 ## What the owner's decisions already fix
 
 - **The question is open.** In round 3 the owner answered it with the two-role fork rather than a pick; "a browser surface, chat-first" was recommended and not taken ([round 3](../../01-interview.md#round-3-human-view-agent-view-trust-audience)).
-- **The box does not host the engineer's development** ([round 4](../../01-interview.md#round-4-the-fork)).
+- **The box may host the engineer's development as well as run tests** ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines), revising [round 4](../../01-interview.md#round-4-the-fork)). This question is about the times the engineer is not at it.
 - **The person is reached through the OS's own remote pipeline**, on the LAN first and over the internet after ([round 3](../../01-interview.md#round-3-human-view-agent-view-trust-audience), [round 4](../../01-interview.md#round-4-the-fork)).
 - **The engineer's agent hands the box's agent work, agent to agent** ([round 4](../../01-interview.md#round-4-the-fork)).
 - **The suite runs unchanged**, so `embarch-ui` runs on EmbArchOS as it does today ([round 2](../../01-interview.md#round-2-base-suite-unit-of-work-builds)).

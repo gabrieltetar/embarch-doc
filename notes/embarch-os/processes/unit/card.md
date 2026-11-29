@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `processes/unit` |
-| State | draft |
+| State | kept-open |
 | Depends on | `kernel/family` |
 | Unblocks | `shell/view`, `filesystem/memory`, `network/crosses`, `ui/surface` |
 | Recommended | E |
@@ -41,7 +41,7 @@ A task record that outlives a session is cheap, and it is all "plans run, reason
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **kept open**, to decide once handing work from the main PC to the bench box has been tried. Asked first with a box that runs only tests in mind, the owner answered: "I struggle with this question because I don't think there is a unit of work", since the owner works at the machine the way they do today. The first real box turned out to be a spare T480 that can host development or run tests and studies ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)); for work handed to it from the main PC, the question stands, and the owner kept it open.
 
 ## Open
 

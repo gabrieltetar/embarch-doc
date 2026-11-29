@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `kernel/family` |
-| State | draft |
+| State | decided |
 | Depends on | — |
 | Unblocks | `permissions/root`, `processes/unit`, `drivers/pins`, `kernel/base` |
 | Recommended | E |
@@ -39,7 +39,7 @@ Every need on the K1–K10 list except K6 is met by a stock Linux kernel today, 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, Linux twice.** The host's Linux kernel owns the bench (Core, the vendor flashers, the pipeline, the hypervisor), and the agent's world is a virtual machine with a Linux kernel of its own.
 
 ## Open
 

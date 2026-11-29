@@ -33,6 +33,8 @@ On a conventional computer the agent runs as the engineer's user, and permission
 2. **Root over the whole box, with the gates moved off it**: Core's trust root and the pipeline's keys sit on a separate chip or microcontroller that the agent cannot reach. Inference; this is the more innovative option.
 3. **Trust the agent with the gates**: the simplest option, and it gives up the HIL notes' prevention goal.
 
+**Resolved by the owner, 2026-11-29** ([permissions/root](permissions/root/card.md)): the agent is root of its own virtual machine, and nobody is root of the host that runs Core; later the bench sits behind a chip that opens only under a grant the person signed off the box. The owner confirmed that root of its own machine is what "root on the box" meant.
+
 ## Where it lands
 
 [permissions/01-consequences.md](permissions/01-consequences.md), [boot-image/02-snapshots.md](boot-image/02-snapshots.md), [kernel/02-what-the-box-needs.md](kernel/02-what-the-box-needs.md), [filesystem/03-evidence.md](filesystem/03-evidence.md).

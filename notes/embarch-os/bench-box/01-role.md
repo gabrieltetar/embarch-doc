@@ -6,7 +6,7 @@ What the bench box is for, what it does without being asked, and what it never d
 
 ## Decided
 
-- **The box runs tests and owns the bench; it does not host the engineer's development** (owner, [round 3's fork and round 4](../01-interview.md#round-4-the-fork)).
+- **The box runs tests and owns the bench, and it may also host the engineer's development** (owner, [round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines), revising [round 4](../01-interview.md#round-4-the-fork)'s box that did not). **The engineer then works inside the agent's virtual machine**, as in WSL today, and the host stays sealed ([permissions/root](../permissions/root/card.md)).
 - **It builds firmware itself, from a commit**, so every result traces back to source ([round 4](../01-interview.md#round-4-the-fork), [16-idea-builds-from-a-commit.md](../16-idea-builds-from-a-commit.md)).
 - **It has its own LLM agent**, reasoning on a cloud model. The agent takes tasks, runs tests, sorts failures and reports; the engineer's agent hands it work agent-to-agent ([round 4](../01-interview.md#round-4-the-fork), [17-idea-agent-to-agent.md](../17-idea-agent-to-agent.md)).
 - **When the internet drops, planned tests keep running and reasoning waits** ([round 5](../01-interview.md#round-5-the-box-on-its-own), [13-idea-plans-run-reasoning-waits.md](../13-idea-plans-run-reasoning-waits.md)).
