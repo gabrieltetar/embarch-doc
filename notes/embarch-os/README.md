@@ -32,6 +32,8 @@ Research into **EmbArchOS**: an operating system whose main user is an LLM agent
 | [bench-box/](bench-box/README.md) | The simple box at the bench: its role, hardware, instrument pins, the smallest useful box. **Designed first** |
 | [workstation/](workstation/README.md) | The engineer's normal computer, its agent, and how it hands the box work |
 
+**The process**: [workflow/](workflow/README.md) holds the research and decision lanes, the card template, and the generated [coverage map](workflow/map.md) and [decision queue](workflow/queue.md).
+
 **The one OS**, one folder per classic layer, each note covering the bench box first and the workstation after:
 
 | Folder | Classic part | What it becomes |
