@@ -25,7 +25,7 @@ Grouped by theme, not ranked. Each states where the codebase stands: **met**, **
 1. **Real hands on the bench.** An LLM agent can build, flash, reset, read, and run studies, tests and live actions on a real bench, through the MCP server or the CLI.
    *Partly met*: building, flashing, serial capture and studies run on real hardware; tests and live access are designed, not built.
 2. **The engineer stays in control.** The agent does to the hardware only what the engineer allowed. What a study or test does is checked when it is written, and enforced while it runs, because the run is then the only thing that can touch the bench. An act that is the person's (a confirmation, the go, a verdict) stays the person's.
-   *Partly met*: a bench lease exists and the agent guide says which tools should ask first; one token still serves agent and person alike.
+   *Partly met*: a bench lease exists and the agent guide says which tools should ask first. Core holds two tokens, the agent's and the person's ([Core decision 109](../../embarch-core/decisions/auth.md)), and refuses the agent's on some of the person's acts, such as discarding the captures of a run that did not end clean; the two token files sit side by side, though, so a process that can read one can read the other (inference).
 3. **One path, agent or human.** Every hardware capability is reachable by an agent and by a person through the same code. Neither has a privileged path.
    *Met*, with one gap: making a saved bench live is in the UI only.
 
