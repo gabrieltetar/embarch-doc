@@ -1,0 +1,1 @@
+| Every rail entry that opens a card (Usage, Memory, Promptu, Limits, settings) opens it on a click and keeps it whatever the pointer does; the same name again, another name, the 📚 or 💬, a click on the chat or Esc closes it; the names unfold over an open card | Built, not installed — **seen only in the webview harness (headless Firefox)** | browser | 94 |
