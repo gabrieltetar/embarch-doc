@@ -1,0 +1,1 @@
+| A login whose sign-in has expired shows a card on its chats with Sign in again (a terminal running `claude auth login` on that login), clears itself once signed in and sends the stopped message again; the settings menu's Login section offers the same at any time | Built, not installed — **tested against a fake CLI only** | unit | 125 |

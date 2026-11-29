@@ -33,6 +33,7 @@ Split verbatim from [../spec.md](../spec.md) §4 on 2026-10-30, under [DOC-COMPA
 | Transcripts | Claude Code's 30 days (12) |
 | Chats in the login file | 3,000, the oldest dropped first (106) |
 | A login's files polled | every 2 s, for the login item's account (106) |
+| A login whose sign-in expired | its credentials file looked at every 2 s until it is written again with a token not due (125) |
 | Long chat | 60 turns, 600 steps: a delta 3.5 ms p50, frame p95 17 ms [measured 2026-10-23] (85) |
 | The rail | 30 px folded, 140 px under the pointer (94) |
 | Promptu's commands' time limits | `prep` 40 s (the pass's own is 15 s), `next` and `render` 10 s, `memory` 20 s [assumed] (96, 98) |

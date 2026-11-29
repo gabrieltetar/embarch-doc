@@ -31,6 +31,7 @@ What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.
 - **Nothing a workspace controls redirects the panel**: every setting is machine-scoped, and an untrusted workspace does not run it (48).
 - **A chat keeps the login it started on**, across idle closes and resumes, here or in Claude Code's panel; a window's login and desk come from machine settings by folder, and its picker moves only the login (101, 106).
 - **A due login is refreshed by one process alone**: a chat's process waits for its warm-up and Haiku starts nothing meanwhile; a turn the CLI's refresh lock still ended goes again once (105).
+- **A login whose sign-in has expired is signed in again from the chat** (125): its chats show a card on top with Sign in again, a terminal running `claude auth login` on that login; the card goes once its credentials are written again, and the message the expiry stopped goes again once. The settings menu's Login section names the account and offers the same sign-in at any time.
 - **Only the owner's own pick untracks a chat**; a resume never sends `untracked` (48).
 - **A chat is on its work item before `claude` starts** (10).
 - **Nothing new is stored**: the transcript is Claude's, session → item the desk's, a name Claude's own `rename_session` or `custom-title` (12, 75). The one exception is session → login, beside the window's pick, for the wrapper (106).

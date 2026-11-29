@@ -29,6 +29,7 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
 - **A reference card against the live desk's real index** (decision 88): the desk serves it since 2026-10-25, but no card has been seen in real use; tested only against a synthetic index, real Haiku.
 - **Slack's `app_redirect` link** (decision 87), for a channel a step names with no permalink, is untested.
 - **A container login** (122): golden-tested against a stand-in runtime only; no container was started. First session on the owner's machine: a chat starts in the container, its transcript is found under the exchange folder, a handoff stays in the container, no host hook runs, and a stopped container names `embarch agent up`. Rewind and the rerun after a reload need the panel's two variables, which `exec` does not carry.
+- **Sign in again** (125): tested against a fake CLI; the card, the terminal's `claude auth login` and the resend not yet seen in a window on a really expired login.
 - **One pick for every panel** (106): tested against a fake CLI and, for the wrapper, in a scratch home; not installed, never seen in a window.
 
 ## Structural limits
