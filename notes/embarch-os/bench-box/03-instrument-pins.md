@@ -49,10 +49,10 @@ Core owns the bench today: probes, serial ports, and **bench instruments**, whic
 
 ## Open
 
-1. How Core reaches the pins: one of the three ways above, or another.
-2. Whether this is the one place the suite does not run unchanged.
-3. The pin set for the smallest box: reset alone, or reset and boot select and one input.
-4. The voltage levels the owner's DUTs use, and whether one level shifter covers them.
-5. Whether power switching is in scope, given the risk to the DUT.
-6. Whether pin edges are timestamped on the box's clock and joined to Core's stream records.
-7. Whether the pins also replace the dev-bench board for simple signals (a button press, a line held high).
+1. Carded → [drivers/pins](../drivers/pins/card.md): How Core reaches the pins: one of the three ways above, or another.
+2. Carded → [drivers/pins](../drivers/pins/card.md): Whether this is the one place the suite does not run unchanged.
+3. Carded → [bench-box/pins/first-set](pins/first-set/card.md): The pin set for the smallest box: reset alone, or reset and boot select and one input.
+4. Carded → [bench-box/pins/levels](pins/levels/card.md): The voltage levels the owner's DUTs use, and whether one level shifter covers them.
+5. Carded → [bench-box/pins/power-switching](pins/power-switching/card.md): Whether power switching is in scope, given the risk to the DUT.
+6. Carded → [drivers/pins](../drivers/pins/card.md): Whether pin edges are timestamped on the box's clock and joined to Core's stream records.
+7. Carded → [bench-box/pins/dev-bench-overlap](pins/dev-bench-overlap/card.md): Whether the pins also replace the dev-bench board for simple signals (a button press, a line held high).

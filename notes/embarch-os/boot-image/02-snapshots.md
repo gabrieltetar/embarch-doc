@@ -39,9 +39,9 @@ Not designed yet: the box comes first (owner, [round 4](../01-interview.md#round
 
 ## Open
 
-1. **The tension with the HIL trust model**: the agent is root, but Core must stay out of its reach. Two layers ([01-image.md](01-image.md)) is the recommended answer; the owner has not confirmed what "root on the box" covers.
-2. Whether the workspace and build cache sit inside the rollback scope or outside it ([filesystem/01-workspace.md](../filesystem/01-workspace.md)).
-3. How many snapshots are kept, and for how long, on a box with limited storage.
-4. Whether a rollback is a consequence when a plan is running at the time.
-5. Whether the agent may roll back without telling anyone, or every rollback reaches the engineer.
-6. What a rollback does to the hardware's state: a DUT flashed from a rolled-back layer stays flashed.
+1. Carded → [permissions/root](../permissions/root/card.md): **The tension with the HIL trust model**: the agent is root, but Core must stay out of its reach. Two layers ([01-image.md](01-image.md)) is the recommended answer; the owner has not confirmed what "root on the box" covers.
+2. Carded → [boot-image/snapshots/workspace](snapshots/workspace/card.md), [boot-image/snapshots/build-cache](snapshots/build-cache/card.md): Whether the workspace and build cache sit inside the rollback scope or outside it ([filesystem/01-workspace.md](../filesystem/01-workspace.md)).
+3. Carded → [boot-image/snapshots/retention](snapshots/retention/card.md): How many snapshots are kept, and for how long, on a box with limited storage.
+4. Carded → [boot-image/snapshots/during-plan](snapshots/during-plan/card.md): Whether a rollback is a consequence when a plan is running at the time.
+5. Carded → [boot-image/snapshots/notice](snapshots/notice/card.md): Whether the agent may roll back without telling anyone, or every rollback reaches the engineer.
+6. Carded → [boot-image/snapshots/dut-state](snapshots/dut-state/card.md): What a rollback does to the hardware's state: a DUT flashed from a rolled-back layer stays flashed.

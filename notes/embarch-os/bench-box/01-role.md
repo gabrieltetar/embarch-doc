@@ -43,9 +43,9 @@ What the bench box is for, what it does without being asked, and what it never d
 
 ## Open
 
-1. Whether the box takes work only from the engineer's agent, or also directly from the engineer.
-2. Whether it may start work on its own (a nightly run, a bisect), or only on a request.
-3. What "sorting a failure" means concretely, and what it may conclude without the model.
-4. Whether the box ever edits source, for example to try a one-line fix during a bisect.
-5. How many DUTs one box serves: one, or several on the same bench.
-6. Whether the box needs to know the engineer's project layout (EmbArch's `embarch/embarch.toml`), or only a commit and a test plan.
+1. Carded → [bench-box/role/submitters](role/submitters/card.md): Whether the box takes work only from the engineer's agent, or also directly from the engineer.
+2. Carded → [bench-box/role/self-start](role/self-start/card.md): Whether it may start work on its own (a nightly run, a bisect), or only on a request.
+3. Carded → [bench-box/role/sorting/classes](role/sorting/classes/card.md), [bench-box/role/sorting/without-model](role/sorting/without-model/card.md): What "sorting a failure" means concretely, and what it may conclude without the model.
+4. Carded → [bench-box/role/source-edits](role/source-edits/card.md): Whether the box ever edits source, for example to try a one-line fix during a bisect.
+5. Carded → [bench-box/role/duts-per-box](role/duts-per-box/card.md): How many DUTs one box serves: one, or several on the same bench.
+6. Carded → [bench-box/role/project-knowledge](role/project-knowledge/card.md): Whether the box needs to know the engineer's project layout (EmbArch's `embarch/embarch.toml`), or only a commit and a test plan.

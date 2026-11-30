@@ -50,9 +50,9 @@ Recommended: the box and the DUT do not share a supply, so a DUT fault cannot re
 
 ## Open
 
-1. ARM single-board computer or small x86 PC, or both.
+1. Carded → [bench-box/hardware/processor-class](hardware/processor-class/card.md): ARM single-board computer or small x86 PC, or both.
 2. Whether the vendor flashing tools the owner's benches need have builds for the chosen processor family (to be checked, not assumed).
 3. How much RAM is enough: 8 GB or 16 GB, measured on a real build.
-4. Storage size and type, measured once snapshots are designed.
-5. Ethernet only, or Wi-Fi allowed.
-6. Whether the box sits in an enclosure with the DUT, or beside it.
+4. Carded → [bench-box/hardware/storage](hardware/storage/card.md): Storage size and type, measured once snapshots are designed.
+5. Carded → [bench-box/hardware/network-link](hardware/network-link/card.md): Ethernet only, or Wi-Fi allowed.
+6. Carded → [bench-box/hardware/enclosure](hardware/enclosure/card.md): Whether the box sits in an enclosure with the DUT, or beside it.

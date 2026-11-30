@@ -49,8 +49,8 @@ The decisions the smallest box has to exercise, all the owner's:
 
 ## Open
 
-1. Whether this is the first proof, or a smaller one comes first (the box builds and flashes, nothing else).
-2. Which DUT and which test plan.
-3. Whether step 7 (a deliberate break and rollback) belongs in the first proof or a second.
-4. What a test plan is on the box before `processes/` decides the unit of work ([processes/01-unit-of-work.md](../processes/01-unit-of-work.md)).
-5. Whether the proof's report is a file, a message on the pipeline, or both.
+1. Carded → [bench-box/first-proof/scope](first-proof/scope/card.md): Whether this is the first proof, or a smaller one comes first (the box builds and flashes, nothing else).
+2. Carded → [bench-box/first-proof/dut-and-plan](first-proof/dut-and-plan/card.md): Which DUT and which test plan.
+3. Carded → [bench-box/first-proof/rollback-step](first-proof/rollback-step/card.md): Whether step 7 (a deliberate break and rollback) belongs in the first proof or a second.
+4. Carded → [bench-box/first-proof/plan-format](first-proof/plan-format/card.md): What a test plan is on the box before `processes/` decides the unit of work ([processes/01-unit-of-work.md](../processes/01-unit-of-work.md)).
+5. Carded → [bench-box/first-proof/report](first-proof/report/card.md): Whether the proof's report is a file, a message on the pipeline, or both.

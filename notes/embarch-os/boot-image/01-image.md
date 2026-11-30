@@ -39,9 +39,9 @@ Not designed yet: the box comes first (owner, [round 4](../01-interview.md#round
 
 ## Open
 
-1. Whether the box has two layers (base and agent) or more, for example a third layer per task.
-2. What sits in the base: the pipeline keys and Core for certain; the toolchains, the agent runtime and the journal are each a choice.
-3. Whether the image is built locally from a manifest or downloaded whole.
-4. Whether one image serves every project, or each project gets its own.
-5. Whether the workstation runs an image at all, or only a layer on the engineer's OS.
-6. How the image's identity is shown to a person: a hash, a name, a version.
+1. Carded → [boot-image/layers](layers/card.md): Whether the box has two layers (base and agent) or more, for example a third layer per task.
+2. Carded → [boot-image/placement/agent-runtime](placement/agent-runtime/card.md), [boot-image/placement/journal](placement/journal/card.md), [boot-image/placement/toolchains](placement/toolchains/card.md): What sits in the base: the pipeline keys and Core for certain; the toolchains, the agent runtime and the journal are each a choice.
+3. Carded → [boot-image/build-site](build-site/card.md): Whether the image is built locally from a manifest or downloaded whole.
+4. Carded → [boot-image/per-project](per-project/card.md): Whether one image serves every project, or each project gets its own.
+5. Carded → [boot-image/workstation](workstation/card.md): Whether the workstation runs an image at all, or only a layer on the engineer's OS.
+6. Carded → [boot-image/identity](identity/card.md): How the image's identity is shown to a person: a hash, a name, a version.

@@ -39,9 +39,9 @@ Not designed yet: the box comes first (owner, [round 4](../01-interview.md#round
 
 ## Open
 
-1. Whether toolchains are base (updated by the person) or the agent's layer (updated freely).
-2. Whether the agent runtime counts as the base; an agent that can update its own runtime can change its own limits.
-3. How an update reaches a box with no internet, only the LAN: from the workstation over the pipeline, or not at all.
-4. Whether an update can be rolled back the way the agent's layer can, and who decides.
-5. Whether the box updates itself on a schedule, or only on request.
-6. What the box does when the suite version on the workstation and on the box differ.
+1. Carded → [boot-image/placement/toolchains](placement/toolchains/card.md): Whether toolchains are base (updated by the person) or the agent's layer (updated freely).
+2. Carded → [boot-image/placement/agent-runtime](placement/agent-runtime/card.md): Whether the agent runtime counts as the base; an agent that can update its own runtime can change its own limits.
+3. Carded → [boot-image/updates/offline](updates/offline/card.md): How an update reaches a box with no internet, only the LAN: from the workstation over the pipeline, or not at all.
+4. Carded → [boot-image/updates/rollback](updates/rollback/card.md): Whether an update can be rolled back the way the agent's layer can, and who decides.
+5. Carded → [boot-image/updates/trigger](updates/trigger/card.md): Whether the box updates itself on a schedule, or only on request.
+6. Carded → [boot-image/updates/version-skew](updates/version-skew/card.md): What the box does when the suite version on the workstation and on the box differ.

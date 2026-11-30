@@ -48,9 +48,9 @@ On a conventional computer the agent runs as the engineer's user, and permission
 ## Open
 
 1. Carded → [permissions/root](permissions/root/card.md): Root of what: the whole box, or a sandbox on it. Resolve the tension above.
-2. When a snapshot is taken.
+2. Carded → [boot-image/snapshots/when](boot-image/snapshots/when/card.md): When a snapshot is taken.
 3. Exactly what survives a rollback.
 4. Whether fetching from the internet is a consequence, and whether spending tokens is.
 5. Whether a flash asks every time, or whether a lease granted for a task covers it.
-6. Whether the DUT gets its own "rollback": re-flashing a known-good image at the end of a task.
+6. Carded → [boot-image/snapshots/dut-state](boot-image/snapshots/dut-state/card.md): Whether the DUT gets its own "rollback": re-flashing a known-good image at the end of a task.
 7. Whether reading from the hardware is ever a consequence.
