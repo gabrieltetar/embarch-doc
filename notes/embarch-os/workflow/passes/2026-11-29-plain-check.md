@@ -2,7 +2,7 @@
 
 **Status:** draft, 2026-11-29.
 
-The owner's 29 answers to [the bench-box](2026-11-29-bench-box/questions.md) and [boot-image](2026-11-29-boot-image/questions.md) cards, restated in plain words for a check, because they were asked in the cards' own wording. Each line says what was decided and what the first box does. **Mark any line ✕ that is not what you meant**; its card goes back to `draft` and is asked again in plain words. "The agent's machine" is the virtual machine the box's LLM agent works in; "the base system" is the sealed Linux underneath it that runs Core.
+The owner's 29 answers to [the bench-box](2026-11-29-bench-box/questions.md) and [boot-image](2026-11-29-boot-image/questions.md) cards, restated in plain words for a check, because they were asked in the cards' own wording. Each line says what was decided and what the first box does. **The owner confirmed every line, 2026-11-30: "all good."** "The agent's machine" is the virtual machine the box's LLM agent works in; "the base system" is the sealed Linux underneath it that runs Core.
 
 ## The first proof
 
@@ -47,4 +47,4 @@ The owner's 29 answers to [the bench-box](2026-11-29-bench-box/questions.md) and
 
 ## Open
 
-1. Which lines the owner marks ✕.
+None: the owner confirmed all 29 lines.
