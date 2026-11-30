@@ -9,8 +9,18 @@
 | Depends on | `kernel/base`, `network/crosses`, `ui/surface`, `boot-image/layers`, `boot-image/build-site` |
 | Unblocks | — |
 | Recommended | E |
+| Needed by | after the first proof |
 
 What EmbArchOS is on the engineer's normal computer, its second role. The engineer already chose that computer's OS, Windows with WSL2 or Linux ([goals](../../../goals/00-goals.md)), and its work is not disposable; the owner's first test hosts EmbArchOS on the main PC, a T14, before the T480 becomes the box ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). The leaf: [README.md](README.md); the Open item it answers: [01-image.md](../01-image.md#open) item 5.
+
+## In plain words
+
+Besides the first test, what does your main PC run of EmbArchOS: only the tools that talk to the box, the agent's machine, or the whole box nested inside?
+
+- **A, tools only:** your PC keeps its own system and only runs the programs that talk to the box.
+- **B, the agent's machine:** your PC runs the same machine the box's agent works in, on top of your own system.
+- **C, the whole box, nested:** your PC runs the box's full setup in a virtual machine with the agent's machine inside it; this is how the first test runs.
+- **E, one agent machine on both:** your PC and the box run the same agent machine, and a working state on one can be sent to the other.
 
 ## The options
 
@@ -39,7 +49,7 @@ Round 8 put the first test on the owner's main PC, so there the box's images run
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29, on the first test only: **EmbArchOS runs in a virtual machine on the main PC's Windows, with the agent's machine nested inside it** (C, for that test). It needs nested virtualisation and the probe's USB passed into the virtual machine, both untried (inference). What the workstation runs after the first test is not yet asked.
 
 ## Open
 

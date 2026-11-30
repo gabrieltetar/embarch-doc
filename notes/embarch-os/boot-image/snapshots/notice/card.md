@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/snapshots/notice` |
-| State | draft |
+| State | kept-open |
 | Depends on | `network/crosses`, `ui/surface`, `shell/view`, `boot-image/layers`, `boot-image/placement/journal`, `boot-image/snapshots/workspace`, `boot-image/snapshots/retention`, `boot-image/snapshots/during-plan` |
 | Unblocks | `bench-box/first-proof/rollback-step` |
 | Recommended | F |
+| Needed by | after the first proof |
 
 Who hears about a rollback, and when. The named risk is a rollback that loses work the engineer wanted, such as a fix the agent made in passing ([12-idea](../../../12-idea-disposable-box.md#risks)); the opposite risk is a stream of notices the engineer learns to ignore. The leaf: [README.md](README.md); the Open item it answers: [02-snapshots.md](../../02-snapshots.md#open) item 5.
+
+## In plain words
+
+When the box rolls its own software back, when do you hear about it?
+
+- **A, never told:** it is in the box's log if you look.
+- **B, in the next report:** with a list of what it threw away.
+- **D, depending on what was lost:** at once if it threw away work nobody saved, otherwise not.
+- **F, logged, interrupted only for lost work:** every rollback is a log entry with what changed, shown with the next report with one tap to go back; you are told at once only when it threw away a change nobody had saved anywhere.
 
 ## The options
 
@@ -39,7 +49,7 @@ Every rollback is an entry in the host's task log, out of every rollback's reach
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

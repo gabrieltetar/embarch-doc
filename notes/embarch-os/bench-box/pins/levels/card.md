@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/pins/levels` |
-| State | draft |
+| State | kept-open |
 | Depends on | `drivers/pins`, `bench-box/pins/first-set`, `bench-box/hardware/enclosure`, `bench-box/first-proof/dut-and-plan` |
 | Unblocks | — |
 | Recommended | F |
+| Needed by | after the first proof |
 
 How the chip's lines meet a DUT whose logic level is not the chip's. The pins sit on a chip of their own wired to the DUT connector ([drivers/pins](../../../drivers/pins/card.md)), so any level matching goes on its board; the protection rules in the pins note are recommended, not decided. **The first DUT runs its I/O at 1.8 V by default**: the nRF54L15 DK's supply is 1.8 V, programmable to 3.3 V ([Nordic](https://docs.nordicsemi.com/r/bundle/ug_nrf54l15_dk/page/ug/nrf54l15_dk/hw_desription/power_supply.html)), so a fixed 3.3 V chip is wrong on day one. The leaf: [README.md](README.md); the Open item it answers: [03-instrument-pins.md](../../03-instrument-pins.md#open) item 4, its decision half; which voltages the owner's DUTs use is a fact to read from their schematics.
+
+## In plain words
+
+Boards run at different voltages, 1.8 V or 3.3 V; how does the box's pin board avoid driving a board at the wrong voltage?
+
+- **A, fixed 3.3 V:** a board at another voltage needs its own adapter.
+- **B, follow the board:** each line takes its voltage from the board itself, as a debug probe does.
+- **G, simple parts:** outputs only ever pull a line low, and inputs listen at the board's own voltage.
+- **F, measure first:** G's parts, and the pin board measures the board's voltage all the time and drives nothing until it is there and right.
 
 ## The options
 
@@ -39,7 +49,7 @@ The first pin set is two outputs that only ever pull low and one input that only
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

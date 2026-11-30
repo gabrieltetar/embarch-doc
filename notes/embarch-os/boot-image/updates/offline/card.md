@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/updates/offline` |
-| State | draft |
+| State | kept-open |
 | Depends on | `kernel/base`, `network/crosses`, `ui/surface`, `boot-image/build-site`, `boot-image/updates/trigger` |
 | Unblocks | — |
 | Recommended | F |
+| Needed by | after the first proof |
 
 How a signed image or suite release gets onto a bench with no route to the internet. [trigger](../trigger/card.md) decides when an update starts; this card decides how its bytes arrive and what checks them. The pipeline is the OS's own, LAN first ([round 3](../../../01-interview.md#round-3-human-view-agent-view-trust-audience)), and each side copies the other's signed log whenever it can reach it ([network/crosses](../../../network/crosses/card.md)). The leaf: [README.md](README.md); the Open item it answers: [03-updates.md](../../03-updates.md#open) item 3.
+
+## In plain words
+
+How does an update reach a box that is on your network but has no internet?
+
+- **B, from your main PC:** over the same link that carries the box's work.
+- **C, from a local server:** a folder on your network that the box fetches from.
+- **D, by hand:** you bring the update on a USB stick, and the box checks it is signed before installing.
+- **F, anything that carries it:** your PC, your laptop, your phone or a USB stick; the box checks the signature and never trusts the carrier.
 
 ## The options
 
@@ -39,7 +49,7 @@ The person carries the signed suite release, and later the signed image, to the 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

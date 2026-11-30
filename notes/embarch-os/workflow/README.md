@@ -32,7 +32,7 @@ After a pass, in the owner's session: run `python3 workflow/build.py`, run the g
 ## The decision lane
 
 1. **Take the queue top-down.** [queue.md](queue.md) lists `ready` cards first: those whose dependencies are all decided or kept open.
-2. **Ask up to four cards per AskUserQuestion round**, recommendation first, each question standing on its own: it names the card's subject, never a label the owner would have to look up.
+2. **Ask up to four cards per AskUserQuestion round**, recommendation first, each question standing on its own: it names the card's subject, never a label the owner would have to look up. **Ask from the card's "In plain words" section, and ask cards needed by the first proof before the rest** (owner, 2026-11-29). A card the owner finds premature is kept open with the reason, and returns once what it waits for has happened.
 3. **Record each answer in its card**, dated and marked the owner's, and set the card's state to `decided`, or to `kept-open` when the owner keeps it open. An answer that picks something no option offered is recorded as given, and the judge's options stay beside it.
 4. **Fold the answer upward**: the leaf's parent note moves the item from Open into its Decided list, and [01-interview.md](../01-interview.md) gets one row per round naming the cards it answered.
 5. Run `build.py`, the gate, commit, push.

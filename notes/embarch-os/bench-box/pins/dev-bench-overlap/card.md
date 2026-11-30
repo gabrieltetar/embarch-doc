@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/pins/dev-bench-overlap` |
-| State | draft |
+| State | kept-open |
 | Depends on | `drivers/pins`, `bench-box/pins/first-set`, `bench-box/hardware/enclosure` |
 | Unblocks | — |
 | Recommended | E |
+| Needed by | after the first proof |
 
 Which board presses a button or holds a line for a test. Round 5 says a simple bench needs no extra boards; the dev-bench board plays the DUT's BLE counterpart, and GPIO and analog stimulus on it are future scope, needing a new `Action` variant upstream first ([embarch-dev-bench/open.md](../../../../../embarch-dev-bench/open.md)). The pin chip is reached from a host study's `Instrument` step ([Core decision 104](../../../../../embarch-core/decisions/instruments.md)), the dev-bench board from a dev-bench study, and **Core runs one study at a time and a host study cannot drive the dev bench** ([hil/03-test.md](../../../../hil/03-test.md#a-run) item 8). The leaf: [README.md](README.md); the Open item it answers: [03-instrument-pins.md](../../03-instrument-pins.md#open) item 7.
+
+## In plain words
+
+When a test needs a button pressed or a wake line pulled, does the box's pin board do it, or the separate radio test board on the bench?
+
+- **A, the pin board:** every simple press is done by the box's pin board; the radio test board does radio only.
+- **B, the radio test board:** it learns to drive lines too, and the pin board keeps reset and reading.
+- **C, both:** the bench description says which board owns each line.
+- **E, named buttons:** as A, and a test that says "press the user button" finds the pin board line for it from the board's adapter.
 
 ## The options
 
@@ -39,7 +49,7 @@ A delivers round 5's "no extra boards" through the instrument door Core already 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/first-proof/report` |
-| State | draft |
+| State | decided |
 | Depends on | `network/crosses`, `ui/surface`, `bench-box/first-proof/scope`, `bench-box/first-proof/plan-format`, `bench-box/role/project-knowledge`, `bench-box/role/sorting/classes`, `bench-box/role/sorting/without-model` |
 | Unblocks | — |
 | Recommended | F |
@@ -39,7 +39,7 @@ The owner decided that the first box writes every result as a signed, hash-named
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, in G's form.** The result is a signed object kept on the host that names every input needed to repeat it (the firmware commit, the `embarch/` tree, the OS commit, the bench and unit, the task) and carries the digests the agent was given; the task page draws it, and the agent's own summary is a second object, labelled as its own. Re-running a result and checking its verdicts from the main PC come once evidence can cross.
 
 ## Open
 

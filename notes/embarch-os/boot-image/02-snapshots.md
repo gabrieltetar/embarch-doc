@@ -12,6 +12,8 @@
 - **Evidence builds run sealed, with a host-kept cache only they write**; the first box builds evidence pristine with no cache, downloads on the kept disk (owner, 2026-11-29, [boot-image/snapshots/build-cache](snapshots/build-cache/card.md)).
 - **A snapshot is kept while the log cites it**, uncited ones collected under a space threshold, a costly cited one reduced to its recipe (owner, 2026-11-29, [boot-image/snapshots/retention](snapshots/retention/card.md)).
 - **A rollback during a plan never asks**: it is a branch switch and every plan input is host-held; the first box defers it only while a guest-side step runs (owner, 2026-11-29, [boot-image/snapshots/during-plan](snapshots/during-plan/card.md)).
+- **Kept open until the first proof has run**: What does a rollback do about a DUT flashed from the world it rolls back (owner, 2026-11-29, [boot-image/snapshots/dut-state](snapshots/dut-state/card.md)).
+- **Kept open until the first proof has run**: May the agent roll back without telling anyone, or does every rollback reach the engineer (owner, 2026-11-29, [boot-image/snapshots/notice](snapshots/notice/card.md)).
 
 ## Bench box
 

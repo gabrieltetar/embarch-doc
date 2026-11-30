@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/snapshots/dut-state` |
-| State | draft |
+| State | kept-open |
 | Depends on | `drivers/pins`, `boot-image/placement/journal`, `boot-image/snapshots/when`, `boot-image/snapshots/workspace`, `boot-image/snapshots/build-cache`, `boot-image/snapshots/retention` |
 | Unblocks | — |
 | Recommended | F |
+| Needed by | after the first proof |
 
 What happens to the board when the world that built its firmware is rolled back. The DUT is not disposable: a flash changes a board no snapshot covers ([12-idea](../../../12-idea-disposable-box.md#risks)), and touching hardware is a consequence that asks ([round 3](../../../01-interview.md#round-3-human-view-agent-view-trust-audience)). The answer decides whether the agent's next step knows what the board holds and from which world. The leaf: [README.md](README.md); the Open items it answers: [02-snapshots.md](../../02-snapshots.md#open) item 6, and [12-idea-disposable-box.md](../../../12-idea-disposable-box.md#open) item 6, whether the DUT gets its own rollback, which is this card's option D.
+
+## In plain words
+
+When the box rolls its own software back, what happens to a board it already flashed from the software it threw away?
+
+- **A, nothing:** the board is outside the box, and the record says what was flashed.
+- **B, flag it:** the box notes which boards hold firmware built in the discarded state and says so before the next run.
+- **D, reflash every task:** each task ends by putting known-good firmware back on the board.
+- **F, keep track:** every flash records which build and which saved state it came from, the box keeps that build, and reflashing the board is offered to you, never automatic.
 
 ## The options
 
@@ -39,7 +49,7 @@ Core already holds what matters: what it flashed, kept across restarts; every fl
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

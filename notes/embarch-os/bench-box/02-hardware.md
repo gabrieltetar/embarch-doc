@@ -7,7 +7,7 @@ What class of computer the bench box is. Only its memory is decided; the process
 ## Decided
 
 - **One small box at the bench** (owner, [round 1](../01-interview.md#round-1-method-scope-layout-model)).
-- **The first real box is a spare Lenovo ThinkPad T480**, an x86 laptop, and **the first test hosts EmbArchOS on the owner's main PC, a Lenovo T14** (owner, [round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). Item 1 below stays open for the boxes after it.
+- **The first real box is a spare Lenovo ThinkPad T480**, an x86 laptop, and **the first test hosts EmbArchOS on the owner's main PC, a Lenovo T14** (owner, [round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). Item 1 below stays open for the boxes after it. **On the main PC, the first test runs EmbArchOS in a virtual machine under Windows**, with the agent's machine nested inside it (owner, 2026-11-29, [boot-image/workstation](../boot-image/workstation/card.md)).
 - **It builds firmware from a commit, which sizes it at 8–16 GB of RAM** ([round 4](../01-interview.md#round-4-the-fork)).
 - **The model is in the cloud**, so the box needs no neural processing unit (NPU, a chip for running models) and no GPU for the agent ([round 1](../01-interview.md#round-1-method-scope-layout-model)).
 - **Its own pins are wired to the DUT** ([round 5](../01-interview.md#round-5-the-box-on-its-own)), which favours a board that exposes general-purpose input/output (GPIO) pins.

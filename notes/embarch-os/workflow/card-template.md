@@ -4,6 +4,8 @@
 
 The shape every card takes. A card is `card.md` in its leaf folder, beside the leaf's `README.md`, and decides exactly one question. [build.py](build.py) reads the field table, so **the field names and their order are fixed**; everything below the table is prose for the owner.
 
+**Plain words and Needed by are the owner's rule (2026-11-29)**, after a round of questions read as jargon: the decision lane asks a card from its "In plain words" section, and asks cards needed by the first proof before the rest. [build.py](build.py) refuses a card still to be asked without either.
+
 ## The rating scales
 
 **Innovation**, the owner's weight ([round 6](../01-interview.md#round-6-the-process-from-here)):
@@ -42,8 +44,16 @@ Copy from the line below; replace every `<…>`.
 | Depends on | `<id>`, `<id>`, or — |
 | Unblocks | `<id>`, `<id>`, or — |
 | Recommended | <option letter> |
+| Needed by | first proof, or after the first proof |
 
 <Two or three sentences: what is being decided, and why it matters to the box. Link the leaf's README.md and the note whose Open item this was.>
+
+## In plain words
+
+<The question in one sentence that someone who has not read the briefs understands: no part numbers, protocols, tool names, file names or option letters standing alone.>
+
+- **<letter>, <short name>:** <the option in one plain sentence>.
+- **<letter>, <short name>:** <…>.
 
 ## The options
 

@@ -18,6 +18,7 @@ The decisions the smallest box has to exercise, all the owner's:
 - **The first proof runs an nRF54L15 DK with a public proof firmware and a planted regression**, its first commit the Zephyr shell sample run as a host study (owner, 2026-11-29, [bench-box/first-proof/dut-and-plan](first-proof/dut-and-plan/card.md)).
 - **A plan is a signed task object of a closed kind** (`run`, `bisect`, `repeat`, `check`) with a declared rule table; `run` first, `bisect` next (owner, 2026-11-29, [bench-box/first-proof/plan-format](first-proof/plan-format/card.md)).
 - **The first proof breaks the guest mid-hunt and the box recovers on its own**; the first run of it is a cued disk snapshot and restart after the report (owner, 2026-11-29, [bench-box/first-proof/rollback-step](first-proof/rollback-step/card.md)).
+- **The first proof's report is a result that can be re-run**: a signed object naming every input, drawn on the task page, with the agent's summary kept apart (owner, 2026-11-29, [bench-box/first-proof/report](first-proof/report/card.md)).
 
 ## The proof
 

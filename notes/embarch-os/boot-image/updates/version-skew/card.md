@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/updates/version-skew` |
-| State | draft |
+| State | kept-open |
 | Depends on | `network/crosses`, `boot-image/layers`, `boot-image/identity`, `boot-image/updates/trigger` |
 | Unblocks | — |
 | Recommended | F |
+| Needed by | after the first proof |
 
 What a hand-off from the engineer's agent does when the two roles run different suite or OS versions. Nothing crosses the pipeline as a request: two signed logs, each side appending its own typed objects ([network/crosses](../../../network/crosses/card.md)). So the skew that matters is not the wire but what the work assumed: the `embarch-api` tools, the plan format, the toolchain. The leaf: [README.md](README.md); the Open item it answers: [03-updates.md](../../03-updates.md#open) item 6.
+
+## In plain words
+
+What happens when the box runs a different EmbArch version from your main PC?
+
+- **A, nothing:** each side refuses a message it does not understand.
+- **B, a warning:** the box says its version, your PC warns, and work goes on.
+- **D, recorded:** each task says which versions it was written for; the box records both in the result and refuses only what it cannot read.
+- **F, run it in the matching version:** the box runs the task in an agent machine at the version it was written for, when it has one.
 
 ## The options
 
@@ -39,7 +49,7 @@ D, acting as B on a version mismatch and as A on a schema mismatch, is the suite
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

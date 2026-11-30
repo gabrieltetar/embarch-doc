@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/pins/power-switching` |
-| State | draft |
+| State | kept-open |
 | Depends on | `drivers/pins`, `permissions/root`, `bench-box/pins/first-set`, `bench-box/hardware/enclosure` |
 | Unblocks | — |
 | Recommended | F |
+| Needed by | after the first proof |
 
 Whether the box may cut and restore the DUT's power, for a DUT that hangs hard, and through which part. Touching hardware asks (round 3); every hardware act goes through Core under the lease; the decided gate already puts a current-limited switch on every bench port's VBUS ([drivers/pins](../../../drivers/pins/card.md)). A HIL test may name `power_cycle` as a precondition, and hardware safety is an authoring concern with no envelope enforced at runtime ([hil/03-test.md](../../../../hil/03-test.md#benches)). The leaf: [README.md](README.md); the Open item it answers: [03-instrument-pins.md](../../03-instrument-pins.md#open) item 5.
+
+## In plain words
+
+Can the box turn the board's power off and on, and how?
+
+- **A, no:** a hung board is reset with its reset line, the probe, or by a person.
+- **B, the USB power:** the box switches the power on the board's USB connection.
+- **D, a bench supply:** a lab power supply the box controls like any other instrument.
+- **F, power you can watch:** the box switches the power and measures the board's current all the time, so a hang, a sleep-current change or a short shows in every run.
 
 ## The options
 
@@ -39,7 +49,7 @@ B needs no new part, because the gate already puts a current-limited switch on e
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/role/source-edits` |
-| State | draft |
+| State | kept-open |
 | Depends on | `bench-box/role/self-start`, `bench-box/first-proof/plan-format`, `kernel/base`, `network/crosses` |
 | Unblocks | — |
 | Recommended | E |
+| Needed by | after the first proof |
 
 Whether the box's agent may change firmware source on a task it was handed, for example to try a one-line fix during a bisect. The box builds from a commit so every result traces to source (round 4); since round 8 the engineer may develop inside the box's guest, so the engineer's own edits are allowed and this card is about the agent's; pushing is a consequence that asks (round 3); and what the agent changes in its guest's OS definition is kept as a diff it can propose ([kernel/base](../../../kernel/base/card.md)). `embarch-api` never runs a tree-mutating `git` subcommand and builds the tree as it stands ([embarch-api spec](../../../../../embarch-api/spec.md)). The leaf: [README.md](README.md); the Open item it answers: [01-role.md](../../01-role.md#open) item 4.
+
+## In plain words
+
+May the box's agent change firmware code itself while it works on a task?
+
+- **A, never:** the box builds exactly the code it was handed.
+- **C, on scratch copies:** it may try changes on throwaway commits that never leave the box unasked.
+- **D, scratch and propose:** as C, and a change that passes is offered to you.
+- **E, narrow it down, then propose:** after finding the commit that broke things, the box undoes pieces of it to find the smallest piece at fault; the agent writes a fix, the box tests it, and a fix that passes is offered to you.
 
 ## The options
 
@@ -39,7 +49,7 @@ Under A every result names a commit the workstation already has, so "every resul
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 

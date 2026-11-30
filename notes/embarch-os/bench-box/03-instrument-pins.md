@@ -9,6 +9,9 @@ The bench box's own pins, wired to the DUT. With them a simple bench needs no ex
 - **The box is an instrument**: its own general-purpose input/output (GPIO) pins drive the DUT's reset and boot lines and read its signals, so a simple bench needs no extra boards (owner, [round 5](../01-interview.md#round-5-the-box-on-its-own), [14-idea-box-is-an-instrument.md](../14-idea-box-is-an-instrument.md)).
 - **The suite runs on the box unchanged** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)). That decision and this one pull against each other; see Open.
 - **The first pin chip drives the DUT's reset only**, one open-drain output; F, every line with read-back, was recommended and not taken (owner, 2026-11-29, [bench-box/pins/first-set](pins/first-set/card.md)).
+- **Kept open until the first proof has run**: Do the box's pins take over simple line stimulus from the dev-bench board (owner, 2026-11-29, [bench-box/pins/dev-bench-overlap](pins/dev-bench-overlap/card.md)).
+- **Kept open until the first proof has run**: How do the pin chip's lines match the DUT's logic voltage (owner, 2026-11-29, [bench-box/pins/levels](pins/levels/card.md)).
+- **Kept open until the first proof has run**: Is switching the DUT's power in scope, and if so, through what (owner, 2026-11-29, [bench-box/pins/power-switching](pins/power-switching/card.md)).
 
 ## What the pins do
 

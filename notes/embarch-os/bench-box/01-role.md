@@ -20,6 +20,7 @@ What the bench box is for, what it does without being asked, and what it never d
 - **A result is sorted on three axes**: Core's own outcome plus did not build and did not flash, novelty by lesson, and attribution confirmed only by a check (owner, 2026-11-29, [bench-box/role/sorting/classes](role/sorting/classes/card.md)).
 - **A hand-off carries the project's `embarch/` folder as a tree by hash beside the commit**; the first box keeps its own config per project, passed with `--config` (owner, 2026-11-29, [bench-box/role/project-knowledge](role/project-knowledge/card.md)).
 - **The model writes the rules that replace it**: each failure it sorts leaves a recogniser, and code sorts that failure from then on; the first box sorts the verdict and a bench fault with no model (owner, 2026-11-29, [bench-box/role/sorting/without-model](role/sorting/without-model/card.md)).
+- **Kept open until the first proof has run**: Does the box's agent ever edit firmware source on a task it was handed (owner, 2026-11-29, [bench-box/role/source-edits](role/source-edits/card.md)).
 
 ## What the box does
 

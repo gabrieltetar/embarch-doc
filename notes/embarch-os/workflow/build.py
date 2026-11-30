@@ -28,6 +28,10 @@ SKIP_DIRS = {"workflow"}
 CARD_STATES = ("draft", "asked", "decided", "kept-open")
 DONE_STATES = ("decided", "kept-open")
 CARD_FIELDS = ("Id", "State", "Depends on", "Unblocks", "Recommended")
+# Required of a card still to be asked, so the decision lane can ask it in plain words and in time
+# (owner, 2026-11-29). A decided card written before the rule may lack both.
+NEEDED_BY = ("first proof", "after the first proof")
+PLAIN_HEADING = "## In plain words"
 
 NUMBERED_NOTE = re.compile(r"^\d{2}-.+\.md$")
 OPEN_ITEM = re.compile(r"^(\d+)\.\s+(.*)$")
@@ -63,7 +67,7 @@ def parse_card(path: Path, errors: list[str]) -> dict:
     fields = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         m = FIELD_ROW.match(line)
-        if m and m.group(1) in CARD_FIELDS and m.group(1) not in fields:
+        if m and m.group(1) in CARD_FIELDS + ("Needed by",) and m.group(1) not in fields:
             fields[m.group(1)] = m.group(2)
     where = rel(path)
     missing = [f for f in CARD_FIELDS if f not in fields]
@@ -76,6 +80,12 @@ def parse_card(path: Path, errors: list[str]) -> dict:
     state = fields.get("State", "").strip("` ")
     if state not in CARD_STATES:
         errors.append(f"{where}: State {state!r} is not one of {', '.join(CARD_STATES)}")
+    needed_by = fields.get("Needed by", "").strip("` ")
+    if state not in DONE_STATES:
+        if needed_by not in NEEDED_BY:
+            errors.append(f"{where}: a card still to be asked needs a Needed by row: {' or '.join(NEEDED_BY)}")
+        if PLAIN_HEADING not in path.read_text(encoding="utf-8").splitlines():
+            errors.append(f"{where}: a card still to be asked needs a '{PLAIN_HEADING}' section")
     return {
         "id": expected,
         "path": path,
@@ -83,6 +93,7 @@ def parse_card(path: Path, errors: list[str]) -> dict:
         "depends": CARD_ID.findall(fields.get("Depends on", "")),
         "unblocks": CARD_ID.findall(fields.get("Unblocks", "")),
         "recommended": fields.get("Recommended", "").strip(),
+        "needed_by": needed_by,
         "title": path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip(),
     }
 
@@ -239,7 +250,7 @@ def build_queue(cards, errors) -> str:
     while remaining:
         free = sorted(
             (c for c in remaining.values() if all(d in placed or d not in pending for d in c["depends"])),
-            key=lambda c: (-reach(c["id"]), c["id"]),
+            key=lambda c: (c["needed_by"] != NEEDED_BY[0], -reach(c["id"]), c["id"]),
         )
         if not free:
             cycle = ", ".join(f"`{i}`" for i in sorted(remaining))
@@ -256,7 +267,7 @@ def build_queue(cards, errors) -> str:
 
     def row(c, extra):
         return (f"| [`{c['id']}`](../{rel(c['path'])}) | {c['title'].split(': ', 1)[-1]} "
-                f"| {c['state']} | {c['recommended'] or '—'} | {extra} |")
+                f"| {c['needed_by'] or '—'} | {c['state']} | {c['recommended'] or '—'} | {extra} |")
 
     out = [
         "# workflow: the decision queue",
@@ -264,8 +275,8 @@ def build_queue(cards, errors) -> str:
         *status_lines("the cards"),
         "",
         "Every card not yet `decided` or `kept-open`. **Ready** cards have every dependency done and "
-        "are asked first, the one that unblocks most at the top; **blocked** cards follow in dependency "
-        "order ([README.md](README.md#the-decision-lane)).",
+        "are asked first: those needed by the first proof, then the one that unblocks most; "
+        "**blocked** cards follow in dependency order ([README.md](README.md#the-decision-lane)).",
         "",
         f"**{len(ready)} ready, {len(blocked)} blocked, "
         f"{sum(c['state'] in DONE_STATES for c in cards.values())} done.**",
@@ -274,13 +285,13 @@ def build_queue(cards, errors) -> str:
         "",
     ]
     if ready:
-        out += ["| Card | Question | State | Recommended | Unblocks |", "|---|---|---|---|---|"]
+        out += ["| Card | Question | Needed by | State | Recommended | Unblocks |", "|---|---|---|---|---|---|"]
         out += [row(c, reach(c["id"])) for c in ready]
     else:
         out.append("Nothing is ready.")
     out += ["", "## Blocked", ""]
     if blocked:
-        out += ["| Card | Question | State | Recommended | Waits on |", "|---|---|---|---|---|"]
+        out += ["| Card | Question | Needed by | State | Recommended | Waits on |", "|---|---|---|---|---|---|"]
         out += [row(c, ", ".join(f"`{d}`" for d in blockers(c))) for c in blocked]
     else:
         out.append("Nothing is blocked.")

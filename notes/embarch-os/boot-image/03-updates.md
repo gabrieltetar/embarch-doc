@@ -12,6 +12,9 @@ How the bench box changes on purpose: the OS base, the hosted suite, and the age
 - **Toolchains are read-only volumes the host attaches, named by the project's commit**; the first box caches what the commit names on the guest's kept disk (owner, 2026-11-29, [boot-image/placement/toolchains](placement/toolchains/card.md)).
 - **The host's model gateway is the agent's only door to the model**, holding the credential, metering tokens and logging every exchange; the first proof pins Claude Code in the guest image (owner, 2026-11-29, [boot-image/placement/agent-runtime](placement/agent-runtime/card.md)).
 - **The guest is pulled by work and the host moves only on the agent's tried proposal and the person's signature**; the first box updates only when the person asks (owner, 2026-11-29, [boot-image/updates/trigger](updates/trigger/card.md)).
+- **Kept open until the first proof has run**: How does an update reach a box that has the LAN but no internet (owner, 2026-11-29, [boot-image/updates/offline](updates/offline/card.md)).
+- **Kept open until the first proof has run**: Can an update be rolled back the way the agent's world can, and who decides (owner, 2026-11-29, [boot-image/updates/rollback](updates/rollback/card.md)).
+- **Kept open until the first proof has run**: What does the box do when its suite version differs from the workstation's (owner, 2026-11-29, [boot-image/updates/version-skew](updates/version-skew/card.md)).
 
 ## Bench box
 

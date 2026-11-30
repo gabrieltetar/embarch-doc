@@ -5,12 +5,22 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/updates/rollback` |
-| State | draft |
+| State | kept-open |
 | Depends on | `kernel/base`, `boot-image/layers`, `boot-image/placement/journal`, `boot-image/placement/agent-runtime`, `boot-image/snapshots/when`, `boot-image/snapshots/retention`, `boot-image/build-site`, `boot-image/identity` |
 | Unblocks | — |
 | Recommended | F |
+| Needed by | after the first proof |
 
 How an update is undone, and whose call it is. An OS update boots into the second slot and is kept only if a smoke plan passes, and a sealed host is repaired by slot or reimage, never by login ([kernel/base](../../../kernel/base/card.md)); this card decides what happens after that first boot, when a regression shows up later. The leaf: [README.md](README.md); the Open item it answers: [03-updates.md](../../03-updates.md#open) item 4.
+
+## In plain words
+
+Can an update be undone, and who decides?
+
+- **A, only automatically:** the box goes back if the new version fails to start or fails its checks; after that, problems are fixed by a newer update.
+- **B, you, any time:** the previous version stays installable and you switch back with one act.
+- **E, split:** the agent's machine can be undone by the agent like any rollback; the box's base system and the EmbArch tools only by you.
+- **F, the agent finds the guilty update:** when a result changes after an update, the agent re-runs the test on each version in between and tells you which one changed it, with the rollback that implies.
 
 ## The options
 
@@ -39,7 +49,7 @@ A guest-image update is undone the way the agent's world always is, by reverting
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on this and eight other cards: "Seems a little early to think about this." It returns to the queue, in plain words, once the first proof has run.
 
 ## Open
 
