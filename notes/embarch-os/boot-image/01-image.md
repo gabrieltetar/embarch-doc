@@ -11,6 +11,10 @@ What is on the bench box's disk, and how it is split. A conventional computer is
 - **Builds run on the box, from a commit** ([round 4](../01-interview.md#round-4-the-fork)), so the image carries the firmware toolchains.
 - **What it boots on is open** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds), [kernel/](../kernel/README.md)).
 - **The agent's world is a tree of states**: a rollback starts a new branch on an older node and deletes nothing; the first box has a snapshotted system disk and a kept disk that no rollback touches (owner, 2026-11-29, [boot-image/layers](layers/card.md)).
+- **The journal is the box's signed log**: task steps and lessons as signed, hash-named objects stamped with their writer; the first box appends them, hash-chained, to a host folder the guest reads only (owner, 2026-11-29, [boot-image/placement/journal](placement/journal/card.md)).
+- **Toolchains are read-only volumes the host attaches, named by the project's commit**; the first box caches what the commit names on the guest's kept disk (owner, 2026-11-29, [boot-image/placement/toolchains](placement/toolchains/card.md)).
+- **Images are built and signed in CI; the box tests each agent proposal as a candidate guest** before the person sees it; the first box builds no image (owner, 2026-11-29, [boot-image/build-site](build-site/card.md)).
+- **A project defines its guest as a fragment over the shared image**; the first box runs one guest image for every project, a project's own container allowed inside (owner, 2026-11-29, [boot-image/per-project](per-project/card.md)).
 
 ## Bench box
 

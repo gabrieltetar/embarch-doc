@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/placement/toolchains` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/base`, `boot-image/layers` |
 | Unblocks | `boot-image/per-project`, `boot-image/snapshots/build-cache`, `boot-image/updates/trigger` |
 | Recommended | F |
@@ -39,7 +39,7 @@ Today the toolchain is a claim. F makes it an observation: the host attached exa
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through D.** The project's commit names its toolchain; the host fetches that set once, checks its hash, keeps it read-only outside both images and every snapshot, and attaches it to the guest, and the build's record carries the hash as something the host observed. The first box fetches what the commit names into a cache on the guest's kept disk.
 
 ## Open
 

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/placement/journal` |
-| State | draft |
+| State | decided |
 | Depends on | `filesystem/memory`, `network/crosses`, `permissions/root`, `kernel/base`, `boot-image/layers` |
 | Unblocks | `boot-image/placement/agent-runtime`, `boot-image/snapshots/when`, `boot-image/snapshots/retention`, `boot-image/snapshots/notice`, `boot-image/snapshots/dut-state`, `boot-image/updates/rollback`, `bench-box/first-proof/rollback-step` |
 | Recommended | D |
@@ -38,7 +38,7 @@ A host folder written by the task runner, mounted read-only in the guest, is all
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **D, reached through A.** The task log and the agent's lessons are signed, hash-named objects in the box's own log, each stamped with its writer, a lesson never edited, only superseded. The first box appends hash-chained entries in D's format to a host folder through the task runner, read-only to the guest; they become signed objects once the runner holds a box key, and leave the box when replication runs.
 
 ## Open
 

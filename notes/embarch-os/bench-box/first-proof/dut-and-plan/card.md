@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/first-proof/dut-and-plan` |
-| State | draft |
+| State | decided |
 | Depends on | `bench-box/first-proof/scope`, `bench-box/pins/first-set`, `drivers/pins` |
 | Unblocks | `bench-box/first-proof/plan-format`, `bench-box/pins/levels` |
 | Recommended | E |
@@ -41,7 +41,7 @@ F runs today with no new firmware: an nRF54L15 DK is the family Core flashes thr
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through F.** An nRF54L15 DK runs a small public Zephyr proof firmware whose history of about sixteen commits holds one regression the owner plants at a known commit; its first commit is the Zephyr shell sample, run as a host study and baselined from today's host. Asked after the owner chose a reset-only first pin set ([pins/first-set](../../pins/first-set/card.md)): reading E's done GPIO needs an input that set does not carry, so the planted regression shows as a failing shell command until an input line is added (inference).
 
 ## Open
 

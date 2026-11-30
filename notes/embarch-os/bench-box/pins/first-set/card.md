@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/pins/first-set` |
-| State | draft |
+| State | decided |
 | Depends on | `drivers/pins`, `bench-box/first-proof/scope` |
 | Unblocks | `bench-box/first-proof/dut-and-plan`, `bench-box/pins/levels`, `bench-box/pins/power-switching`, `bench-box/pins/dev-bench-overlap` |
 | Recommended | F |
@@ -41,7 +41,7 @@ The first firmware runs an SCPI instrument and an edge stream, and a stream need
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **A, reset only.** The first pin chip drives one open-drain output, the DUT's reset. F, every line both ways with read-back, was recommended and not taken.
 
 ## Open
 

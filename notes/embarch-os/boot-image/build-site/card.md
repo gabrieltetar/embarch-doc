@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/build-site` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/base`, `network/crosses`, `permissions/root`, `boot-image/layers` |
 | Unblocks | `boot-image/identity`, `boot-image/updates/trigger`, `boot-image/updates/offline`, `boot-image/updates/rollback`, `boot-image/workstation` |
 | Recommended | F |
@@ -39,7 +39,7 @@ The first box builds nothing: a stock Debian 13 install and a stock cloud image,
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, with both signed images built in CI, reached through G.** The first box builds no image: a stock Debian host and a stock Debian cloud image for the guest, set up by a script that becomes the definition's first draft. Once the definition exists, CI builds and signs the host and guest images, and the box builds and smoke-tests a candidate guest from each diff the agent proposes, attaching the comparison before the person sees it.
 
 ## Open
 

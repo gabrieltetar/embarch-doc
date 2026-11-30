@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/snapshots/workspace` |
-| State | draft |
+| State | decided |
 | Depends on | `permissions/root`, `kernel/base`, `network/crosses`, `boot-image/layers` |
 | Unblocks | `boot-image/snapshots/build-cache`, `boot-image/snapshots/during-plan`, `boot-image/snapshots/notice`, `boot-image/snapshots/dut-state`, `bench-box/hardware/storage`, `bench-box/role/source-edits` |
 | Recommended | F |
@@ -39,7 +39,7 @@ One kept disk for every source tree is one XML attribute, and with the filesyste
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **C, outside, on the host.** The host checks the commit out and gives it to the guest read-only; builds write to a scratch area of their own. F, two owners with the engineer's tree on a guest disk and one path into evidence, reached through E, was recommended and not taken.
 
 ## Open
 

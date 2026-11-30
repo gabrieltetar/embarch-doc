@@ -105,6 +105,8 @@ The decision lane over [the first research pass](workflow/passes/2026-11-29-benc
 | Round | Cards answered | Recommended, not taken |
 |---|---|---|
 | 1 | [boot-image/layers](boot-image/layers/card.md) **F through G**, a tree of states; [bench-box/first-proof/scope](bench-box/first-proof/scope/card.md) **F**, the overnight hunt, laddered; [bench-box/role/duts-per-box](bench-box/role/duts-per-box/card.md) **F**, a twin as the control; [bench-box/role/submitters](bench-box/role/submitters/card.md) **E through B**, delegated capabilities | — |
+| 2 | [bench-box/pins/first-set](bench-box/pins/first-set/card.md) **A**, reset only; [boot-image/placement/journal](boot-image/placement/journal/card.md) **D through A**, the box's signed log; [boot-image/placement/toolchains](boot-image/placement/toolchains/card.md) **F through D**, read-only volumes named by the commit; [bench-box/hardware/processor-class](bench-box/hardware/processor-class/card.md) **F**, the computer is a part | pins/first-set: F, every line with read-back |
+| 3 | [bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md) **E through F**, a proof firmware with a planted regression on an nRF54L15 DK; [boot-image/build-site](boot-image/build-site/card.md) **F**, CI-signed images, agent proposals tested as candidates; [boot-image/per-project](boot-image/per-project/card.md) **D through A**, a project fragment over the shared image; [boot-image/snapshots/workspace](boot-image/snapshots/workspace/card.md) **C**, host checkouts read-only to the guest | snapshots/workspace: F through E, two owners and one path into evidence |
 
 ## Open
 

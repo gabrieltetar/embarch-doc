@@ -9,6 +9,7 @@ How the bench box changes on purpose: the OS base, the hosted suite, and the age
 - **The suite runs on EmbArchOS unchanged** (owner, [round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)), so it keeps its own release and install path.
 - **Disposable box; consequences ask** ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
 - **The model is in the cloud** ([round 1](../01-interview.md#round-1-method-scope-layout-model)): an update is never needed to change the model.
+- **Toolchains are read-only volumes the host attaches, named by the project's commit**; the first box caches what the commit names on the guest's kept disk (owner, 2026-11-29, [boot-image/placement/toolchains](placement/toolchains/card.md)).
 
 ## Bench box
 

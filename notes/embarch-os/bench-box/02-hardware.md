@@ -11,6 +11,7 @@ What class of computer the bench box is. Only its memory is decided; the process
 - **It builds firmware from a commit, which sizes it at 8–16 GB of RAM** ([round 4](../01-interview.md#round-4-the-fork)).
 - **The model is in the cloud**, so the box needs no neural processing unit (NPU, a chip for running models) and no GPU for the agent ([round 1](../01-interview.md#round-1-method-scope-layout-model)).
 - **Its own pins are wired to the DUT** ([round 5](../01-interview.md#round-5-the-box-on-its-own)), which favours a board that exposes general-purpose input/output (GPIO) pins.
+- **The computer is a replaceable part**: any x86-64 machine with virtualisation that boots the image is a box, nothing about the bench lives on it; the T480 is the reference, an N100-class PC the buyable one (owner, 2026-11-29, [bench-box/hardware/processor-class](hardware/processor-class/card.md)).
 
 ## The two classes
 

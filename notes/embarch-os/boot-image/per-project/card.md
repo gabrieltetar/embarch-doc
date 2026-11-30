@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/per-project` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/base`, `boot-image/layers`, `boot-image/placement/toolchains` |
 | Unblocks | `boot-image/snapshots/build-cache`, `bench-box/role/project-knowledge` |
 | Recommended | D |
@@ -39,7 +39,7 @@ Under the toolchains pick the guest image carries only generic tools, the same f
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **D, composed over the shared image, reached through A with E allowed.** A project carries a small fragment over the shared guest definition (toolchain pins, extra packages), and the box composes the project's world as a branch of the one image. The first box runs one guest image for every project, and a project with its own container image may run it inside.
 
 ## Open
 

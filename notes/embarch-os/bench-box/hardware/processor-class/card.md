@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/hardware/processor-class` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/family`, `kernel/base`, `drivers/pins`, `bench-box/role/duts-per-box` |
 | Unblocks | `bench-box/hardware/enclosure`, `bench-box/hardware/storage` |
 | Recommended | F |
@@ -41,7 +41,7 @@ The T480 already forces the one definition to `x86_64` first, so an N100-class m
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, the computer is a replaceable part.** Nothing about the bench lives on the computer: the pins, the gate, the face, the hub and the DUT's identity live in the bench head, and everything unique the box writes is replicated off it. Any x86-64 machine with hardware virtualisation that boots the image is a box; the T480 is the reference now, and an N100-class PC is admitted as the buyable reference.
 
 ## Open
 
