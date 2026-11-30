@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/snapshots/build-cache` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/base`, `boot-image/placement/toolchains`, `boot-image/per-project`, `boot-image/snapshots/workspace` |
 | Unblocks | `boot-image/snapshots/retention`, `boot-image/snapshots/during-plan`, `boot-image/snapshots/dut-state`, `bench-box/hardware/storage` |
 | Recommended | F |
@@ -39,7 +39,7 @@ Downloads on the kept disk, each named by its version or its git object id, are 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through D with E's rule.** Evidence builds run in a throwaway build guest booted from the signed guest image, given the host's read-only checkout and the project's toolchain volume, with a cache the host keeps by content hash that only such builds write. The first box keeps downloads on the kept disk and the compiler cache in the rollback, and builds evidence pristine with no cache.
 
 ## Open
 

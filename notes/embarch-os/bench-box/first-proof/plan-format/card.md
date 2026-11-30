@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/first-proof/plan-format` |
-| State | draft |
+| State | decided |
 | Depends on | `processes/unit`, `shell/view`, `network/crosses`, `bench-box/first-proof/scope`, `bench-box/first-proof/dut-and-plan` |
 | Unblocks | `bench-box/role/project-knowledge`, `bench-box/role/sorting/classes`, `bench-box/role/sorting/without-model`, `bench-box/role/source-edits`, `bench-box/first-proof/report` |
 | Recommended | E |
@@ -39,7 +39,7 @@ For one plan at one commit the steps around the plan are always the same five, a
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through F.** A test plan is a signed task object of a closed kind the runner knows (`run`, `bisect`, `repeat`, `check`), each carrying a declared rule table and nothing else. The first kind, `run`, is F's fixed sequence: fetch the commit, build it, flash it, start the study, write the result; `bisect` comes next, for the hunt.
 
 ## Open
 

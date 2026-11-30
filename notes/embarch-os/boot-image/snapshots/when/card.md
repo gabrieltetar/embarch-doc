@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/snapshots/when` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/family`, `processes/unit`, `boot-image/layers`, `boot-image/placement/journal` |
 | Unblocks | `boot-image/snapshots/retention`, `boot-image/snapshots/during-plan`, `boot-image/snapshots/notice`, `boot-image/snapshots/dut-state`, `boot-image/updates/rollback`, `bench-box/first-proof/rollback-step` |
 | Recommended | G |
@@ -39,7 +39,7 @@ The triggers in the leaf do not exclude each other, and each covers a gap the ot
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **G, reached through H.** The box snapshots the agent's world whenever it is about to be cited: before every act whose record will name it (a build whose artifact goes to Core, a flash, a proposed diff, a push or a message, a result), and the node's hash goes into the act's record. The first box's snapshot service takes four triggers: on request, on a timer, at each runner task, and before an update.
 
 ## Open
 

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/hardware/storage` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/base`, `network/crosses`, `bench-box/hardware/processor-class` |
 | Unblocks | — |
 | Recommended | F |
@@ -39,7 +39,7 @@ One SSD is the drive the T480 already has, partitioned so that every partition m
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **C, one SSD.** Space for the host's two slots, a host data partition for Core's store, the task log, the result objects and the keys, and a partition holding the guest's image and its snapshots. F, two drives split by trust with nothing unique on the box, reached through C, was recommended and not taken.
 
 ## Open
 

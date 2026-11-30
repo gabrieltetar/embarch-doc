@@ -35,6 +35,8 @@ On a conventional computer the agent runs as the engineer's user, and permission
 
 **Resolved by the owner, 2026-11-29** ([permissions/root](permissions/root/card.md)): the agent is root of its own virtual machine, and nobody is root of the host that runs Core; later the bench sits behind a chip that opens only under a grant the person signed off the box. The owner confirmed that root of its own machine is what "root on the box" meant.
 
+**When a snapshot is taken is decided too** (owner, 2026-11-29, [boot-image/snapshots/when](boot-image/snapshots/when/card.md)): whenever the world is about to be cited, before every act whose record will name it; the first box snapshots on request, on a timer, per runner task and before an update.
+
 ## Where it lands
 
 [permissions/01-consequences.md](permissions/01-consequences.md), [boot-image/02-snapshots.md](boot-image/02-snapshots.md), [kernel/02-what-the-box-needs.md](kernel/02-what-the-box-needs.md), [filesystem/03-evidence.md](filesystem/03-evidence.md).
