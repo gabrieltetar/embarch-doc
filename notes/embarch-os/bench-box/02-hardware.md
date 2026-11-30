@@ -14,6 +14,7 @@ What class of computer the bench box is. Only its memory is decided; the process
 - **The computer is a replaceable part**: any x86-64 machine with virtualisation that boots the image is a box, nothing about the bench lives on it; the T480 is the reference, an N100-class PC the buyable one (owner, 2026-11-29, [bench-box/hardware/processor-class](hardware/processor-class/card.md)).
 - **One SSD**, partitioned for the host's slots, a host data partition and the guest; F, two drives split by trust, was recommended and not taken (owner, 2026-11-29, [bench-box/hardware/storage](hardware/storage/card.md)).
 - **A bench head at the DUT, with a self-describing adapter card per DUT design**; the computer sits anywhere on one USB cable (owner, 2026-11-29, [bench-box/hardware/enclosure](hardware/enclosure/card.md)).
+- **Any link carries the logs, and the box's radio is part of the bench record**; the first box is on Ethernet only, its radio off and recorded so (owner, 2026-11-29, [bench-box/hardware/network-link](hardware/network-link/card.md)).
 
 ## The two classes
 

@@ -11,6 +11,7 @@
 - **Test workspaces are host checkouts, read-only to the guest**, with builds writing to a scratch area of their own; F through E was recommended and not taken (owner, 2026-11-29, [boot-image/snapshots/workspace](snapshots/workspace/card.md)).
 - **Evidence builds run sealed, with a host-kept cache only they write**; the first box builds evidence pristine with no cache, downloads on the kept disk (owner, 2026-11-29, [boot-image/snapshots/build-cache](snapshots/build-cache/card.md)).
 - **A snapshot is kept while the log cites it**, uncited ones collected under a space threshold, a costly cited one reduced to its recipe (owner, 2026-11-29, [boot-image/snapshots/retention](snapshots/retention/card.md)).
+- **A rollback during a plan never asks**: it is a branch switch and every plan input is host-held; the first box defers it only while a guest-side step runs (owner, 2026-11-29, [boot-image/snapshots/during-plan](snapshots/during-plan/card.md)).
 
 ## Bench box
 

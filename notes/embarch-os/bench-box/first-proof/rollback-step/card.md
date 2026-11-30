@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/first-proof/rollback-step` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/family`, `permissions/root`, `bench-box/first-proof/scope` |
 | Unblocks | — |
 | Recommended | E |
@@ -39,7 +39,7 @@ A is the cheapest step in the proof and the only one that tests where things liv
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through A.** During the overnight hunt the agent breaks its guest so that it no longer boots; the host's plan finishes the run in progress, the OS sees the guest fail to start and restores it from the snapshot taken at the task's start, and the next reasoning step opens with a digest that names the rollback. The first time, the rollback runs on cue after the report as a disk snapshot and a restart.
 
 ## Open
 

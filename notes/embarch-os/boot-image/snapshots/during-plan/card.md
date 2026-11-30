@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/snapshots/during-plan` |
-| State | draft |
+| State | decided |
 | Depends on | `permissions/root`, `boot-image/layers`, `boot-image/snapshots/when`, `boot-image/snapshots/workspace`, `boot-image/snapshots/build-cache` |
 | Unblocks | `boot-image/snapshots/notice` |
 | Recommended | F |
@@ -39,7 +39,7 @@ A for every step Core runs, B for the steps that run in the guest. A step Core r
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through A for Core's steps and B for the guest's.** A rollback is a branch switch that reaches nothing a plan holds, since every plan input is host-held, so the agent may roll back at any time without asking. The first box never asks, runs Core's steps through a rollback, and defers a rollback until a guest-side step ends.
 
 ## Open
 

@@ -17,6 +17,7 @@ The decisions the smallest box has to exercise, all the owner's:
 - **The first proof is the overnight hunt, laddered**: build and flash on the main PC first, then a bisect of a planted regression on the T480 with no model, a cut link and a rollback mid-hunt (owner, 2026-11-29, [bench-box/first-proof/scope](first-proof/scope/card.md)).
 - **The first proof runs an nRF54L15 DK with a public proof firmware and a planted regression**, its first commit the Zephyr shell sample run as a host study (owner, 2026-11-29, [bench-box/first-proof/dut-and-plan](first-proof/dut-and-plan/card.md)).
 - **A plan is a signed task object of a closed kind** (`run`, `bisect`, `repeat`, `check`) with a declared rule table; `run` first, `bisect` next (owner, 2026-11-29, [bench-box/first-proof/plan-format](first-proof/plan-format/card.md)).
+- **The first proof breaks the guest mid-hunt and the box recovers on its own**; the first run of it is a cued disk snapshot and restart after the report (owner, 2026-11-29, [bench-box/first-proof/rollback-step](first-proof/rollback-step/card.md)).
 
 ## The proof
 

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/role/sorting/without-model` |
-| State | draft |
+| State | decided |
 | Depends on | `bench-box/role/sorting/classes`, `filesystem/memory`, `bench-box/first-proof/plan-format`, `bench-box/role/self-start` |
 | Unblocks | `bench-box/first-proof/report` |
 | Recommended | E |
@@ -39,7 +39,7 @@ B draws the line exactly where the suite already draws it: verdicts by code, nev
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through B, then C.** When the model sorts a failure no rule matched, its answer must leave a recogniser behind: a match on the evidence and the check that confirms the attribution, stored as a lesson. From then on that failure is sorted by code, labelled with the rule's hash and author. The first box concludes the verdict and a bench fault with no model; acting on a match waits for the self-start budget.
 
 ## Open
 

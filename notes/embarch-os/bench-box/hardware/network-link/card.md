@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/hardware/network-link` |
-| State | draft |
+| State | decided |
 | Depends on | `network/crosses`, `permissions/root` |
 | Unblocks | — |
 | Recommended | F |
@@ -39,7 +39,7 @@ The LAN comes first and the T480 has a wired port, so Ethernet costs a cable. Ev
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through A.** No link carries trust, so the logs replicate over whatever reaches the other side: Ethernet, Wi-Fi, a phone's tether, or a USB stick carried by hand; the box's radios are declared in the bench and recorded with every run, and 2.4 GHz is refused during a BLE study. The first box is on Ethernet only with its radio off, recording "radio: off" with every run.
 
 ## Open
 

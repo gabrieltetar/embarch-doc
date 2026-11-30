@@ -19,6 +19,7 @@ What the bench box is for, what it does without being asked, and what it never d
 - **The box may start work on its own within a budget the person signs**, announcing each task before it runs; the first box builds each new commit and proposes every bench act (owner, 2026-11-29, [bench-box/role/self-start](role/self-start/card.md)).
 - **A result is sorted on three axes**: Core's own outcome plus did not build and did not flash, novelty by lesson, and attribution confirmed only by a check (owner, 2026-11-29, [bench-box/role/sorting/classes](role/sorting/classes/card.md)).
 - **A hand-off carries the project's `embarch/` folder as a tree by hash beside the commit**; the first box keeps its own config per project, passed with `--config` (owner, 2026-11-29, [bench-box/role/project-knowledge](role/project-knowledge/card.md)).
+- **The model writes the rules that replace it**: each failure it sorts leaves a recogniser, and code sorts that failure from then on; the first box sorts the verdict and a bench fault with no model (owner, 2026-11-29, [bench-box/role/sorting/without-model](role/sorting/without-model/card.md)).
 
 ## What the box does
 
