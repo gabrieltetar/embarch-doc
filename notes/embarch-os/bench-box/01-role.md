@@ -17,6 +17,8 @@ What the bench box is for, what it does without being asked, and what it never d
 - **A twin as the control**: after the first proof, two units of one design per box, one live at a time, so a failure on both points at the firmware and on one at that unit (owner, 2026-11-29, [bench-box/role/duts-per-box](role/duts-per-box/card.md)).
 - **Delegated capabilities**: the engineer's key is the only root, every other submitter holds a capability it signed; the first box accepts one signed task object from the engineer or the engineer's agent (owner, 2026-11-29, [bench-box/role/submitters](role/submitters/card.md)).
 - **The box may start work on its own within a budget the person signs**, announcing each task before it runs; the first box builds each new commit and proposes every bench act (owner, 2026-11-29, [bench-box/role/self-start](role/self-start/card.md)).
+- **A result is sorted on three axes**: Core's own outcome plus did not build and did not flash, novelty by lesson, and attribution confirmed only by a check (owner, 2026-11-29, [bench-box/role/sorting/classes](role/sorting/classes/card.md)).
+- **A hand-off carries the project's `embarch/` folder as a tree by hash beside the commit**; the first box keeps its own config per project, passed with `--config` (owner, 2026-11-29, [bench-box/role/project-knowledge](role/project-knowledge/card.md)).
 
 ## What the box does
 

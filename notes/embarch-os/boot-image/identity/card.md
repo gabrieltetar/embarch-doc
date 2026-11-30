@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/identity` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/base`, `network/crosses`, `ui/surface`, `permissions/root`, `boot-image/build-site` |
 | Unblocks | `boot-image/updates/rollback`, `boot-image/updates/version-skew` |
 | Recommended | F |
@@ -39,7 +39,7 @@ The person sees a version name, the way the suite already names its releases and
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through E, then D.** An image's identity is shown as words the box's hardware vouches for: the TPM's boot measurement, quoted and checked on the person's paired device, beside the version name, the OS commit and the hash. The first box shows a version name, with the OS commit and the image hash in every result; words from the image hash come next.
 
 ## Open
 

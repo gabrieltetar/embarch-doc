@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/role/project-knowledge` |
-| State | draft |
+| State | decided |
 | Depends on | `bench-box/first-proof/plan-format`, `network/crosses`, `kernel/base`, `kernel/family` |
 | Unblocks | `bench-box/first-proof/report` |
 | Recommended | E |
@@ -39,7 +39,7 @@ The leaf's B, C and D keep their letters; E is the innovative brief's. The leaf'
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through C.** A hand-off names by hash the firmware commit, a tree made from the project's `embarch/` folder at hand-off time (its config without `[core]`, saved benches, studies and tests) and the task; every result names those, and the OS commit. The first box keeps its own config per project and passes it with `--config`.
 
 ## Open
 

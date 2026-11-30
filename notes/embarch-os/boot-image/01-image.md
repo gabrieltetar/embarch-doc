@@ -16,6 +16,7 @@ What is on the bench box's disk, and how it is split. A conventional computer is
 - **Images are built and signed in CI; the box tests each agent proposal as a candidate guest** before the person sees it; the first box builds no image (owner, 2026-11-29, [boot-image/build-site](build-site/card.md)).
 - **A project defines its guest as a fragment over the shared image**; the first box runs one guest image for every project, a project's own container allowed inside (owner, 2026-11-29, [boot-image/per-project](per-project/card.md)).
 - **The host's model gateway is the agent's only door to the model**, holding the credential, metering tokens and logging every exchange; the first proof pins Claude Code in the guest image (owner, 2026-11-29, [boot-image/placement/agent-runtime](placement/agent-runtime/card.md)).
+- **An image is shown as words its TPM measurement vouches for**, beside the version name, OS commit and hash; the first box shows a version name with the commit and hash in every result (owner, 2026-11-29, [boot-image/identity](identity/card.md)).
 
 ## Bench box
 

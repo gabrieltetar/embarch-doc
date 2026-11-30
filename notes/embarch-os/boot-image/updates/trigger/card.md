@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/updates/trigger` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/base`, `boot-image/layers`, `boot-image/build-site`, `boot-image/placement/agent-runtime`, `boot-image/placement/toolchains` |
 | Unblocks | `boot-image/updates/offline`, `boot-image/updates/version-skew` |
 | Recommended | F |
@@ -39,7 +39,7 @@ Nothing on the host or in the suite updates itself: the person starts every host
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through A with C's reading half.** The guest is pulled by work: a hand-off names the guest OS commit it was written against and the box composes that world as a branch. The host moves only when the agent proposes it after a second-slot trial and the person signs. The first box updates only when the person asks, and its agent may report a new release.
 
 ## Open
 

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/role/sorting/classes` |
-| State | draft |
+| State | decided |
 | Depends on | `filesystem/memory`, `bench-box/first-proof/plan-format` |
 | Unblocks | `bench-box/role/sorting/without-model`, `bench-box/first-proof/report` |
 | Recommended | F |
@@ -41,7 +41,7 @@ A box that builds from a commit meets a commit that does not build on its first 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, with G as its first axis.** The verdict stays decided by code: the outcome axis is Core's own record (six verdicts for a Test run, the run status for a Study) plus the runner's did not build and did not flash. Beside it, a novelty axis (known or new, by a lesson's match) and an attribution axis (the commit, the unit, the bench, the box, or unknown), each attribution confirmed only when a check ran and suspected otherwise.
 
 ## Open
 
