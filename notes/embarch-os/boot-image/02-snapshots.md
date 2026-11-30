@@ -10,6 +10,7 @@
 - **Plans run, reasoning waits** ([round 5](../01-interview.md#round-5-the-box-on-its-own)): results queue while the network is down, so a queue exists that a rollback must respect.
 - **Test workspaces are host checkouts, read-only to the guest**, with builds writing to a scratch area of their own; F through E was recommended and not taken (owner, 2026-11-29, [boot-image/snapshots/workspace](snapshots/workspace/card.md)).
 - **Evidence builds run sealed, with a host-kept cache only they write**; the first box builds evidence pristine with no cache, downloads on the kept disk (owner, 2026-11-29, [boot-image/snapshots/build-cache](snapshots/build-cache/card.md)).
+- **A snapshot is kept while the log cites it**, uncited ones collected under a space threshold, a costly cited one reduced to its recipe (owner, 2026-11-29, [boot-image/snapshots/retention](snapshots/retention/card.md)).
 
 ## Bench box
 

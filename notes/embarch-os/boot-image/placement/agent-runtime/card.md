@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/placement/agent-runtime` |
-| State | draft |
+| State | decided |
 | Depends on | `permissions/root`, `kernel/base`, `shell/view`, `network/crosses`, `boot-image/placement/journal` |
 | Unblocks | `boot-image/updates/trigger`, `boot-image/updates/rollback` |
 | Recommended | F |
@@ -39,7 +39,7 @@ On this box the limits that matter are the model credential, the token budget an
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through C with B's pin.** The runtime sits in the guest, and a model gateway on the host is its only door to the model: it holds the credential, meters tokens, opens and closes each reasoning step with a budget, and writes every request and reply to the task's log. The first proof pins Claude Code in the guest image; the gateway and its firewall rule follow.
 
 ## Open
 

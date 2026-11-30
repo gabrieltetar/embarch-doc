@@ -10,6 +10,7 @@ How the bench box changes on purpose: the OS base, the hosted suite, and the age
 - **Disposable box; consequences ask** ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
 - **The model is in the cloud** ([round 1](../01-interview.md#round-1-method-scope-layout-model)): an update is never needed to change the model.
 - **Toolchains are read-only volumes the host attaches, named by the project's commit**; the first box caches what the commit names on the guest's kept disk (owner, 2026-11-29, [boot-image/placement/toolchains](placement/toolchains/card.md)).
+- **The host's model gateway is the agent's only door to the model**, holding the credential, metering tokens and logging every exchange; the first proof pins Claude Code in the guest image (owner, 2026-11-29, [boot-image/placement/agent-runtime](placement/agent-runtime/card.md)).
 
 ## Bench box
 

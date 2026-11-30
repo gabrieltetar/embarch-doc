@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/hardware/enclosure` |
-| State | draft |
+| State | decided |
 | Depends on | `drivers/pins`, `ui/surface`, `bench-box/hardware/processor-class`, `bench-box/role/duts-per-box` |
 | Unblocks | `bench-box/pins/levels`, `bench-box/pins/power-switching`, `bench-box/pins/dev-bench-overlap` |
 | Recommended | E |
@@ -39,7 +39,7 @@ The gate sits in the path of every bench USB port, so the bench's hub has to liv
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through C.** A bench head at the DUT holds the chip, the gate, the USB hub, the face and the DUT connector, and the computer sits anywhere on one USB cable. Each DUT plugs in through an adapter card whose ID EEPROM describes its lines, levels and power; the head proposes the saved bench and the person confirms it once. The first head is the carrier board and hub in a stock project box on its own 5 V supply.
 
 ## Open
 

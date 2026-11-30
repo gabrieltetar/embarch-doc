@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/snapshots/retention` |
-| State | draft |
+| State | decided |
 | Depends on | `boot-image/layers`, `boot-image/snapshots/when`, `boot-image/placement/journal`, `boot-image/snapshots/build-cache`, `bench-box/hardware/storage` |
 | Unblocks | `boot-image/snapshots/notice`, `boot-image/snapshots/dut-state`, `boot-image/updates/rollback` |
 | Recommended | G |
@@ -41,7 +41,7 @@ Named snapshots and those a result cites are kept; when free space falls under a
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **G, reached through E.** A snapshot is kept while anything in the log cites it; uncited ones are collected oldest first under a space threshold; a cited one that costs too much is reduced to its recipe and rebuilt on demand, and every re-run says so. The first box keeps named and cited snapshots and caps the uncited at N.
 
 ## Open
 

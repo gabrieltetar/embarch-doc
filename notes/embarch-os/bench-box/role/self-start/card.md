@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/role/self-start` |
-| State | draft |
+| State | decided |
 | Depends on | `bench-box/role/submitters`, `permissions/root`, `drivers/pins`, `filesystem/memory`, `processes/unit` |
 | Unblocks | `bench-box/role/sorting/without-model`, `bench-box/role/source-edits` |
 | Recommended | F |
@@ -39,7 +39,7 @@ Building a commit touches no hardware, pushes nothing and sends nothing, so a bo
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through G.** The person signs one budget (tokens, bench hours, a time window, the kinds of act it covers), and the box's agent spends it on work it chooses; every self-started task is appended to the log with its reason and expected outcome before it starts, and the gate holds the window. The first box builds each new commit on its own and proposes every bench act.
 
 ## Open
 
