@@ -98,6 +98,14 @@ The [decision lane](workflow/README.md#the-decision-lane) over the [keystone pas
 | [kernel/base](kernel/base/card.md) | **F, reached through C**: host and guest images built from one pinned definition at a commit, every result naming the OS commit; the first proof runs a stock-distribution host and guest. Asked in this round, not after the layer passes | — |
 | Pass size | **Eight agents on any login.** A two-folder pass runs on a login whose workflow size guideline is "small" too; the owner's cap of ten sets the scale | — |
 
+## Round 9: the bench-box and boot-image cards
+
+The decision lane over [the first research pass](workflow/passes/2026-11-29-bench-box/questions.md)'s cards ([boot-image's](workflow/passes/2026-11-29-boot-image/questions.md)), 2026-11-29, one row per question round. Each answer is in its card.
+
+| Round | Cards answered | Recommended, not taken |
+|---|---|---|
+| 1 | [boot-image/layers](boot-image/layers/card.md) **F through G**, a tree of states; [bench-box/first-proof/scope](bench-box/first-proof/scope/card.md) **F**, the overnight hunt, laddered; [bench-box/role/duts-per-box](bench-box/role/duts-per-box/card.md) **F**, a twin as the control; [bench-box/role/submitters](bench-box/role/submitters/card.md) **E through B**, delegated capabilities | — |
+
 ## Open
 
 The questions the owner kept open, each owned by a folder:

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/role/submitters` |
-| State | draft |
+| State | decided |
 | Depends on | `network/crosses`, `permissions/root` |
 | Unblocks | `bench-box/role/self-start` |
 | Recommended | E |
@@ -39,7 +39,7 @@ The first box writes every task as a signed, hash-named object anyway, so B is t
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **E, reached through B.** The engineer's key is the only root; every other submitter, the engineer's agent first, holds a capability the engineer signed (task kinds, projects, benches, a daily budget, an expiry). The first box runs B: one signed task object, with the engineer's key and the agent's key in an allowed-signers file.
 
 ## Open
 

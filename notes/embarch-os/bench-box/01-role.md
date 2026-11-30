@@ -14,6 +14,8 @@ What the bench box is for, what it does without being asked, and what it never d
 - **Its own pins are wired to the DUT** ([round 5](../01-interview.md#round-5-the-box-on-its-own), [03-instrument-pins.md](03-instrument-pins.md)).
 - **The existing suite runs on it unchanged**: Core, the API and the rest install as they would on any host ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)).
 - **It is the owner's bench first**, one engineer, one Core, one machine ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience), [goals](../../goals/00-goals.md#built-for)).
+- **A twin as the control**: after the first proof, two units of one design per box, one live at a time, so a failure on both points at the firmware and on one at that unit (owner, 2026-11-29, [bench-box/role/duts-per-box](role/duts-per-box/card.md)).
+- **Delegated capabilities**: the engineer's key is the only root, every other submitter holds a capability it signed; the first box accepts one signed task object from the engineer or the engineer's agent (owner, 2026-11-29, [bench-box/role/submitters](role/submitters/card.md)).
 
 ## What the box does
 

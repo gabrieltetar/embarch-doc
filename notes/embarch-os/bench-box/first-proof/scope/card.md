@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/first-proof/scope` |
-| State | draft |
+| State | decided |
 | Depends on | `processes/unit`, `kernel/base`, `network/crosses`, `drivers/pins` |
 | Unblocks | `bench-box/pins/first-set`, `bench-box/first-proof/dut-and-plan`, `bench-box/first-proof/plan-format`, `bench-box/first-proof/rollback-step`, `bench-box/first-proof/report` |
 | Recommended | F |
@@ -41,7 +41,7 @@ The proof is worth running because each step maps to one decision, so the box sh
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through G's ladder.** Rung 1 builds and flashes from a commit on the main PC. Rung 2 is the overnight hunt on the T480, handed from the main PC: find the first commit between a good and a bad one where a study fails, bisected as a plan with no model, the model link cut for most of the night, the guest broken once and rolled back, and the agent sorting and reporting in the morning. The owner plants the regression at a known commit. The reset runs through the probe until the pin chip lands.
 
 ## Open
 

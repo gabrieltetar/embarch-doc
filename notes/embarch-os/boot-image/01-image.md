@@ -10,6 +10,7 @@ What is on the bench box's disk, and how it is split. A conventional computer is
 - **The existing suite runs on it unchanged** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds)), so the image carries Core, `embarch-api` and the rest as they ship today.
 - **Builds run on the box, from a commit** ([round 4](../01-interview.md#round-4-the-fork)), so the image carries the firmware toolchains.
 - **What it boots on is open** ([round 2](../01-interview.md#round-2-base-suite-unit-of-work-builds), [kernel/](../kernel/README.md)).
+- **The agent's world is a tree of states**: a rollback starts a new branch on an older node and deletes nothing; the first box has a snapshotted system disk and a kept disk that no rollback touches (owner, 2026-11-29, [boot-image/layers](layers/card.md)).
 
 ## Bench box
 

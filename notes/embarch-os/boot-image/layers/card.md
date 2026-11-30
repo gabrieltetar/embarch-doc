@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `boot-image/layers` |
-| State | draft |
+| State | decided |
 | Depends on | `kernel/family`, `kernel/base`, `permissions/root` |
 | Unblocks | `boot-image/placement/journal`, `boot-image/placement/toolchains`, `boot-image/per-project`, `boot-image/build-site`, `boot-image/snapshots/when`, `boot-image/snapshots/workspace`, `boot-image/snapshots/retention`, `boot-image/snapshots/during-plan`, `boot-image/snapshots/notice`, `boot-image/updates/trigger`, `boot-image/updates/rollback`, `boot-image/updates/version-skew`, `boot-image/workstation` |
 | Recommended | F |
@@ -39,7 +39,7 @@ G is one VM, one rollback scope, and the decided "diff it can propose" for free:
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, reached through G.** The guest's disk is a tree of copy-on-write states: a rollback starts a new branch on an older node and deletes nothing, and every result names the node it came from. The first box's guest has two disks, a system disk whose snapshots are kept as a tree and a kept disk for the engineer's trees, the test workspaces and the download cache; forks as second virtual machines come once the T480's RAM has been measured during a build.
 
 ## Open
 

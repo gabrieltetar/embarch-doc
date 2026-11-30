@@ -14,6 +14,7 @@ The decisions the smallest box has to exercise, all the owner's:
 - **Disposable: root, snapshots, consequences ask** ([round 3](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
 - **Its own remote pipeline, LAN first** ([round 3's fork](../01-interview.md#round-3-human-view-agent-view-trust-audience)).
 - **The box is an instrument** ([round 5](../01-interview.md#round-5-the-box-on-its-own)).
+- **The first proof is the overnight hunt, laddered**: build and flash on the main PC first, then a bisect of a planted regression on the T480 with no model, a cut link and a rollback mid-hunt (owner, 2026-11-29, [bench-box/first-proof/scope](first-proof/scope/card.md)).
 
 ## The proof
 

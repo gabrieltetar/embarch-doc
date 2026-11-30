@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Id | `bench-box/role/duts-per-box` |
-| State | draft |
+| State | decided |
 | Depends on | `drivers/pins` |
 | Unblocks | `bench-box/hardware/processor-class`, `bench-box/hardware/enclosure` |
 | Recommended | F |
@@ -41,7 +41,7 @@ One Core drives one thing at a time whatever is wired to it, so several DUTs on 
 
 ## Decision
 
-Not yet asked.
+Owner, 2026-11-29: **F, after the first proof.** Two units of the same DUT design on one box, one live at a time through the gate's USB switches; when a result fails, the box re-runs the failing study on the twin at the same commit. The first box and the first proof run one DUT; the twin is switched by the person's Make live until a signed grant can cover that act.
 
 ## Open
 
