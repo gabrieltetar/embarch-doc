@@ -1,6 +1,6 @@
 # boot-image/layers: Above the sealed host, is the agent's world one guest disk, or does it get further layers?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -35,7 +35,7 @@ G is one VM, one rollback scope, and the decided "diff it can propose" for free:
 
 ## Recommendation
 
-**F** (recommended), **reached through G**: the first box's guest has G's two disks, and the system disk's snapshots are kept as a tree instead of being discarded on a revert; forks as second VMs come once a T480's RAM has been measured during a build. It is the most innovative option the buildable case cannot sink: that case's objections are to C's parallel clones and D's mid-chain drops, which F does not need at first, and its own pick is F's layout with one rule changed, a revert that keeps the branch it leaves. **What choosing it costs:** a snapshot service that keeps branches and a node index on the host that the guest cannot rewrite; pruning that copies blocks rather than deleting, which falls on [retention](../snapshots/retention/card.md); a chain that may read slower as it grows (inference, unmeasured); snapshots that are crash-consistent unless the guest agent freezes the guest's filesystems; and, for forks, C's identity reset, routing and RAM.
+**F** (recommended), **reached through G**: the first box's guest has G's two disks, and the system disk's snapshots are kept as a tree instead of being discarded on a revert; forks as second VMs come once a T480's RAM has been measured during a build (since measured: 16 idle guests beside a build hold 525 MB each and leave 18.8 GB free, [bench-box/t480-measured.md](../../bench-box/t480-measured.md#guests-beside-a-build)). It is the most innovative option the buildable case cannot sink: that case's objections are to C's parallel clones and D's mid-chain drops, which F does not need at first, and its own pick is F's layout with one rule changed, a revert that keeps the branch it leaves. **What choosing it costs:** a snapshot service that keeps branches and a node index on the host that the guest cannot rewrite; pruning that copies blocks rather than deleting, which falls on [retention](../snapshots/retention/card.md); a chain that may read slower as it grows (inference, unmeasured); snapshots that are crash-consistent unless the guest agent freezes the guest's filesystems; and, for forks, C's identity reset, routing and RAM.
 
 ## Decision
 
@@ -44,5 +44,4 @@ Owner, 2026-11-29: **F, reached through G.** The guest's disk is a tree of copy-
 ## Open
 
 1. **The node store's mechanism**, which no leaf holds ([questions.md](../../workflow/passes/2026-11-29-boot-image/questions.md#open) item 1(b)): libvirt external disk-only snapshots of a qcow2 system disk (a tree with branches; libvirt reverts external snapshots from 9.9.0 and deletes them from 9.0.0, so Debian 13's 11.3 and not Debian 12's 9.0, as the buildable brief read [libvirt NEWS](https://libvirt.org/news.html) and [packages.debian.org](https://packages.debian.org/search?keywords=libvirt-daemon&searchon=names&exact=1&suite=all&section=all)), or btrfs subvolumes (cheap deletes, space accounting, deltas). [bench-box/hardware/storage](../../bench-box/hardware/storage/card.md)'s buildable layout assumes a third, the guest's qcow2 with internal snapshots.
-2. **How many guests a 32 GB T480 holds while one of them builds**, which forks need. Unmeasured.
-3. **What a rollback does to the engineer's own system changes** (editor, shell settings) on the system disk: the kept disk holds their trees, not those (inference).
+2. **What a rollback does to the engineer's own system changes** (editor, shell settings) on the system disk: the kept disk holds their trees, not those (inference).

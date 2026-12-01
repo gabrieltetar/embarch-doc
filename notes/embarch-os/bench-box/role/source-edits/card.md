@@ -1,6 +1,6 @@
 # bench-box/role/source-edits: Does the box's agent ever edit firmware source on a task it was handed?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -55,4 +55,4 @@ Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on th
 
 1. **Whether the agent's workspace survives a rollback** (the boot-image pass's `boot-image/snapshots/workspace` leaf, not yet carded): a hunk bisect's throwaway commits live there.
 2. **How a proposed commit reaches the workstation** before replication runs: a bundle carried over the task route, or nothing until then.
-3. **The same question is open in** [apps/02-builds.md](../../../apps/02-builds.md#open) item 7 and [16-idea](../../../16-idea-builds-from-a-commit.md#open) item 2. Whether those link this card is left to the owner's session.
+3. **The same question is open in** [apps/02-builds.md](../../../apps/02-builds.md#open) item 5 and [16-idea](../../../16-idea-builds-from-a-commit.md#open) item 2. Whether those link this card is left to the owner's session.

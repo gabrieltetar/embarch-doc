@@ -14,7 +14,7 @@
 - **"Uncommitted work: the agent makes a throwaway commit to test it, so 'a commit, always' holds"** (recommended, [16-idea-builds-from-a-commit.md](../../../16-idea-builds-from-a-commit.md#how-it-could-work)).
 - **`embarch-api` never runs a tree-mutating `git` subcommand**; it builds the tree as it stands ([embarch-api/spec.md](../../../../../embarch-api/spec.md)). The agent itself may run `git` (inference).
 - **"The box never hosts the engineer's editing"** in [01-role.md](../../01-role.md#what-the-box-never-does) is a recommendation written before round 8 (inference: overtaken by it).
-- **Whether the box may build an uncommitted change, and how its result is marked**, is open in [apps/02-builds.md](../../../apps/02-builds.md#open) item 7.
+- **Whether the box may build an uncommitted change, and how its result is marked**, is open in [apps/02-builds.md](../../../apps/02-builds.md#open) item 5.
 - **The goal's first test**: an agent that keeps testing while the engineer is away, every result traced to a commit ([00-goal.md](../../../00-goal.md#what-would-make-it-worth-building)).
 
 ## The options

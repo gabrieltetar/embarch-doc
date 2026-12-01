@@ -1,6 +1,6 @@
 # boot-image/snapshots/when: When does the box take a snapshot of the agent's world?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -43,6 +43,6 @@ Owner, 2026-11-29: **G, reached through H.** The box snapshots the agent's world
 
 ## Open
 
-1. **The cost of a snapshot at a gate**: latency, and consistency when the guest agent will not freeze its filesystems. Unmeasured.
+1. **Whether a snapshot is consistent when the guest agent will not freeze its filesystems.** Its time is measured: 62–110 ms without a freeze and 330–370 ms with one, idle or mid-build, with no measurable cost to the build ([bench-box/t480-measured.md](../../../bench-box/t480-measured.md#snapshots-at-a-gate)).
 2. **How a host point sees a flash before Core runs it**, with Core unchanged.
 3. **`bench-box/first-proof/rollback-step`** names this leaf in its Open item 1 and its recommendation needs "a snapshot at every task's start", which H's runner trigger gives; it does not list this card in its Depends on, and the owner's session adds it there.

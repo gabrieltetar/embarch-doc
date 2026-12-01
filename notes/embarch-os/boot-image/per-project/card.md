@@ -1,6 +1,6 @@
 # boot-image/per-project: Does one guest image serve every firmware project, or does each project get its own?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -45,4 +45,3 @@ Owner, 2026-11-29: **D, composed over the shared image, reached through A with E
 
 1. **Whether `devcontainer.json` can serve as the fragment.** Unchecked.
 2. **Where the fragment lives** for a repo the owner does not control: committed, or carried by hash with the hand-off as in [bench-box/role/project-knowledge](../../bench-box/role/project-knowledge/card.md) E, whose Open item 2 names this leaf.
-3. **Disk and build time per project**, unmeasured ([apps/02-builds.md](../../apps/02-builds.md#open) items 2 and 3).

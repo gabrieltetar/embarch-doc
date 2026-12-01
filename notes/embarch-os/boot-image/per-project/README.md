@@ -15,7 +15,7 @@
 - The vendor flashers are Core's and sit on the host ([kernel/family](../../kernel/family/card.md)), so what differs per project in the guest is its toolchains and tools (inference).
 - Zephyr's published container images carry the toolchains for all supported architectures in one image ([zephyrproject-rtos/docker-image](https://github.com/zephyrproject-rtos/docker-image)).
 - The T480 takes up to 32 GB of RAM in two slots and one drive in its main bay, a 2.5-inch SATA drive or an M.2 2280 drive; a second M.2 drive fits only in the WWAN slot ([Lenovo PSREF, T480](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T480/ThinkPad_T480_Spec.PDF); read from search summaries, to be confirmed on the sheet).
-- How much disk and build time one project needs is unmeasured ([apps/02-builds.md](../../apps/02-builds.md#open), items 2 and 3).
+- **One project takes 3.9 GB of disk and a 37–44 s clean build**, measured on the first box with the dev-bench firmware ([bench-box/t480-measured.md](../../bench-box/t480-measured.md#building-in-a-guest)).
 
 ## The options
 

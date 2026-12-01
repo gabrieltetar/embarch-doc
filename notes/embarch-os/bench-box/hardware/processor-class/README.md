@@ -16,8 +16,8 @@
 - **Gathered on [kernel/base](../../../kernel/base/card.md), Open item 1**: Core builds for Linux aarch64; J-Link and nRF Util ship ARM64 Linux builds; nRF Util's ARM64 support is Tier 1 without toolchain management; the Zephyr SDK ships an aarch64 host; the HIL agent container's image is `x86_64` only; a Pi 5's GICv2 rules out Firecracker and Cloud Hypervisor, leaving QEMU with KVM; an N100 has VT-x and VT-d.
 - **STM32CubeProgrammer added a Linux Arm 64-bit package in 2.23, command line only** ([ST blog](https://blog.st.com/?p=42367), [ST system requirements](https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_How_To_Start/CubeProg_System_Requirements.html)); before it, Linux was x86 only ([ST community](https://community.st.com/t5/stm32cubeprogrammer-mcus/support-for-arm-linux/m-p/285911/highlight/true)).
 - **A Raspberry Pi 5 comes with up to 16 GB of LPDDR4X, a PCIe 2.0 x1 interface that needs an adapter for NVMe, a microSD slot and Gigabit Ethernet** ([product brief](https://cdn.sparkfun.com/assets/9/9/0/d/e/raspberry-pi-5-product-brief.pdf)).
-- **The T480 takes up to 32 GB of DDR4 in two SO-DIMM sockets** ([Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T480/ThinkPad_T480_Spec.PDF), read from a search summary, to be confirmed against the page).
-- **Build time per class is unmeasured**: slower on an ARM board is an inference ([02-hardware.md](../../02-hardware.md#the-two-classes)).
+- **The T480 takes up to 32 GB of DDR4 in two SO-DIMM sockets** ([Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T480/ThinkPad_T480_Spec.PDF)), and the first box has two 16 GB modules fitted; its firmware reports 32 GB as the maximum ([bench-box/t480-measured.md](../../t480-measured.md#the-machine)).
+- **Build time is measured for the T480 only**: a clean dev-bench build takes 37–44 s in a guest ([bench-box/t480-measured.md](../../t480-measured.md#building-in-a-guest)); slower on an ARM board is an inference ([02-hardware.md](../../02-hardware.md#the-two-classes)).
 
 ## The options
 

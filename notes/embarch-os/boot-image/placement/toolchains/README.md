@@ -15,7 +15,7 @@
 - Core's signed record carries the build's commit, dirty state and toolchain as claims, apart from what Core observed ([hil/12](../../../../hil/12-prevention.md#what-core-then-guarantees-in-code), item 1).
 - The HIL notes put firmware builds inside the agent's boundary, which therefore needs the toolchain ([hil/12](../../../../hil/12-prevention.md#a-persons-act-what-a-ui-card-can-prove-and-what-it-cannot)).
 - Zephyr publishes container images holding the Zephyr SDK with toolchains for all supported architectures ([zephyrproject-rtos/docker-image](https://github.com/zephyrproject-rtos/docker-image)); the SDK ships `linux-x86_64` and `linux-aarch64` bundles ([sdk-ng releases](https://github.com/zephyrproject-rtos/sdk-ng/releases)).
-- Recommended in [03-updates.md](../../03-updates.md#ideas): **pinned toolchains per project**, never moved by an update unless the project asks. The same question from the apps side: [apps/02-builds.md](../../../apps/02-builds.md#open), Open item 4.
+- Recommended in [03-updates.md](../../03-updates.md#ideas): **pinned toolchains per project**, never moved by an update unless the project asks. The same question from the apps side: [apps/02-builds.md](../../../apps/02-builds.md#open), Open item 2.
 
 ## The options
 

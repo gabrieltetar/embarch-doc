@@ -12,10 +12,10 @@
 ## The facts that bear on it
 
 - **What a rollback must never undo** sits outside the agent's layer: evidence, journal, pairing keys, Core's store, approvals, the queue ([boot-image/02-snapshots.md](../../../boot-image/02-snapshots.md#bench-box)).
-- **The T480 has one M.2 2280 slot for storage, its PCIe 3.0 x4 SSD run at x2, and its WWAN slot can take a second SSD, exclusive with WWAN** ([Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T480/ThinkPad_T480_Spec.PDF), read from a search summary, to be confirmed against the page).
+- **The T480 has one M.2 2280 slot for storage, its PCIe 3.0 x4 SSD run at x2, and its WWAN slot can take a second SSD, exclusive with WWAN** ([Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T480/ThinkPad_T480_Spec.PDF), read from a search summary). On the machine itself the SSD links at PCIe 3.0 x2, and the WWAN slot is invisible to software, so the second SSD is still unconfirmed ([bench-box/t480-measured.md](../../t480-measured.md#the-machine)).
 - **A Raspberry Pi 5 boots from microSD and reaches NVMe through a PCIe adapter** ([product brief](https://cdn.sparkfun.com/assets/9/9/0/d/e/raspberry-pi-5-product-brief.pdf)).
 - **A microSD card is a poor fit for many small writes and snapshots** (inference, [02-hardware.md](../../02-hardware.md#storage)).
-- **How many snapshots are kept, and for how long**, is open ([boot-image/02](../../../boot-image/02-snapshots.md#open) item 3); **the size one project needs** is to be measured ([apps/02-builds.md](../../../apps/02-builds.md#open) item 3).
+- **How many snapshots are kept, and for how long**, is open ([boot-image/02](../../../boot-image/02-snapshots.md#open) item 3); **one project takes 3.9 GB**, measured on the first box ([bench-box/t480-measured.md](../../t480-measured.md#building-in-a-guest)).
 - **The offline queue can fill the box's storage** during a long outage (a named risk, [13-idea](../../../13-idea-plans-run-reasoning-waits.md#risks)).
 
 ## The options

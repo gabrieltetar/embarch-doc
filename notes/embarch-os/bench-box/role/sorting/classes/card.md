@@ -1,6 +1,6 @@
 # bench-box/role/sorting/classes: When the box sorts what happened on a run, which classes may a result land in?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -45,6 +45,6 @@ Owner, 2026-11-29: **F, with G as its first axis.** The verdict stays decided by
 
 ## Open
 
-1. **What the box does with a commit that does not build** ([apps/02-builds.md](../../../../apps/02-builds.md#open) item 6): only report it, or also skip it in a bisect.
+1. **What the box does with a commit that does not build** ([apps/02-builds.md](../../../../apps/02-builds.md#open) item 4): only report it, or also skip it in a bisect.
 2. **The attribution vocabulary, and the check that confirms each value.**
 3. **Flaky as an attribution needs re-runs** the box may start on its own ([self-start](../../self-start/card.md)).

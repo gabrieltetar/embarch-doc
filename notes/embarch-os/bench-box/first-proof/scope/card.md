@@ -1,6 +1,6 @@
 # bench-box/first-proof/scope: Is the first proof the seven-step run, or does a smaller proof come first?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -48,5 +48,4 @@ Owner, 2026-11-29: **F, reached through G's ladder.** Rung 1 builds and flashes 
 1. **Whether Core can take one grant over several runs**, so a hunt may run Tests rather than host studies with no prompt ([permissions/01-consequences.md](../../../permissions/01-consequences.md#open) item 5, [permissions/root](../../../permissions/root/card.md) Open item 6).
 2. **What the first test on the T14 means physically** (round 8): a second boot, a virtual machine under the main PC's own OS, or a live USB. Linux twice inside a virtual machine would need nested virtualisation and USB passed to the inner host (buildable brief, inference).
 3. **How the guest reaches the host's Core**, untried on a virtual machine ([kernel/family](../../../kernel/family/card.md) Open item 4); rung 1 is where it is first tried.
-4. **Build time per commit on the T480**, which sets how many commits a night's hunt can cover; unmeasured.
-5. **Whether [00-goal.md](../../../00-goal.md#open) item 2 links this card**: it asks the same question, and the judge left it to the owner's session, as it did every Open item outside this folder.
+4. **Whether [00-goal.md](../../../00-goal.md#open) item 2 links this card**: it asks the same question, and the judge left it to the owner's session, as it did every Open item outside this folder.

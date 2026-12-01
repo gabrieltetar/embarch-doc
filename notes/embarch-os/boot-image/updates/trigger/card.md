@@ -1,6 +1,6 @@
 # boot-image/updates/trigger: Does the box update on a schedule, only when the person asks, or when its agent proposes one?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -43,5 +43,5 @@ Owner, 2026-11-29: **F, reached through A with C's reading half.** The guest is 
 
 ## Open
 
-1. **How a pulled guest coexists with the engineer's world**: a second VM beside it, RAM permitting, or a task that waits ([layers](../../layers/card.md) Open item 2).
+1. **How a pulled guest coexists with the engineer's world**: a second VM beside it or a task that waits. RAM does not decide it on the T480: 16 idle guests beside a build left 18.8 GB free ([bench-box/t480-measured.md](../../../bench-box/t480-measured.md#guests-beside-a-build)).
 2. **Where the release list is read from** on an offline box ([offline](../offline/card.md)).

@@ -10,7 +10,7 @@
 
 ## The facts that bear on it
 
-- **The T480 has an RJ-45 Ethernet port and Wi-Fi** ([Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T480/ThinkPad_T480_Spec.PDF), [listing](https://invgate.com/itdb/thinkpad-t480); read from search summaries); **a Raspberry Pi 5 has Gigabit Ethernet and dual-band Wi-Fi** ([product brief](https://cdn.sparkfun.com/assets/9/9/0/d/e/raspberry-pi-5-product-brief.pdf)).
+- **The T480 has an RJ-45 Ethernet port and Wi-Fi** ([Lenovo PSREF](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T480/ThinkPad_T480_Spec.PDF), [listing](https://invgate.com/itdb/thinkpad-t480); read from search summaries; on the first box, an Intel I219-LM linked at 1 Gb/s and an Intel 8265: [bench-box/t480-measured.md](../../t480-measured.md#the-machine)); **a Raspberry Pi 5 has Gigabit Ethernet and dual-band Wi-Fi** ([product brief](https://cdn.sparkfun.com/assets/9/9/0/d/e/raspberry-pi-5-product-brief.pdf)).
 - **Wi-Fi at 2.4 GHz and Bluetooth LE share a band**; Nordic ships a coexistence sample that measures BLE throughput with Wi-Fi running beside it, and finds the antenna arrangement matters ([nRF Connect SDK sample](https://developer.nordicsemi.com/nRF_Connect_SDK/doc-legacy/2.3.0/nrf/samples/wifi/sr_coex/README.html)). Inference: a box on 2.4 GHz Wi-Fi beside a BLE DUT and the dev-bench board could disturb a BLE study.
 - **Ethernet is recommended in the note** for the pipeline and the model link ([02-hardware.md](../../02-hardware.md#ports)).
 - **Which transport the pipeline uses on the LAN, and how the box is found**, is open ([network/01-remote-pipeline.md](../../../network/01-remote-pipeline.md#open) item 2).

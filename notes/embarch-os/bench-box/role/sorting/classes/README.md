@@ -13,7 +13,7 @@
 - **HIL's verdicts are six, decided by code, never by the agent**: pass, fail, error, inconclusive, skipped, cancelled; **error** means the setup could not judge the DUT ([hil/03-test.md](../../../../../hil/03-test.md#the-verdict)).
 - **A step's failure is charged by what it addressed**: a failed step on a bench board or an instrument is an error, never a DUT fail; this is new in Core ([hil/03-test.md](../../../../../hil/03-test.md#the-verdict)).
 - **A flaky behaviour gets its own test with a run count above 1**, and a test's verdict is its worst run's ([hil/03-test.md](../../../../../hil/03-test.md#one-test)).
-- **A verdict starts at a run**: a commit that does not build, or a flash that fails before the run, has no HIL verdict (inference); what the box does with a commit that does not build is open in [apps/02-builds.md](../../../../apps/02-builds.md#open) item 6.
+- **A verdict starts at a run**: a commit that does not build, or a flash that fails before the run, has no HIL verdict (inference); what the box does with a commit that does not build is open in [apps/02-builds.md](../../../../apps/02-builds.md#open) item 4.
 - **"Known" needs a memory of earlier failures** (inference): the lessons of [filesystem/memory](../../../../filesystem/memory/card.md) are the candidate.
 - **The box measures its own wiring before a run**, toggling reset and checking the DUT reset, so a loose wire reads as a bench fault (recommended idea, [03-instrument-pins.md](../../../03-instrument-pins.md#ideas)).
 

@@ -1,6 +1,6 @@
 # bench-box/hardware/storage: What storage does the box use, by type and by layout across drives?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -45,4 +45,4 @@ Owner, 2026-11-29: **C, one SSD.** Space for the host's two slots, a host data p
 
 1. **The size**: measured once snapshots are designed ([02-hardware.md](../../02-hardware.md#open) item 4, its size half).
 2. **The boot-image pass's `boot-image/snapshots/retention`, `boot-image/snapshots/workspace` and `boot-image/snapshots/build-cache` leaves**, not yet carded: how many snapshots are kept, and whether workspaces and build caches survive a rollback.
-3. **The T480's WWAN slot**: which form factor and interface a second SSD takes there, read from search summaries only.
+3. **The T480's WWAN slot**: which form factor and interface a second SSD takes there. Software cannot tell: the firmware lists no such slot and no WWAN card is fitted ([t480-measured](../../t480-measured.md#the-machine)); it needs a look under the bottom cover.

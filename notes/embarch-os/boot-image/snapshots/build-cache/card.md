@@ -1,6 +1,6 @@
 # boot-image/snapshots/build-cache: Does the build cache sit inside the rollback scope or outside it?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -43,6 +43,6 @@ Owner, 2026-11-29: **F, reached through D with E's rule.** Evidence builds run i
 
 ## Open
 
-1. **A sealed build guest per evidence build**: RAM and boot time on a T480, and whether the `west` module tree can be held by the host per manifest. Unmeasured.
+1. **Whether the `west` module tree can be held by the host per manifest** for a sealed build guest. The guest itself is measured on the T480: a fresh overlay of a prepared image is ready in 12 s and holds 0.8 GB, and a clean build needs 2.5 GB inside it ([bench-box/t480-measured.md](../../../bench-box/t480-measured.md#booting-a-guest)).
 2. **One cache or one per project**: [filesystem/01-workspace.md](../../../filesystem/01-workspace.md#open) item 3. Under F the sealed cache is keyed by content, so sharing it across projects is safe by construction (inference); whether that item links this card is left to the owner's session.
 3. **[bench-box/hardware/storage](../../../bench-box/hardware/storage/card.md)** names this leaf in its Open item 2 and leaves build caches inside the guest until it is decided; under F the agent's cache stays in the rollback and the sealed cache sits on the host's side of that card's trust line.

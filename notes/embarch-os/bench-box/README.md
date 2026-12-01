@@ -10,3 +10,4 @@
 | [02-hardware.md](02-hardware.md) | The class of computer: memory, storage, USB, power; ARM board or small x86 PC, left open |
 | [03-instrument-pins.md](03-instrument-pins.md) | The box's own pins on the DUT: reset, boot lines, reading signals, and protecting both sides |
 | [04-minimum-box.md](04-minimum-box.md) | The smallest box that proves the idea, and what it leaves out |
+| [t480-measured.md](t480-measured.md) | What the first box measured: its hardware, guest boots, builds, snapshots, guests beside a build |

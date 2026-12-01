@@ -1,6 +1,6 @@
 # boot-image/identity: How is an image's identity shown to a person: a hash, the OS commit, a version name, or words?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -45,4 +45,4 @@ Owner, 2026-11-29: **F, reached through E, then D.** An image's identity is show
 
 1. **Whether the person's phone can check a TPM quote**, and how the attestation key is recorded at pairing.
 2. **Which word list, and how many words.**
-3. **Facts read from search summaries**: the T480's discrete TPM 2.0 ("may be disabled in some region"), and the PGP word list's size and structure.
+3. **The PGP word list's size and structure**, read from search summaries. The T480's TPM is measured: a discrete Infineon TPM 2.0, enabled ([bench-box/t480-measured.md](../../bench-box/t480-measured.md#the-machine)).

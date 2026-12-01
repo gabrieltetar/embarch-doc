@@ -1,6 +1,6 @@
 # boot-image/placement/toolchains: Where do the firmware toolchains live: the host image, the guest image, the agent's layer, or per project?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -45,5 +45,5 @@ Owner, 2026-11-29: **F, reached through D.** The project's commit names its tool
 
 1. **Toolchains with no version in the repo**, such as a vendor's SDK: a lock file the project adds, a convention to define; whether each toolchain the owner's projects use has a version to read from the commit is unchecked.
 2. **Whether the Zephyr SDK runs from a read-only volume**, and whether its setup writes into its install folder. Untried.
-3. **The same question from the apps side**: [apps/02-builds.md](../../../apps/02-builds.md#open) item 4, to be taken as one decision with this card; whether it links this card is left to the owner's session.
+3. **The same question from the apps side**: [apps/02-builds.md](../../../apps/02-builds.md#open) item 2, to be taken as one decision with this card; whether it links this card is left to the owner's session.
 4. **Facts read from search summaries**: `west sdk install` reading `SDK_VERSION` when no version is given, and its `-t` flag installing only the named toolchains.
