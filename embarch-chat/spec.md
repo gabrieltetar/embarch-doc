@@ -1,6 +1,6 @@
 # embarch-chat: spec
 
-**Status:** active, 2026-11-01. **Decisions 94–100 installed** (67 retired): measured 2026-11-05, the installed `dist/extension.js` is md5-identical to the clone's, built 2026-11-04 after `2b04ff5`; install time unrecorded. Decision 100 is unreviewed. Deployed from a local `.vsix`: decisions 1–93 by 2026-10-26. **Decision 106 built 2026-11-11 (EMB-161), not installed. Decision 126 built 2026-12-01, not installed.**
+**Status:** active, 2026-11-01. **Decisions 94–100 installed** (67 retired): measured 2026-11-05, the installed `dist/extension.js` is md5-identical to the clone's, built 2026-11-04 after `2b04ff5`; install time unrecorded. Decision 100 is unreviewed. Deployed from a local `.vsix`: decisions 1–93 by 2026-10-26. **Decision 106 built 2026-11-11 (EMB-161), not installed. Decision 126 built and installed 2026-12-01 from its branch, not landed.**
 
 What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.md). Settings, commands, keys, the `claude` command line and the desk calls: [interfaces.md](interfaces.md). Constants: [spec/constants.md](spec/constants.md). The input's library, assistant and Promptu: [spec/input.md](spec/input.md).
 
