@@ -1,8 +1,8 @@
 # embarch-chat decisions: Handoff and the usage limit
 
-**Status:** active, 2026-11-29.
+**Status:** active, 2026-12-01.
 
-An agent's handoff of its chat to a fresh session, and a turn the plan's usage limit cuts off. Split out of [logins.md](logins.md) on 2026-11-29, verbatim, when decision 125 took it past its cap.
+An agent's handoff of its chat to a fresh session, a turn the plan's usage limit cuts off, and a chat handed to another login with its whole conversation (126, added 2026-12-01). Split out of [logins.md](logins.md) on 2026-11-29, verbatim, when decision 125 took it past its cap.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md).
 
@@ -13,3 +13,19 @@ Decided by the owner, 2026-11-07 (EMB-61); **built 2026-11-09** (embarch-chat ta
 ### 109 — A turn the usage limit cuts off goes on by itself at the reset, per chat, from the rail's Limits menu
 
 Decided by the owner, 2026-11-16; **built 2026-11-16**, tested against a fake CLI and headless Firefox, never seen on a real hit over the panel's wire. A hit is the CLI's made-up reply, `error: "rate_limit"`, "You've hit your 5-hour limit · resets 11:30pm" [measured from a 2.1.322 transcript]; its reset is the turn's rejected `rate_limit_event`, else the reply's words. A minute past it the chat sends the menu's message, `continue`. **The menu**, above the gear: after the 5-hour limit, on by default; after a weekly limit, off; the message; the handoff's switch (103), on meaning no card. A turn starting meanwhile or Cancel ends the wait; two continues turned back before a step ran stop it; a reload keeps it. **Amends 63**: the switch is the owner's click. **Rejected:** the CLI's own `autoContinueAtUsageLimit`, whose wait ends with the process the idle close ends; one switch per window.
+
+### 126 — A chat shows its own login in its header, and hands itself to another login with the whole conversation
+
+Decided by the owner, 2026-11-30, in six rounds of questions; **built 2026-12-01**. The owner runs two logins and could not tell which one a chat ran on: the status item names the window's pick for new chats, not the open chat's login.
+
+**The chip.** In the header's second row (18), left of the context meter: the login's label in its colour, from `embarchChat.logins.<name>.color`, a theme colour id; ⚠ while another login holds the same account (106); hovering names the account. The status item takes the same colour.
+
+**The hand-off.** A click on the chip opens a card: the target login, the work item, how much context the other login reads again uncached, a box "New chats here use <login> too", Continue on <login> and Stay. A usage limit's line (109) and an expired sign-in's card (125) offer "Continue on <login>" in one click, with the window following. Continue forks (73) the whole conversation, to its last message, under the other login, in the chat's own panel (103), with its mode, model, effort, Limits menu, name and work item; the new session goes on record on the target (106). When the old login stopped the last turn, by a limit or an expired sign-in, the chat's continue message goes first. The old chat ends its process, drops an armed continue, and stays on the list on its own login. While a turn runs the hand-off waits for it: the chip says so, a second click cancels, and messages queued behind the turn or written meanwhile go to the new session in order.
+
+**Where it is offered.** Only where both logins' `projects/<folder>` resolve to the same real folder: EmbArch's, which `claude-login` links. Never in a client repo, whose transcripts each login keeps apart; never for a container login (122); never for another window's chat.
+
+**What runs beside a chat** — Haiku's calls and Promptu's runs — runs on the chat's own login, not the window's (amends 101), so a hand-off away from a login out of quota stops spending it. **The Usage icon** (99) keeps a reading per login; a chat shows its own login's, named on its card.
+
+**Measured 2026-12-01, CLI 2.1.322:** a personal-login fork of a work-organisation session, a signed thinking block in it, answered from the earlier turn; a fork whose last entry is the CLI's made-up limit reply, sent `continue`, finished the turn the limit cut. **Not seen in a live panel:** tested against a fake CLI, a scratch desk and headless Firefox.
+
+**Rejected:** a prompt written by the agent (103's), since an agent whose login is out of quota cannot write one; a prompt filled from `last_session`, which is lossy and makes two paths; resuming the old session on the other login (106: a session keeps its login); copying a client repo's transcript to the other login; a warning on the card, which had nothing left to warn about once only shared folders are offered; usage kept per window.
