@@ -6,8 +6,7 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
 
 - **The unit of work**, kept open by the owner until handing work from the main PC to the box has been tried ([card](../notes/embarch-os/processes/unit/card.md)).
 - **When the hunt is handed from the main PC.** Decision 46 hands it from there, which needs the task route, after M5 (inference). Recommended: M4 and M5 take a task signed on the box itself; the owner has not confirmed that delay.
-- **Which real regression the first hunt targets** (57). Recommended: the `embarch-outpost` ring regression, bisected with `--first-parent`, answer `fd3c9af` ([the search](../notes/embarch-os/bench-box/first-hunt-search.md)). M4 [ran it on the T480](../notes/embarch-os/bench-box/t480-measured.md#the-first-hunt) and found `fd3c9af`; the owner has not confirmed the case.
-- **What judges a run of real firmware on native_sim.** 52 names the proof firmware's check script, which 57 replaced. The recommended case is decided by a ztest grafted onto each commit, so the graft is an input the result must name (30) (inference). M4 judged each step by that check's exit code, run in the hunt guest over SSH.
+- **What judges a run of real firmware on native_sim.** 52 names the proof firmware's check script, which 57 replaced. The confirmed case (58) is decided by a ztest grafted onto each commit, so the graft is an input the result must name (30) (inference). M4 judged each step by that check's exit code, run in the hunt guest over SSH.
 - **Two decided steps no milestone holds**: 49's digest naming the rollback and 46's morning report. M4 ran without either, its rollback a journaled revert with its reason. The milestones are the owner's, so where these land is too.
 - **What the main PC runs** ([card](../notes/embarch-os/boot-image/workstation/card.md), a draft); the first proof no longer waits on it (53).
 - **The notes stay after the fold.** [notes/](../notes/README.md) deletes a folded topic's notes; these decisions rely on the cards for options and rejected alternatives ([DOC-COMPACTION.md](../DOC-COMPACTION.md) §5), so `notes/embarch-os/` stays: an exception for the owner to confirm.
@@ -19,4 +18,4 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
   - whether a native_sim ztest can fail as a host study on the DK, as M5 needs: untried;
   - the tool that defines the images ([card](../notes/embarch-os/kernel/base/card.md) Open item 2);
   - the nine cards kept open until the first proof has run ([round 9](../notes/embarch-os/01-interview.md#round-9-the-bench-box-and-boot-image-cards), row 8);
-  - `embarch-os`'s `CLAUDE.md` is on its local first-proof branch only, and points at the notes rather than this folder ([DOC-PROTOCOL.md](../DOC-PROTOCOL.md) §6).
+  - `embarch-os`'s `CLAUDE.md` is on its first-proof branch, not on `main`, and points at the notes rather than this folder ([DOC-PROTOCOL.md](../DOC-PROTOCOL.md) §6).

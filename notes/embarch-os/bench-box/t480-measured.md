@@ -164,7 +164,7 @@ Measured on 2026-12-02 by the same spike, on one 2 GB, 2-vCPU guest: a frozen sn
 
 ## The host tools
 
-Measured on 2026-12-02 by the first Rust host tools, the snapshot tree, the journal and the runner, from `embarch-os`'s local branch `feature/embarch-os-host-tools` (commits `7d2af56`, `8948a8a`, `556cc49`, `47966c3`). The snapshot tree and the journal ran on the T480 with a throwaway guest from the prepared image; the runner ran on a toy repository, then on real firmware under WSL.
+Measured on 2026-12-02 by the first Rust host tools, the snapshot tree, the journal and the runner, from `embarch-os`'s branch `feature/embarch-os-host-tools` (commits `7d2af56`, `8948a8a`, `556cc49`, `47966c3`). The snapshot tree and the journal ran on the T480 with a throwaway guest from the prepared image; the runner ran on a toy repository, then on real firmware under WSL.
 
 | Snapshot tree and journal, on the T480 | Measured |
 |---|---|
@@ -187,7 +187,7 @@ Measured on 2026-12-02 by the first Rust host tools, the snapshot tree, the jour
 
 ## The definition repository
 
-Measured on 2026-12-02 from `embarch-os`'s local branch `feature/embarch-os-first-proof` (the commits after `c7fff29` through `f79fa6e`): `host/setup.sh` in 15 named, idempotent steps, the guest image build pinned by SHA512, `bin/embarchos-vm` (create, run, stop, status, wait-ready, snapshot, revert, tree, thaw, reseed, with a per-guest lock in every verb that changes state), and `test/host-under-test.sh` with `test/proofs/`. **It ran in a throwaway Debian 13 virtual machine on the T480, under nested KVM, not on the T480's own host.**
+Measured on 2026-12-02 from `embarch-os`'s branch `feature/embarch-os-first-proof` (the commits after `c7fff29` through `f79fa6e`): `host/setup.sh` in 15 named, idempotent steps, the guest image build pinned by SHA512, `bin/embarchos-vm` (create, run, stop, status, wait-ready, snapshot, revert, tree, thaw, reseed, with a per-guest lock in every verb that changes state), and `test/host-under-test.sh` with `test/proofs/`. **It ran in a throwaway Debian 13 virtual machine on the T480, under nested KVM, not on the T480's own host.**
 
 | Step | Measured |
 |---|---|
@@ -205,7 +205,7 @@ Measured on 2026-12-02 from `embarch-os`'s local branch `feature/embarch-os-firs
 
 ## The first hunt
 
-Milestone M4, run on 2026-12-02 by the host tools of `embarch-os`'s local branch `feature/embarch-os-host-tools` (through `6d9224d`). The hunt: the `embarch-outpost` ring regression of [the search](first-hunt-search.md), over `404039d`–`6e07fc8`, first-parent, looking for the first failing commit. Each step's check ran in a hunt guest over SSH, on a read-only virtiofs checkout and an 8.7 GB native_sim workspace cache, with **the model link cut throughout** by the two-NIC switch of [Cutting the model link](#cutting-the-model-link): no internet in the guest, SSH answering.
+Milestone M4, run on 2026-12-02 by the host tools of `embarch-os`'s branch `feature/embarch-os-host-tools` (through `6d9224d`). The hunt: the `embarch-outpost` ring regression of [the search](first-hunt-search.md), over `404039d`–`6e07fc8`, first-parent, looking for the first failing commit. Each step's check ran in a hunt guest over SSH, on a read-only virtiofs checkout and an 8.7 GB native_sim workspace cache, with **the model link cut throughout** by the two-NIC switch of [Cutting the model link](#cutting-the-model-link): no internet in the guest, SSH answering.
 
 | Step | On the T480 |
 |---|---|
@@ -219,7 +219,7 @@ Milestone M4, run on 2026-12-02 by the host tools of `embarch-os`'s local branch
 | A test | 0.25–0.4 s each |
 
 - **The result names `fd3c9af`**, attribution the commit, confirmed, citing the task-start snapshot node. All 7 steps match the per-commit results the search found by hand.
-- **The builds are the hunt's cost.** Why a guest build takes 70–88 s here against 7–13 s under WSL is under investigation; uncached virtiofs reads are the guess (inference).
+- **The builds are the hunt's cost**: 70–88 s in the guest against 7–13 s under WSL. The build-speed spike below found why.
 
 **Then the cued break** ([Restoring a guest that will not boot](#restoring-a-guest-that-will-not-boot) for the method):
 
@@ -233,6 +233,19 @@ Milestone M4, run on 2026-12-02 by the host tools of `embarch-os`'s local branch
 
 - **Under WSL, with the host executor**, the same hunt took 60.3 s, and the `embarch-dev-bench` fix hunt found `61c96c2` in 142.5 s.
 - **Not built yet**: the reasoning step's digest, so the rollback is a journaled revert with its reason and nothing more; and the OS-commit field, which reads "stock, unpinned".
+
+**The rerun after the review fixes** named `fd3c9af` again: 749.6 s for the 7 steps, with another guest running beside it; the link cut and recorded on every step; the break detected 1.01 s after the reset and restored to the task's start node in 12.8 s; 65 journal entries, signed.
+
+**Why the guest builds are slow**, measured by a build-speed spike (`embarch-os` branch `feature/embarch-os-perf`, `docs/m4-build-speed.md`):
+
+| virtiofs caching | Clean build in the guest | Incremental build |
+|---|---|---|
+| `--cache=never` on both shares | 68.8–85.5 s | 4.5–4.8 s |
+| `--cache=always` on the sealed workspace share, `--cache=auto` on the work share | 25.7–30.4 s | 1.3 s |
+
+- **The cost is file lookups, not reads.**
+- **`--cache=always` on the work share compiled stale files**, 5 times of 5.
+- **The runner does not use the faster settings yet.**
 
 ## Mains power and batteries
 

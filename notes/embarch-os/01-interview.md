@@ -147,6 +147,8 @@ The first row 2026-12-01, once the proposal was written; the rest 2026-12-02, fr
 | Where the proof firmware lives | **A test fixture inside `embarch-os`**, `fixtures/proof-firmware/`: the commits as a patch series, plus a script that builds them into a throwaway git history, optionally with the owner's planted regression at a chosen commit. No separate repo ([bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md)) | — |
 | Whether `embarch-os` is public | **A private GitHub repo, for now** | — |
 | The first hunt's regression | **"Skip my planted regression for a real use case"**: the hunt goes after a real regression in real firmware, not one planted in a proof firmware. It supersedes the proof firmware of [bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md) and the fixture row above; the nRF54L15 DK stays the DUT. Which regression is not yet chosen | — |
+| The first hunt's case | **Confirmed: the `embarch-outpost` trace ring overrunning its RAM budget at its smallest size, bisected with `--first-parent`, the answer the merge `fd3c9af`** ([bench-box/first-hunt-search.md](bench-box/first-hunt-search.md)) | — |
+| Which of the box's two snapshot tools owns snapshots | **The Rust `snap` crate owns snapshots and reverts; the shell `embarchos-vm` keeps create, run and stop** | — |
 
 ## Open
 

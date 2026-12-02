@@ -2,7 +2,7 @@
 
 **Status:** draft, 2026-12-02.
 
-The owner chose a real regression in real firmware for the first hunt ([round 12](../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)). This is what the search for one found, on 2026-12-02, **under WSL, not on the T480**: a regression that passes at an earlier commit and fails at a later one, decided by a test on native_sim. Every fact here was measured or read from the repositories' history; the recommendation is in [embarch-os/open.md](../../../embarch-os/open.md). A range's commit count includes both ends.
+The owner chose a real regression in real firmware for the first hunt ([round 12](../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)). This is what the search for one found, on 2026-12-02, **under WSL, not on the T480**: a regression that passes at an earlier commit and fails at a later one, decided by a test on native_sim. Every fact here was measured or read from the repositories' history; the owner confirmed the outpost case ([embarch-os decision 58](../../../embarch-os/decisions.md)). A range's commit count includes both ends.
 
 ## `embarch-dev-bench`
 
@@ -20,6 +20,6 @@ The owner chose a real regression in real firmware for the first hunt ([round 12
 
 ## Open
 
-1. Whether the owner takes the outpost regression ([embarch-os/open.md](../../../embarch-os/open.md)).
+1. **Answered by the owner, 2026-12-02: the outpost regression is the first hunt's case**, bisected with `--first-parent` ([embarch-os decision 58](../../../embarch-os/decisions.md)).
 2. Whether a native_sim ztest can fail as a host study on the nRF54L15 DK, as M5 needs. Untried.
 3. How the result names the grafted test as an input. The runner's `bisect` ran first-parent on the T480 and found `fd3c9af` ([the first hunt](t480-measured.md#the-first-hunt)).

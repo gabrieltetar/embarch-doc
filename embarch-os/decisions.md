@@ -189,4 +189,12 @@ The person may log in to the host's desktop (11); the agent never gets a host lo
 Owner, 2026-12-02, round 12.
 
 ### 57 — The first hunt goes after a real regression in real firmware
-Owner, 2026-12-02: "skip my planted regression for a real use case". Supersedes 47's planted proof firmware and retires 55; the nRF54L15 DK stays M5's DUT. Which firmware and which regression are open ([open.md](open.md)). Round 12. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
+Owner, 2026-12-02: "skip my planted regression for a real use case". Supersedes 47's planted proof firmware and retires 55; the nRF54L15 DK stays M5's DUT. The regression is 58's. Round 12. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
+
+### 58 — The first hunt's case: the `embarch-outpost` ring regression, first-parent
+The trace ring overrunning its RAM budget at its smallest size, bisected with `--first-parent`; the answer is the merge `fd3c9af`. The search that found it: [first-hunt-search.md](../notes/embarch-os/bench-box/first-hunt-search.md). Owner, 2026-12-02, round 12.
+
+## The host tools
+
+### 59 — The Rust `snap` crate owns snapshots and reverts
+The shell `embarchos-vm` keeps create, run and stop; the snapshot tree has one owner. Owner, 2026-12-02, round 12.
