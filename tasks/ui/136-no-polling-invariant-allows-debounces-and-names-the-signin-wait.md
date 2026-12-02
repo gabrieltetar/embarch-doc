@@ -1,6 +1,6 @@
 # 136 — The no-polling invariant states a property the three page scripts have
 
-**State:** claimed by agent/ui/136-no-polling-invariant-allows-debounces-and-names-the-signin-wait, 2026-12-02 09:32
+**State:** done — Invariant bullet corrected; sign-in poll filed as EMB-644
 **Source:** Fleet Ready issue (a reviewer's finding on `ui/135`); checked against `embarch-ui` `bac57c7`'s `assets/app.js`, `bench.js` and `desk.js`
 **Issue:** EMB-642
 **Scope:** ui
@@ -49,7 +49,7 @@ and is true of all three scripts at `main`.
 
 ## Done when
 
-- [ ] The bullet no longer claims no client-side timer fetches, and states a property `app.js`, `bench.js` and `desk.js` have at `main`.
-- [ ] The `desk.js` sign-in poll is filed as its own issue and its key named in the report.
-- [ ] Gate green (`../../embarch-fleet/protocol.md` §10).
-- [ ] `changelog.d/` fragment dropped.
+- [x] The bullet no longer claims no client-side timer fetches, and states a property `app.js`, `bench.js` and `desk.js` have at `main`.
+- [x] The `desk.js` sign-in poll is filed as its own issue and its key named in the report.
+- [x] Gate green (`../../embarch-fleet/protocol.md` §10).
+- [x] `changelog.d/` fragment dropped.
