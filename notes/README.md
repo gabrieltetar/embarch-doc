@@ -17,4 +17,4 @@
 | [hil/](hil/README.md) | How an agent runs hardware-in-the-loop: a Study, a Test, or Live access | [embarch-hil-proposal.md](../embarch-hil-proposal.md) |
 | [atlas/](atlas/README.md) | The atlas in seven planes, each with its own version and update procedure, and one join for their interactions | [embarch-atlas-planes-proposal.md](../embarch-atlas-planes-proposal.md) |
 | [goals/](goals/README.md) | The goals of EmbArch as a whole, for a reader outside the project: vision, scope, ten goals with their status, non-goals, phases | `suite/goals.md`, not yet written |
-| [embarch-os/](embarch-os/README.md) | EmbArchOS: an operating system whose main user is an LLM agent, on a bench box and a workstation; a folder per classic OS layer and per machine | [embarch-os-proposal.md](../embarch-os-proposal.md) |
+| [embarch-os/](embarch-os/README.md) | EmbArchOS: an operating system whose main user is an LLM agent, on a bench box and a workstation; a folder per classic OS layer and per machine | [embarch-os/](../embarch-os/spec.md), accepted 2026-12-01 |

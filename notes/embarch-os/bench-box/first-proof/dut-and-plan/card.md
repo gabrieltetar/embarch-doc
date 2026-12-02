@@ -45,6 +45,8 @@ Owner, 2026-11-29: **E, reached through F.** An nRF54L15 DK runs a small public 
 
 Owner, 2026-12-01 ([round 11](../../../01-interview.md#round-11-the-proposal-a-stand-in-dut-rust)): **until a board is attached to the T480, a native_sim stand-in is the DUT**, each commit of the proof firmware built and run as a Linux program; the DK replaces it for the flash and the host study. This adds a step before the DK and leaves E through F standing.
 
+Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **the runner alone judges each native_sim run, from the proof firmware's check script's exit code**; Core's outcome comes first again once the DK runs a host study.
+
 ## Open
 
 1. **Which physical nRF54L15 DK serves as the first DUT**, and whether the dev-bench DK can be lent to the proof (buildable brief).

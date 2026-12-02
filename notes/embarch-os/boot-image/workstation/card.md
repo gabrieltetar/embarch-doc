@@ -51,6 +51,8 @@ Round 8 put the first test on the owner's main PC, so there the box's images run
 
 Owner, 2026-11-29, on the first test only: **EmbArchOS runs in a virtual machine on the main PC's Windows, with the agent's machine nested inside it** (C, for that test). It needs nested virtualisation and the probe's USB passed into the virtual machine, both untried (inference). What the workstation runs after the first test is not yet asked.
 
+Owner, 2026-12-02 ([round 12](../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **that first test is dropped**, since the T480 covers it and the DK milestone proves the flash there. The card stays a draft for what the main PC runs.
+
 ## Open
 
 1. **The same question elsewhere**: [workstation/01-role.md](../../workstation/01-role.md#open) item 1 and [kernel/base](../../kernel/base/card.md) Open item 4 (whether the base is the same on both roles), to be taken as one decision with this card; whether they link it is left to the owner's session.

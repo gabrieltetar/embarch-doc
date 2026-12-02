@@ -31,6 +31,7 @@ Each has four capped docs: `spec.md` for what is true now, `decisions.md` for wh
 | [`embarch-chat`](embarch-chat/spec.md) | **The owner's own Claude Code chat, as a VS Code extension beside the code**: one `claude` per chat on Claude Code's own wire, every chat on a desk work item before it starts, every thread of the window's desk at a glance, the prompt library as buttons, a Haiku assistant at the input, bench cards, atlas links, and `embarch-ui`'s launcher | Shipped and deployed from a local `.vsix`. **The repo is local only, no GitHub remote, by the owner's choice** |
 | [`embarch-promptu`](embarch-promptu/spec.md) | **Keeps Claude Code's memory organised, then turns a rough prompt into a good one**: a plugin plus a `promptu` CLI. Every memory gets a kind and a domain, and a no-model hook checks every memory write; from step 2, prompt patterns filled by a short quiz. Revived by the owner on 2026-10-29, reversing `embarch-chat` decision 6 | In progress: step 1 of 5 (memory) built, tested and installed in warn mode |
 | [`embarch-atlas`](embarch-atlas/design.md) | A hardware atlas of one board and one firmware commit: schematics, datasheets and the MCU reference manual distilled, joined to the firmware and checked for mismatches; queried by agents over MCP, drawn for humans by embarch-ui's Atlas tab | Built on one real two-board product; repo public |
+| [`embarch-os`](embarch-os/spec.md) | **EmbArchOS, an operating system whose main user is an LLM agent**, at the bench: the host's Linux owns Core and the probes, the agent and the engineer's work live in a virtual machine; the first box is a ThinkPad T480 | Planned: design accepted 2026-12-01; the `embarch-os` repo local only, no code yet |
 | [`embarch-fleet`](embarch-fleet/spec.md) | **The machine that runs this suite's own work in parallel** — a supervisor keeps four to six short-lived workers in flight, one repo each, runs the gate and lands them itself. Its rules live in [their own repo](../embarch-fleet/README.md) and a leg never checks it out, because a supervisor that can edit its own constraints has none | Shipped, in use |
 | `embarch-doc` | This repo — the design record, the inventory, the roadmap, the guides | Ongoing |
 
@@ -140,6 +141,7 @@ setup and verification, off to the side and out of the runtime path entirely:
 | [embarch-chat](embarch-chat/spec.md) | [interfaces.md](embarch-chat/interfaces.md) — settings, commands and keys, the `claude` command line, the desk calls |
 | [embarch-promptu](embarch-promptu/spec.md) | [interfaces.md](embarch-promptu/interfaces.md) — an index into the repo's own `docs/contract.md`: the hook, the CLI, the JSON later steps share |
 | [embarch-umbrella](embarch-umbrella/spec.md) | — |
+| [embarch-os](embarch-os/spec.md) | — |
 
 **Cross-cutting**
 
@@ -160,7 +162,6 @@ setup and verification, off to the side and out of the runtime path entirely:
 | [embarch-release-signing-proposal.md](embarch-release-signing-proposal.md) | **Signed releases**: Sigstore keyless signing in CI, one signed manifest per suite release, checked before an attested install: **proposal** |
 | [embarch-atlas-planes-proposal.md](embarch-atlas-planes-proposal.md) | **The atlas in seven planes** (specifications, hardware, firmware, platform, design, external interfaces, measured), each with its own version and update procedure, and one plane-tagged join; the design plane read live through the desk: **proposal** |
 | [embarch-analog-capture-proposal.md](embarch-analog-capture-proposal.md) | **One audio-rate analog signal on a bench** (a contact microphone at 32 ksps): four routes compared, the dev bench's analog input with a USB CDC sample link chosen 2026-11-24: **proposal** |
-| [embarch-os-proposal.md](embarch-os-proposal.md) | **EmbArchOS's first proof**: an OS whose main user is an LLM agent, on a T480 bench box; the decided architecture, the overnight hunt on a native_sim stand-in then an nRF54L15 DK, two new repos, five milestones: **proposal** |
 | [notes/](notes/README.md) | **Research intake while a design is shaped**, one folder per design and one file per subtopic; folds into a proposal and is deleted. [notes/hil/](notes/hil/README.md) is the first |
 | [embarch-fleet/spec.md](embarch-fleet/spec.md) | **Start here for the fleet** — what it is, the three windows, what lives in which repo, and what it deliberately does not do |
 | [the protocol](../embarch-fleet/protocol.md) | How background agent threads work in parallel across the suite without colliding: the listener, the leg, the relay |

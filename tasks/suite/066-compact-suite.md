@@ -1,7 +1,7 @@
 # 066 — `embarch.md` is in reserve
 
 **State:** open
-**Source:** the EmbArchOS proposal's row in §6, the index (2026-12-01): 23,027 B before, 23,307 B after; the reserve starts at 23,040 B (cap 25,600 B).
+**Source:** EmbArchOS's rows in §3 and §6, the proposal's §6 row replaced when it folded into `embarch-os/` (2026-12-01): 23,027 B before, 23,415 B after; the reserve starts at 23,040 B (cap 25,600 B).
 **Scope:** suite
 **Hardware:** none
 **Owner:** no

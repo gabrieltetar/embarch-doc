@@ -43,9 +43,11 @@ The proof is worth running because each step maps to one decision, so the box sh
 
 Owner, 2026-11-29: **F, reached through G's ladder.** Rung 1 builds and flashes from a commit on the main PC. Rung 2 is the overnight hunt on the T480, handed from the main PC: find the first commit between a good and a bad one where a study fails, bisected as a plan with no model, the model link cut for most of the night, the guest broken once and rolled back, and the agent sorting and reporting in the morning. The owner plants the regression at a known commit. The reset runs through the probe until the pin chip lands.
 
+Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **rung 1, a build and flash on the main PC in a virtual machine under Windows, is dropped**: the T480 covers it, and the DK milestone proves the flash there.
+
 ## Open
 
 1. **Whether Core can take one grant over several runs**, so a hunt may run Tests rather than host studies with no prompt ([permissions/01-consequences.md](../../../permissions/01-consequences.md#open) item 5, [permissions/root](../../../permissions/root/card.md) Open item 6).
-2. **What the first test on the T14 means physically** (round 8): a second boot, a virtual machine under the main PC's own OS, or a live USB. Linux twice inside a virtual machine would need nested virtualisation and USB passed to the inner host (buildable brief, inference).
+2. **Answered by the owner above: rung 1 is dropped.** It asked what the first test on the T14 means physically (round 8): a second boot, a virtual machine under the main PC's own OS, or a live USB. Linux twice inside a virtual machine would need nested virtualisation and USB passed to the inner host (buildable brief, inference).
 3. **A flash from the guest through the host's Core**, untried with a board attached. The path itself is tried on the T480: a guest reaches Core through QEMU's user networking and builds through the API ([t480-measured](../../t480-measured.md#core-from-a-guest), [kernel/family](../../../kernel/family/card.md) Open item 4).
 4. **Whether [00-goal.md](../../../00-goal.md#open) item 2 links this card**: it asks the same question, and the judge left it to the owner's session, as it did every Open item outside this folder.

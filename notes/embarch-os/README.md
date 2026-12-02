@@ -1,6 +1,6 @@
 # notes/embarch-os: an operating system for LLM agents at the bench
 
-Research into **EmbArchOS**: an operating system whose main user is an LLM agent, running EmbArch on a small box at the bench, with the engineer's normal computer as its second role. Gathered in an interview with the owner on 2026-11-29. **Every answer recorded in these files is the owner's, 2026-11-29, unless it sits under Open or is marked "recommended" or "inference".** Nothing here is accepted design: it folds into [embarch-os-proposal.md](../../embarch-os-proposal.md), written 2026-12-01 and still a proposal, as the owner accepts it.
+Research into **EmbArchOS**: an operating system whose main user is an LLM agent, running EmbArch on a small box at the bench, with the engineer's normal computer as its second role. Gathered in an interview with the owner on 2026-11-29. **Every answer recorded in these files is the owner's, 2026-11-29, unless it sits under Open or is marked "recommended" or "inference".** **The design was accepted on 2026-12-01** ([round 12](01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)) and lives in [embarch-os/](../../embarch-os/spec.md); its decisions link the cards here, which keep each question's options and reasoning, so this folder stays while they do.
 
 **Start with [00-goal.md](00-goal.md).** [01-interview.md](01-interview.md) holds every answer; [02-method.md](02-method.md) holds how the folders were derived and how the research continues.
 

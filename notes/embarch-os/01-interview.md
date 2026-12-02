@@ -122,7 +122,7 @@ The decision lane over [the first research pass](workflow/passes/2026-11-29-benc
 |---|---|---|
 | Where the person works on a box they sit at, with no other computer | **A desktop on the host is the person's window; the work stays in the agent's virtual machine**, as Windows and WSL are on the T14: VS Code and a browser on the host's desktop, the code, the builds and Claude Code in the virtual machine. The agent never runs on the host. **This revises round 8's "the host stays sealed with Core and the probes"**: the host gains a desktop and the person's apps | — |
 
-It touches [permissions/root](permissions/root/card.md), whose decided E gives the host no login (its Open item 7), and [boot-image/workstation](boot-image/workstation/README.md), whose facts carried round 8's answer.
+It touches [permissions/root](permissions/root/card.md), whose decided E gives the host no login (its Open item 7, answered in round 12), and [boot-image/workstation](boot-image/workstation/README.md), whose facts carried round 8's answer.
 
 ## Round 11: the proposal, a stand-in DUT, Rust
 
@@ -130,9 +130,20 @@ It touches [permissions/root](permissions/root/card.md), whose decided E gives t
 
 | Question | Answer | Recommended, not taken |
 |---|---|---|
-| What comes first, the proposal or code | **The proposal is written before any code**: [embarch-os-proposal.md](../../embarch-os-proposal.md) | — |
+| What comes first, the proposal or code | **The proposal is written before any code**: `embarch-os-proposal.md`, accepted in round 12 and folded into [embarch-os/](../../embarch-os/spec.md) | — |
 | The first proof's DUT while no board is attached to the T480 | **A native_sim stand-in**: each commit of the proof firmware is built and run as a Linux program, and the nRF54L15 DK replaces it for the flash and the host study. **This adds a step before the DK; it does not change [bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md)'s decision** | — |
 | The language of the box's host tools | **Rust, like the rest of the suite**: the snapshot tree, the journal and the plan runner | — |
+
+## Round 12: the proposal accepted, three of its open items answered
+
+The first row 2026-12-01, once the proposal was written; the other three 2026-12-02, from its open items.
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| The EmbArchOS proposal | **Accepted as written, its milestones included**: "accept proposal". M1 to M5 and Later are the owner's, and the proposal folded into [embarch-os/](../../embarch-os/spec.md): spec, decisions and open | — |
+| How a native_sim run is judged until the nRF54L15 DK is attached | **The runner alone judges it, from the proof firmware's check script's exit code**; Core's outcome comes first again once the DK runs a host study ([bench-box/role/sorting/classes](bench-box/role/sorting/classes/card.md), [bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md)) | — |
+| The first proof's rung 1, a build and flash on the main PC in a virtual machine under Windows | **Dropped**: the T480 covers it, and the DK milestone proves the flash there ([bench-box/first-proof/scope](bench-box/first-proof/scope/card.md)). [boot-image/workstation](boot-image/workstation/card.md) stays a draft | — |
+| A host login on a box someone sits at ([permissions/root](permissions/root/card.md) Open item 7) | **"The host has no login" becomes "no login for the agent"**: the person may log in to the host's desktop; the agent never gets a host login or account, only its virtual machine | — |
 
 ## Open
 

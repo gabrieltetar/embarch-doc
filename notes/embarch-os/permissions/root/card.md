@@ -49,6 +49,8 @@ Owner, 2026-11-29, on Open item 1: root of the agent's own virtual machine, with
 
 Owner, 2026-11-29, once the first box turned out to host development too ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)): **the engineer works inside the agent's virtual machine, as in WSL today**, so the host stays sealed and this answer stands.
 
+Owner, 2026-12-02, on Open item 7 ([round 12](../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **"the host has no login" becomes "no login for the agent"**: the person may log in to the host's desktop; the agent never gets a host login or account, only its virtual machine.
+
 ## Open
 
 1. **What "root on the box" covers.** Answered by the owner above: root of a guest machine with nobody root of the host is round 3's answer.
@@ -57,4 +59,3 @@ Owner, 2026-11-29, once the first box turned out to host development too ([round
 4. **Whether a firewall outside a rootless container can be kept out of reach of root inside it** (A's one new mechanism, unmeasured).
 5. **How a DUT behaves when its probe loses power mid-write**, to be measured before the gate may close during a lease.
 6. **How the person's go covers an unattended night**: one go per Test run today, the person's token only; whether a task needs a grant covering several runs belongs to [permissions/01-consequences.md](../01-consequences.md#open) item 5.
-7. **E's host with no login, on a box someone sits at.** [Round 10](../../01-interview.md#round-10-working-at-the-box-alone) gave the first box a desktop and the person's login on its host, with the agent still never on it. Whether E's sealed host becomes "no login for the agent" wherever a person works at the box is the owner's to say.
