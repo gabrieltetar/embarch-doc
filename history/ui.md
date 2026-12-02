@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Changed
+- embarch-ui spec: the no-polling invariant now says no timer fetches, and names the prompt countdown as the one interval.
+
 ### Fixed
 - README now names all five sibling repos the build needs (adds embarch-desk and embarch-core) and the six-directory layout.
 - The old saved-bench delete, DELETE /api/topology/profiles/{slug}, now answers 400 for a path that is not a slug instead of slugifying it into another bench's name.
