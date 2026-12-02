@@ -1,6 +1,6 @@
 # 075 — Core-served topology errors name a fix that works while Core runs
 
-**State:** claimed by agent/topology/075-core-served-errors-name-a-fix-that-works-while-core-runs, 2026-12-02 04:29
+**State:** done — hardware messages name UI/embarch-api/MCP fixes; tests render each
 **Source:** `embarch-topology/open.md` — the `NotFound` zero-ports lead-in bullet, checked against the code
 **Issue:** EMB-613
 **Scope:** topology
@@ -55,11 +55,11 @@ these messages wrong, so this does not wait on it.
 
 ## Done when
 
-- [ ] No message built in `src/hardware/` names `embarch-topology enroll`,
+- [x] No message built in `src/hardware/` names `embarch-topology enroll`,
       `unenroll`, `set-board`, `validate`, `set-dev-bench-link` or `status`.
-- [ ] Each of those messages names a surface that works while Core is running.
-- [ ] A unit test renders each message and checks the fix it names.
-- [ ] `embarch-topology/open.md`'s `NotFound` bullet updated or removed to
+- [x] Each of those messages names a surface that works while Core is running.
+- [x] A unit test renders each message and checks the fix it names.
+- [x] `embarch-topology/open.md`'s `NotFound` bullet updated or removed to
       match; `spec`/`decisions` text naming the old fix lines updated.
-- [ ] `changelog.d/` fragment dropped.
-- [ ] Gate green (`../../embarch-fleet/gate.md`).
+- [x] `changelog.d/` fragment dropped.
+- [x] Gate green (`../../embarch-fleet/gate.md`).
