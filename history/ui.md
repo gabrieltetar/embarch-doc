@@ -2,6 +2,10 @@
 
 **Status:** active, 2026-09-02. Assembled from `changelog.d/` fragments by `scripts/build_changelog.py`; newest window first. Capped at 20 KB: over that, whole windows roll off the end, oldest first — never the newest, so a single over-cap window stays and says so — into [archive/](archive/).
 
+## 2026-12
+
+### Fixed
+- The old saved-bench delete, DELETE /api/topology/profiles/{slug}, now answers 400 for a path that is not a slug instead of slugifying it into another bench's name.
 ## 2026-11
 
 ### Added
