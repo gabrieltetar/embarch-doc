@@ -1,6 +1,6 @@
 # 104 — Decisions 17 and 12 stop describing the retired FFI surface as live
 
-**State:** open
+**State:** claimed by agent/study-designer/104-ffi-findings-in-decisions-17-and-12-say-the-surface-is-retired, 2026-12-02 09:31
 **Source:** Fleet Ready issue; checked against `embarch-study-designer/decisions/seals.md`, `decisions/versioning.md`, `decisions/crate.md` and `spec.md` on `main`
 **Issue:** EMB-630
 **Scope:** study-designer
