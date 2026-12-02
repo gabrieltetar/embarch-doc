@@ -1,6 +1,6 @@
 # 130 — The README names embarch-core as a build sibling
 
-**State:** open
+**State:** claimed by agent/umbrella/130-readme-names-embarch-core-as-a-build-sibling, 2026-12-02 04:53
 **Source:** `embarch-umbrella/README.md` "Building", checked against the Core client's path dependencies
 **Issue:** EMB-628
 **Scope:** umbrella
