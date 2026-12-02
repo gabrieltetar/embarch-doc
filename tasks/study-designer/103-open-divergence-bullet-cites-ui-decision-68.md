@@ -1,6 +1,6 @@
 # 103 — The open list's divergence bullet cites what the UI already does
 
-**State:** claimed by agent/study-designer/103-open-divergence-bullet-cites-ui-decision-68, 2026-12-02 05:12
+**State:** done — bullet narrowed to the one open thing, citing ui decision 68
 **Source:** Fleet Ready issue, checked against `embarch-doc/embarch-study-designer/open.md` and `embarch-ui` decision 68 on `main`
 **Issue:** EMB-638
 **Scope:** study-designer
@@ -43,6 +43,6 @@ goes with it. The worker's call; say which and why in the report.
 
 ## Done when
 
-- [ ] The bullet no longer asks what to do with a divergence, and cites `embarch-ui` decision 68 (or is removed from "Open" with the reason in the report).
-- [ ] `changelog.d/` fragment dropped.
-- [ ] `python3 scripts/check-docs.py` green.
+- [x] The bullet no longer asks what to do with a divergence, and cites `embarch-ui` decision 68 (or is removed from "Open" with the reason in the report).
+- [x] `changelog.d/` fragment dropped.
+- [x] `python3 scripts/check-docs.py` green.

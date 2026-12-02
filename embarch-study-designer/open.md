@@ -21,7 +21,7 @@ Power profiling as a whole moved out of the near sequence, and no front-end hard
 
 ## Open
 
-- **What to do with a protocol divergence** — the check exists (decision 87, `protocol_divergence`); showing it is `embarch-ui`'s, and nothing has met a real divergence yet.
+- **A protocol divergence seen end to end in a real repo.** Handling is settled in [`embarch-ui` decision 68](../embarch-ui/decisions/study-designer.md) (check: decision 87); none has met it yet.
 
 ## Scoped narrow on purpose
 
