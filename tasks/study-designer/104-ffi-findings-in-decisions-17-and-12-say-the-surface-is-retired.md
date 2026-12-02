@@ -1,6 +1,6 @@
 # 104 — Decisions 17 and 12 stop describing the retired FFI surface as live
 
-**State:** claimed by agent/study-designer/104-ffi-findings-in-decisions-17-and-12-say-the-surface-is-retired, 2026-12-02 09:31
+**State:** done — decisions 17 (seals) and 12 (versioning) say the FFI surface was retired 2026-11-10; 4270 B and 4325 B, under the 4352 B pins
 **Source:** Fleet Ready issue; checked against `embarch-study-designer/decisions/seals.md`, `decisions/versioning.md`, `decisions/crate.md` and `spec.md` on `main`
 **Issue:** EMB-630
 **Scope:** study-designer
@@ -41,7 +41,7 @@ decision 23's note, that the surface it describes was retired on 2026-11-10.
 
 ## Done when
 
-- [ ] Neither decision describes the FFI surface in the present tense, and each says when and with what it was retired.
-- [ ] Both decisions are at or under their pins (`check-doc-size.py --decisions`).
-- [ ] Gate green (`../../embarch-fleet/protocol.md` §10).
-- [ ] `changelog.d/` fragment dropped.
+- [x] Neither decision describes the FFI surface in the present tense, and each says when and with what it was retired.
+- [x] Both decisions are at or under their pins (`check-doc-size.py --decisions`).
+- [x] Gate green (`../../embarch-fleet/protocol.md` §10).
+- [x] `changelog.d/` fragment dropped.
