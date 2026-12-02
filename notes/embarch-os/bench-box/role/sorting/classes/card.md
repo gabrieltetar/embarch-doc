@@ -43,7 +43,7 @@ A box that builds from a commit meets a commit that does not build on its first 
 
 Owner, 2026-11-29: **F, with G as its first axis.** The verdict stays decided by code: the outcome axis is Core's own record (six verdicts for a Test run, the run status for a Study) plus the runner's did not build and did not flash. Beside it, a novelty axis (known or new, by a lesson's match) and an attribution axis (the commit, the unit, the bench, the box, or unknown), each attribution confirmed only when a check ran and suspected otherwise.
 
-Owner, 2026-12-02 ([round 12](../../../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **until the nRF54L15 DK is attached, the runner alone judges each native_sim run, from the proof firmware's check script's exit code**; Core's outcome comes first again once the DK runs a host study.
+Owner, 2026-12-02 ([round 12](../../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **until the nRF54L15 DK is attached, the runner alone judges each native_sim run, from the proof firmware's check script's exit code**; Core's outcome comes first again once the DK runs a host study.
 
 ## Open
 

@@ -45,7 +45,9 @@ Owner, 2026-11-29: **E, reached through F.** An nRF54L15 DK runs a small public 
 
 Owner, 2026-12-01 ([round 11](../../../01-interview.md#round-11-the-proposal-a-stand-in-dut-rust)): **until a board is attached to the T480, a native_sim stand-in is the DUT**, each commit of the proof firmware built and run as a Linux program; the DK replaces it for the flash and the host study. This adds a step before the DK and leaves E through F standing.
 
-Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **the runner alone judges each native_sim run, from the proof firmware's check script's exit code**; Core's outcome comes first again once the DK runs a host study.
+Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **the runner alone judges each native_sim run, from the proof firmware's check script's exit code**; Core's outcome comes first again once the DK runs a host study.
+
+Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **the proof firmware lives as a test fixture inside `embarch-os`**, `fixtures/proof-firmware/`: the commits as a patch series and a script that builds them into a throwaway git history, optionally with the planted regression at a chosen commit. No separate repo; `embarch-os` is private for now.
 
 ## Open
 

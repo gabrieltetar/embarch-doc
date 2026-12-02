@@ -43,7 +43,7 @@ The proof is worth running because each step maps to one decision, so the box sh
 
 Owner, 2026-11-29: **F, reached through G's ladder.** Rung 1 builds and flashes from a commit on the main PC. Rung 2 is the overnight hunt on the T480, handed from the main PC: find the first commit between a good and a bad one where a study fails, bisected as a plan with no model, the model link cut for most of the night, the guest broken once and rolled back, and the agent sorting and reporting in the morning. The owner plants the regression at a known commit. The reset runs through the probe until the pin chip lands.
 
-Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **rung 1, a build and flash on the main PC in a virtual machine under Windows, is dropped**: the T480 covers it, and the DK milestone proves the flash there.
+Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **rung 1, a build and flash on the main PC in a virtual machine under Windows, is dropped**: the T480 covers it, and the DK milestone proves the flash there.
 
 ## Open
 

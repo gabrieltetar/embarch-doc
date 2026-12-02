@@ -4,7 +4,7 @@
 
 Why it is the way it is. Current truth: [spec.md](spec.md). Unresolved: [open.md](open.md).
 
-**Numbers are permanent identifiers**, unique to this sub-project, never renumbered or reused ([DOC-CONVENTIONS.md](../DOC-CONVENTIONS.md)). Every entry is the owner's, from [the interview](../notes/embarch-os/01-interview.md) of 2026-11-29 to 2026-12-02 (a "round" is its round) or from a decision card, linked as **card** with the option chosen. **The card holds the options, what each costs and the rejected alternatives**; an entry states the answer and the first box's form of it. 1–51 were carried in `embarch-os-proposal.md` until the owner accepted it (51); 52–54 answered three of its open items the next day.
+**Numbers are permanent identifiers**, unique to this sub-project, never renumbered or reused ([DOC-CONVENTIONS.md](../DOC-CONVENTIONS.md)). Every entry is the owner's, from [the interview](../notes/embarch-os/01-interview.md) of 2026-11-29 to 2026-12-02 (a "round" is its round) or from a decision card, linked as **card** with the option chosen. **The card holds the options, what each costs and the rejected alternatives**; an entry states the answer and the first box's form of it. 1–51 were carried in `embarch-os-proposal.md` until the owner accepted it (51); 52–56 settled its open items and the repo the next day.
 
 ## Foundations
 
@@ -159,7 +159,7 @@ Two units of one design, one live at a time; a failing study re-runs on the twin
 Bisect a study's failure between a good and a bad commit as a plan with no model, the model link cut for most of the night, the guest broken once and rolled back, the agent reporting in the morning. The reset runs through the probe until the pin chip lands; the ladder's first rung is dropped (53). [Card](../notes/embarch-os/bench-box/first-proof/scope/card.md) F through G.
 
 ### 47 — A public proof firmware with a planted regression, on an nRF54L15 DK
-About sixteen commits, the first the Zephyr shell sample run as a host study; the owner plants the regression at a known commit. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md) E through F.
+About sixteen commits, the first the Zephyr shell sample run as a host study; the owner plants the regression at a known commit. Where it lives: 55. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md) E through F.
 
 ### 48 — A native_sim stand-in before the DK
 Until a board is attached to the T480, each commit of the proof firmware is built and run as a Linux program; the DK replaces it for the flash and the host study. A step added before the DK, not a change to 47. Round 11.
@@ -181,3 +181,9 @@ A build and flash on the main PC in a virtual machine under Windows: the T480 co
 
 ### 54 — The host has no login for the agent
 The person may log in to the host's desktop (11); the agent never gets a host login or account, only its virtual machine. Narrows 10's host with no login. Owner, 2026-12-02, round 12. [Card](../notes/embarch-os/permissions/root/card.md).
+
+### 55 — The proof firmware is a test fixture inside `embarch-os`
+`fixtures/proof-firmware/` holds its commits as a patch series and a script that builds them into a throwaway git history, optionally with the planted regression at a chosen commit. No separate repo. Owner, 2026-12-02, round 12. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
+
+### 56 — `embarch-os` is a private GitHub repo, for now
+The fixture of 55 is private with it. Owner, 2026-12-02, round 12.

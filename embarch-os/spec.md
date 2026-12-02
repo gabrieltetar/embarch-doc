@@ -1,6 +1,6 @@
 # embarch-os: spec
 
-**Status:** planned, 2026-12-01. Design accepted; no code yet, and `embarch-os` is local only.
+**Status:** planned, 2026-12-01. Design accepted; `embarch-os` is a private GitHub repo whose `main` holds no code yet.
 
 What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.md). The research behind each decision, its options and their costs: [notes/embarch-os/](../notes/embarch-os/README.md).
 
@@ -32,14 +32,13 @@ The target form of each part is its decision's; this is what the first box runs 
 
 ## 3. The first proof
 
-**The overnight hunt** (46): between a good and a bad commit in the proof firmware's history (where it lives is open), a public Zephyr firmware whose first commit is the shell sample (47), find the one where a study fails, bisected with no model, the model link cut for most of the night, the guest broken once and restored (49). The owner plants the regression at a known commit, so the answer is right or wrong. **Until a board is attached to the T480, the DUT is a native_sim stand-in**, each commit run as a Linux program; the nRF54L15 DK replaces it for the flash and the host study (48). The runner alone judges each stand-in run, from the firmware's check script's exit code (52). The stand-in proves the bisect, the cut link, the rollback, the journal and the result with no hardware, and not the flash, Core's lease, the reset or Core's outcome record (inference). The first rung on the main PC is dropped (53).
+**The overnight hunt** (46): between a good and a bad commit in the proof firmware's history, a Zephyr firmware whose first commit is the shell sample (47) and which `embarch-os` builds from a fixture (55), find the one where a study fails, bisected with no model, the model link cut for most of the night, the guest broken once and restored (49). The owner plants the regression at a known commit, so the answer is right or wrong. **Until a board is attached to the T480, the DUT is a native_sim stand-in**, each commit run as a Linux program; the nRF54L15 DK replaces it for the flash and the host study (48). The runner alone judges each stand-in run, from the firmware's check script's exit code (52). The stand-in proves the bisect, the cut link, the rollback, the journal and the result with no hardware, and not the flash, Core's lease, the reset or Core's outcome record (inference). The first rung on the main PC is dropped (53).
 
 ## 4. Repos
 
 | Repo | What it holds | State |
 |---|---|---|
-| `embarch-os` | The definition repository: first the host setup scripts, then the Rust host tools (50): the snapshot tree, the journal, the plan runner; later the gateway and the task route | Local only, one initial commit |
-| The proof firmware's history (where it lives is open) | The public Zephyr proof firmware: the shell sample, then about sixteen commits holding the planted regression and a check script, built for native_sim and the nRF54L15 DK | — |
+| `embarch-os` | The definition repository: first the host setup scripts, then the Rust host tools (50): the snapshot tree, the journal, the plan runner; later the gateway and the task route. `fixtures/proof-firmware/` holds the proof firmware's commits as a patch series and the script that builds them into a throwaway git history, the planted regression optionally at a chosen commit (55) | Private on GitHub (56); the first host setup on branches, `main` the initial commit |
 | `embarch-core`, `embarch-api`, `embarch-ui` | Hosted unchanged (4) | — |
 
 ## 5. Milestones

@@ -49,7 +49,7 @@ Owner, 2026-11-29, on Open item 1: root of the agent's own virtual machine, with
 
 Owner, 2026-11-29, once the first box turned out to host development too ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)): **the engineer works inside the agent's virtual machine, as in WSL today**, so the host stays sealed and this answer stands.
 
-Owner, 2026-12-02, on Open item 7 ([round 12](../../01-interview.md#round-12-the-proposal-accepted-three-of-its-open-items-answered)): **"the host has no login" becomes "no login for the agent"**: the person may log in to the host's desktop; the agent never gets a host login or account, only its virtual machine.
+Owner, 2026-12-02, on Open item 7 ([round 12](../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **"the host has no login" becomes "no login for the agent"**: the person may log in to the host's desktop; the agent never gets a host login or account, only its virtual machine.
 
 ## Open
 

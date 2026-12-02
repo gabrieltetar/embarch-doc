@@ -134,9 +134,9 @@ It touches [permissions/root](permissions/root/card.md), whose decided E gives t
 | The first proof's DUT while no board is attached to the T480 | **A native_sim stand-in**: each commit of the proof firmware is built and run as a Linux program, and the nRF54L15 DK replaces it for the flash and the host study. **This adds a step before the DK; it does not change [bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md)'s decision** | — |
 | The language of the box's host tools | **Rust, like the rest of the suite**: the snapshot tree, the journal and the plan runner | — |
 
-## Round 12: the proposal accepted, three of its open items answered
+## Round 12: the proposal accepted, then its open items
 
-The first row 2026-12-01, once the proposal was written; the other three 2026-12-02, from its open items.
+The first row 2026-12-01, once the proposal was written; the rest 2026-12-02, from its open items.
 
 | Question | Answer | Recommended, not taken |
 |---|---|---|
@@ -144,6 +144,8 @@ The first row 2026-12-01, once the proposal was written; the other three 2026-12
 | How a native_sim run is judged until the nRF54L15 DK is attached | **The runner alone judges it, from the proof firmware's check script's exit code**; Core's outcome comes first again once the DK runs a host study ([bench-box/role/sorting/classes](bench-box/role/sorting/classes/card.md), [bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md)) | — |
 | The first proof's rung 1, a build and flash on the main PC in a virtual machine under Windows | **Dropped**: the T480 covers it, and the DK milestone proves the flash there ([bench-box/first-proof/scope](bench-box/first-proof/scope/card.md)). [boot-image/workstation](boot-image/workstation/card.md) stays a draft | — |
 | A host login on a box someone sits at ([permissions/root](permissions/root/card.md) Open item 7) | **"The host has no login" becomes "no login for the agent"**: the person may log in to the host's desktop; the agent never gets a host login or account, only its virtual machine | — |
+| Where the proof firmware lives | **A test fixture inside `embarch-os`**, `fixtures/proof-firmware/`: the commits as a patch series, plus a script that builds them into a throwaway git history, optionally with the owner's planted regression at a chosen commit. No separate repo ([bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md)) | — |
+| Whether `embarch-os` is public | **A private GitHub repo, for now** | — |
 
 ## Open
 
