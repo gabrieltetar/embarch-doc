@@ -1,6 +1,6 @@
 # 133 — The saved-bench delete route refuses a path that is not a slug
 
-**State:** claimed by agent/ui/133-the-saved-bench-delete-route-refuses-a-path-that-is-not-a-slug, 2026-12-02 04:29
+**State:** done — old delete route refuses a non-slug path with 400 via path_slug; test added
 **Source:** `embarch-ui/open/bench.md` — "The old `/api/topology/profiles/{slug}` delete still slugifies the URL path"
 **Issue:** EMB-611
 **Scope:** ui
@@ -41,13 +41,13 @@ caller did not name.
 
 ## Done when
 
-- [ ] `DELETE /api/topology/profiles/Bench-A` answers `400` naming the slug
+- [x] `DELETE /api/topology/profiles/Bench-A` answers `400` naming the slug
       rule, and `embarch/topologies/bench-a.toml` still exists afterwards.
-- [ ] `DELETE /api/topology/profiles/bench-a` still removes that file, as the
+- [x] `DELETE /api/topology/profiles/bench-a` still removes that file, as the
       existing test in `src/main.rs` pins.
-- [ ] A test covers both cases.
-- [ ] The bullet is gone from `embarch-doc/embarch-ui/open/bench.md`; any
+- [x] A test covers both cases.
+- [x] The bullet is gone from `embarch-doc/embarch-ui/open/bench.md`; any
       `spec`/`interfaces` text describing this route says it refuses a
       non-slug path.
-- [ ] `changelog.d/` fragment dropped.
-- [ ] Gate green (`../../embarch-fleet/gate.md`).
+- [x] `changelog.d/` fragment dropped.
+- [x] Gate green (`../../embarch-fleet/gate.md`).
