@@ -1,6 +1,6 @@
 # 105 — CI runs the tests behind `hil-test`, `hil-image`, `verdicts` and `pdf-text`, and fails on a feature with no test cell
 
-**State:** claimed by agent/study-designer/105-ci-runs-the-hil-verdict-image-and-pdf-tests, 2026-12-02 09:50
+**State:** done — CI runs the four missing cells and a guard step fails on an untested feature; README and decision 64 updated
 **Source:** Fleet Ready issue; `embarch-study-designer/.github/workflows/test.yml` checked against `Cargo.toml`'s `[features]` and the crate-level `#![cfg(feature = …)]` on `tests/*.rs`, on `main`
 **Issue:** EMB-617
 **Scope:** study-designer
@@ -45,9 +45,13 @@ describes all eleven features; and `decisions/ci.md` decision 64, which says
 
 ## Done when
 
-- [ ] `test.yml` runs the tests under `hil-test`, `hil-image`, `verdicts` and `pdf-text`, each green locally with `--locked`.
-- [ ] A feature added to `Cargo.toml` with no test cell fails the workflow.
-- [ ] `README.md` describes all eleven features.
-- [ ] Decision 64 states the cells as they are.
-- [ ] Gate green (`../../embarch-fleet/protocol.md` §10).
-- [ ] `changelog.d/` fragment dropped.
+- [x] `test.yml` runs the tests under `hil-test`, `hil-image`, `verdicts` and `pdf-text`, each green locally with `--locked`.
+- [x] A feature added to `Cargo.toml` with no test cell fails the workflow.
+- [x] `README.md` describes all eleven features.
+- [x] Decision 64 states the cells as they are.
+- [x] Gate green (`../../embarch-fleet/protocol.md` §10).
+- [x] `changelog.d/` fragment dropped.
+
+## Result
+
+Each new cell ran locally with `--locked --no-default-features --features <f>` and passed: `hil-test`, `hil-image`, `verdicts`, `pdf-text` (every test binary ok, none failed). No cell needed another feature enabled beyond what the feature itself implies. The guard step was proved by hand: a dummy `dummyfeat = []` in `Cargo.toml` made the guard's loop print the missing-cell error for `dummyfeat`; `Cargo.toml` restored, not committed. The workflow itself was not run on a GitHub runner (not possible here).

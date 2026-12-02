@@ -6,11 +6,11 @@ What this crate's own CI runs, why each cell exists, and what it deliberately do
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md). Shape: [crate.md](crate.md).
 
-### 64 — The feature matrix is six cells run by this crate's own CI, and the two narrow ones are `cargo build`, not `cargo test`
+### 64 — The feature matrix is eleven cells run by this crate's own CI, and the two narrow ones are `cargo build`, not `cargo test`
 
 Nothing built or tested a single feature cell of the most depended-on crate in the suite until 2026-09-05. That is what let decision 46's `alloc` cell ship broken: `alloc` did not imply `serde/alloc`, so `Backing<T, N>: Deserialize` did not exist, and **every real consumer also pulls something that turns on `serde/std`, so feature unification always supplied the missing half.** Only this crate's own single-feature build could ever see it, and no consumer's CI can — by construction, because a consumer is what hides it.
 
-`.github/workflows/test.yml` now runs, on push and pull_request, one named step per cell a real consumer actually uses — deliberately not a `2^7` powerset, which would be job count mistaken for coverage:
+`.github/workflows/test.yml` now runs, on push and pull_request, one named step per cell a real consumer actually uses — deliberately not a powerset, which would be job count mistaken for coverage:
 
 | Cell | Why it is its own cell |
 |---|---|
@@ -18,6 +18,9 @@ Nothing built or tested a single feature cell of the most depended-on crate in t
 | `alloc` alone | The cell that was broken and unseen. Its own step with its own name, permanently. |
 | `std` | Implies `alloc`; what `embarch-core`/`embarch-api`/`embarch-ui` get. |
 | `gatt-extract`, `study-ui`, `eap-parse` | Each is `std`-only, off by default, and pulls its own dependencies (`regex`/`serde_json`/`ignore`, `toml`), so each rots independently. Run separately so one feature's compile error is not reported as another's. |
+| `reducers`, `verdicts`, `hil-image`, `hil-test`, `pdf-text` | Each carries a test file with a crate-level `#![cfg(feature = ...)]` that compiles to nothing in any other cell; `embarch-core` links `hil-image` and `hil-test`, `embarch-api` links `hil-test`. Added by EMB-617. |
+
+A guard step fails the workflow when `Cargo.toml` declares a feature with no `cargo test --locked --no-default-features --features <f>` step, so a new feature cannot ship untested.
 
 **The load-bearing half is that `default` and `alloc` are checked with `cargo build`, not `cargo test`.** This crate's only dev-dependency is `serde_json`, which pulls `serde` with `std`; edition 2021 means resolver v2, and resolver v2 unifies dev-dependency features into the library whenever it builds a target needing dev-deps — which `cargo test` always does. Measured with `cargo tree -f "{p} {f}"`: for the `default` cell `serde_core` is `result` with `-e normal` and `result,std` with `-e normal,dev`; for `std` both columns read `alloc,result,std`. So on the two narrow cells `cargo test` compiles a *different library than any consumer links*.
 
@@ -27,7 +30,7 @@ Nothing built or tested a single feature cell of the most depended-on crate in t
 
 Clippy `-D warnings` runs on `--all-features` (the widest set, and the only configuration asserting the tool features do not collide) and again on `default` and `alloc`, because a `no_std` build's lints are not a subset of a `std` build's. `--locked` throughout is honest here: `Cargo.lock` is committed.
 
-**Every step was run locally before the workflow was pushed, and all fourteen were green** — no cell was red on arrival.
+**Every step was run locally before the workflow was pushed, and all green** — no cell was red on arrival.
 
 Not in scope here, and deliberately absent: a `release.yml` carrying `embarch-umbrella` decisions 27/29's `verify-version` job. Decision 65.
 
