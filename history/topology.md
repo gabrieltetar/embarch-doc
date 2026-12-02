@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Fixed
+- Declared-link serial/interface NotFound messages re-declare via dev-bench-link and say Core has no clear yet.
 - Core-served topology errors name UI, embarch-api and MCP fixes, not CLI subcommands Core's guard refuses (topology 075).
 ## 2026-11
 
