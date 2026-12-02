@@ -1,6 +1,6 @@
 # 134 — The README names all five build siblings
 
-**State:** claimed by agent/ui/134-readme-names-all-five-build-siblings, 2026-12-02 04:52
+**State:** done — README names all five siblings and six-directory layout; spec did not restate the list
 **Source:** `embarch-ui/README.md` "Running it", checked against `embarch-ui/Cargo.toml`'s path dependencies
 **Issue:** EMB-626
 **Scope:** ui
@@ -42,9 +42,9 @@ A checkout that follows the README fails its first build.
 
 ## Done when
 
-- [ ] The README names all five sibling repos and why each is needed.
-- [ ] Its layout line lists all six directories.
-- [ ] `cargo build --locked` in the worktree still resolves (the sibling
+- [x] The README names all five sibling repos and why each is needed.
+- [x] Its layout line lists all six directories.
+- [x] `cargo build --locked` in the worktree still resolves (the sibling
       links are already beside it).
-- [ ] `changelog.d/` fragment dropped.
-- [ ] Gate green (`../../embarch-fleet/gate.md`).
+- [x] `changelog.d/` fragment dropped.
+- [x] Gate green (`../../embarch-fleet/gate.md`).
