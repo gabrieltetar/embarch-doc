@@ -1,6 +1,6 @@
 # 054 — compact `embarch-chat/spec.md`
 
-**State:** claimed by agent/chat/054-compact-chat, 2026-12-02 00:11
+**State:** done — spec.md 9397 to 8947 B; 89 and 90 bullets split verbatim to spec/cli-lines.md
 **Scope:** chat
 **Hardware:** none
 **Owner:** no
@@ -15,4 +15,8 @@
 
 ## Done when
 
-- [ ] `spec.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] `spec.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+
+## Done
+
+Moved the CLI-lines bullet (89) and the background-agent report bullet (90) verbatim to `embarch-chat/spec/cli-lines.md` (938 B), pointer left in `spec.md`; 9,397 to 8,947 B, out of reserve. Human question: `spec.md` alone answers what someone needs to work on the component today (what it is, how it works, invariants, non-goals); the two moved bullets are edge detail behind a one-line pointer. No inbound links to them existed outside spec.md. No hardware debt.
