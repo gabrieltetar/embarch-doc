@@ -1,6 +1,6 @@
 # 031 — compact `embarch-outpost/open.md`
 
-**State:** claimed by agent/outpost/031-compact-outpost, 2026-12-02 09:31
+**State:** done — open.md 3,989 -> 3,800 B, out of reserve; Must-not-delete bullet intact
 **Scope:** outpost
 **Hardware:** none
 **Owner:** no
@@ -15,5 +15,5 @@
 
 ## Done when
 
-- [ ] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can `open.md` alone answer what someone needs to work on this component today?
+- [x] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can `open.md` alone answer what someone needs to work on this component today?
