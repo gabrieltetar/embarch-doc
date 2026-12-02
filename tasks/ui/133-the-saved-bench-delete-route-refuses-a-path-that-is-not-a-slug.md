@@ -1,6 +1,6 @@
 # 133 — The saved-bench delete route refuses a path that is not a slug
 
-**State:** open
+**State:** claimed by agent/ui/133-the-saved-bench-delete-route-refuses-a-path-that-is-not-a-slug, 2026-12-02 04:29
 **Source:** `embarch-ui/open/bench.md` — "The old `/api/topology/profiles/{slug}` delete still slugifies the URL path"
 **Issue:** EMB-611
 **Scope:** ui
