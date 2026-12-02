@@ -1,6 +1,6 @@
 # 058 — Remove Core's deprecated halted field after its date
 
-**State:** open — unparked by its date (2026-12-01); announced and parked 2026-12-02 00:11, ts `1796195474.389819`, its 30-minute window closing 00:41 with no objection
+**State:** claimed by agent/suite/058-remove-cores-deprecated-halted-field-after-its-date, 2026-12-02 00:49 — window ts 1796195474.389819 closed 00:41 with no objection
 **Source:** suite review audit, 2026-11-23: the removal is decided and dated in three docs, and nothing was queued to do it
 **Issue:** EMB-312
 **Scope:** suite
