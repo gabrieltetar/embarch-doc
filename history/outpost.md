@@ -2,6 +2,10 @@
 
 **Status:** active, 2026-09-02. Assembled from `changelog.d/` fragments by `scripts/build_changelog.py`; newest window first. Capped at 20 KB: over that, whole windows roll off the end, oldest first — never the newest, so a single over-cap window stays and says so — into [archive/](archive/).
 
+## 2026-12
+
+### Changed
+- Outpost CI runs the build-ID cmake test too; run-all.sh runs it before the WEST guard; README covers build_id_compose and overflow_block.
 ## 2026-11
 
 ### Changed
