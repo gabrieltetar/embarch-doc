@@ -1,6 +1,6 @@
 # EmbArchOS: the interview
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 The owner's answers from the first interview, 2026-11-29, in the order they were given. **Every answer here is the owner's.** A recommendation the owner did not take is recorded beside the answer, because the folder that holds it may want it back. Where an answer was "keep open", the folder that owns the question lists it under Open.
 
@@ -113,6 +113,16 @@ The decision lane over [the first research pass](workflow/passes/2026-11-29-benc
 | 7 | [bench-box/role/sorting/without-model](bench-box/role/sorting/without-model/card.md) **E through B then C**, the model writes the rules that replace it; [boot-image/snapshots/during-plan](boot-image/snapshots/during-plan/card.md) **F**, a rollback never asks; [bench-box/first-proof/rollback-step](bench-box/first-proof/rollback-step/card.md) **E through A**, a break the box recovers from; [bench-box/hardware/network-link](bench-box/hardware/network-link/card.md) **F through A**, any link carries the logs | — |
 | 8 | **A clarifying round.** The owner stopped the next four questions: "Seems a little early to think about this, question are becoming gibberish, can you do a clarifying pass." Nine cards are **kept open until the first proof has run** (the pin voltages, board power switching, which board presses buttons, the agent editing firmware, a flashed board after a rollback, hearing about rollbacks, updates offline, undoing an update, version mismatch). [bench-box/first-proof/report](bench-box/first-proof/report/card.md) **F**, a result that can be re-run. The first test on the main PC runs **in a virtual machine under Windows** ([boot-image/workstation](boot-image/workstation/card.md), first test only). **Every card now carries its question and options in plain words, and a Needed by** that the queue asks first-proof cards by | — |
 | 9 | **The plain-words check**, 2026-11-30: the 29 answers of rounds 1 to 7 restated in plain words ([the check](workflow/passes/2026-11-29-plain-check.md)). The owner confirmed all of them: "all good" | — |
+
+## Round 10: working at the box alone
+
+2026-12-01, while the first box, the T480, was being set up. The owner wants to develop on the T480 with no other computer, which round 8 did not cover: its answer assumed the engineer reaches the box from a workstation.
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| Where the person works on a box they sit at, with no other computer | **A desktop on the host is the person's window; the work stays in the agent's virtual machine**, as Windows and WSL are on the T14: VS Code and a browser on the host's desktop, the code, the builds and Claude Code in the virtual machine. The agent never runs on the host. **This revises round 8's "the host stays sealed with Core and the probes"**: the host gains a desktop and the person's apps | — |
+
+It touches [permissions/root](permissions/root/card.md), whose decided E gives the host no login (its Open item 7), and [boot-image/workstation](boot-image/workstation/README.md), whose facts carried round 8's answer.
 
 ## Open
 

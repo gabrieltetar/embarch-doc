@@ -1,6 +1,6 @@
 # permissions/root: How is the agent's root on the box reconciled with Core's root of trust?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -57,3 +57,4 @@ Owner, 2026-11-29, once the first box turned out to host development too ([round
 4. **Whether a firewall outside a rootless container can be kept out of reach of root inside it** (A's one new mechanism, unmeasured).
 5. **How a DUT behaves when its probe loses power mid-write**, to be measured before the gate may close during a lease.
 6. **How the person's go covers an unattended night**: one go per Test run today, the person's token only; whether a task needs a grant covering several runs belongs to [permissions/01-consequences.md](../01-consequences.md#open) item 5.
+7. **E's host with no login, on a box someone sits at.** [Round 10](../../01-interview.md#round-10-working-at-the-box-alone) gave the first box a desktop and the person's login on its host, with the agent still never on it. Whether E's sealed host becomes "no login for the agent" wherever a person works at the box is the owner's to say.

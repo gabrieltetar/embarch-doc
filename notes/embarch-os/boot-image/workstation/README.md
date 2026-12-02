@@ -6,7 +6,7 @@
 
 - **One OS, two roles, the bench box first** ([round 4](../../01-interview.md#round-4-the-fork)).
 - **The first test hosts EmbArchOS on the owner's main PC, a Lenovo T14; the first real bench box is a spare T480** ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)).
-- **The engineer works inside the agent's VM, as in WSL today; the host stays sealed with Core and the probes** ([round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines), [permissions/root](../../permissions/root/card.md)).
+- **The engineer works inside the agent's VM, as in WSL today**; at a box worked alone, a desktop on the host is the person's window into that VM, and the agent never runs on the host ([round 10](../../01-interview.md#round-10-working-at-the-box-alone), which revises [round 8](../../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)'s sealed host; [permissions/root](../../permissions/root/card.md)).
 - **Two images from one pinned definition: a sealed host and a guest** ([kernel/base](../../kernel/base/card.md)); whether the base is the same on both roles is that card's Open item 4.
 
 ## The facts that bear on it
