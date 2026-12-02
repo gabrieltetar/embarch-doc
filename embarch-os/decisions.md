@@ -4,7 +4,7 @@
 
 Why it is the way it is. Current truth: [spec.md](spec.md). Unresolved: [open.md](open.md).
 
-**Numbers are permanent identifiers**, unique to this sub-project, never renumbered or reused ([DOC-CONVENTIONS.md](../DOC-CONVENTIONS.md)). Every entry is the owner's, from [the interview](../notes/embarch-os/01-interview.md) of 2026-11-29 to 2026-12-02 (a "round" is its round) or from a decision card, linked as **card** with the option chosen. **The card holds the options, what each costs and the rejected alternatives**; an entry states the answer and the first box's form of it. 1–51 were carried in `embarch-os-proposal.md` until the owner accepted it (51); 52–56 settled its open items and the repo the next day.
+**Numbers are permanent identifiers**, unique to this sub-project, never renumbered or reused ([DOC-CONVENTIONS.md](../DOC-CONVENTIONS.md)). Every entry is the owner's, from [the interview](../notes/embarch-os/01-interview.md) of 2026-11-29 to 2026-12-02 (a "round" is its round) or from a decision card, linked as **card** with the option chosen. **The card holds the options, what each costs and the rejected alternatives**; an entry states the answer and the first box's form of it. 1–51 were carried in `embarch-os-proposal.md` until the owner accepted it (51); 52–57 followed the next day, 55 retired by 57 the same day.
 
 ## Foundations
 
@@ -158,11 +158,11 @@ Two units of one design, one live at a time; a failing study re-runs on the twin
 ### 46 — The overnight hunt, laddered
 Bisect a study's failure between a good and a bad commit as a plan with no model, the model link cut for most of the night, the guest broken once and rolled back, the agent reporting in the morning. The reset runs through the probe until the pin chip lands; the ladder's first rung is dropped (53). [Card](../notes/embarch-os/bench-box/first-proof/scope/card.md) F through G.
 
-### 47 — A public proof firmware with a planted regression, on an nRF54L15 DK
-About sixteen commits, the first the Zephyr shell sample run as a host study; the owner plants the regression at a known commit. Where it lives: 55. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md) E through F.
+### 47 — The first proof's DUT is an nRF54L15 DK
+The kit stands as M5's DUT. Its firmware, a public proof firmware of about sixteen commits from the Zephyr shell sample with a regression the owner planted, was superseded on 2026-12-02 by 57. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md) E through F.
 
 ### 48 — A native_sim stand-in before the DK
-Until a board is attached to the T480, each commit of the proof firmware is built and run as a Linux program; the DK replaces it for the flash and the host study. A step added before the DK, not a change to 47. Round 11.
+Until a board is attached to the T480, each commit of the proof firmware is built and run as a Linux program; the DK replaces it for the flash and the host study. A step added before the DK, not a change to 47. Round 11; since 57 the firmware is a real one.
 
 ### 49 — The guest breaks mid-hunt and the box recovers on its own
 The host's plan finishes its run, the OS restores the guest from the task's start snapshot, and the next digest names the rollback. The first run of it is cued, after the report. [Card](../notes/embarch-os/bench-box/first-proof/rollback-step/card.md) E through A.
@@ -174,7 +174,7 @@ The snapshot tree, the journal and the plan runner, like the rest of the suite. 
 Owner, 2026-12-01: "accept proposal" (round 12), after round 11 put the proposal before any code. **The milestones M1 to M5 and Later in [spec.md](spec.md) are the owner's**, as are the proposal's recommended readings (27, 21). The proposal folded into these three files and was deleted.
 
 ### 52 — Until the DK, the runner alone judges a native_sim run
-From the proof firmware's check script's exit code; Core's outcome comes first again (31) once the DK runs a host study. Owner, 2026-12-02, round 12. Cards: [sorting/classes](../notes/embarch-os/bench-box/role/sorting/classes/card.md), [dut-and-plan](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
+From the proof firmware's check script's exit code, the hunted firmware's own check since 57; Core's outcome comes first again (31) once the DK runs a host study. Owner, 2026-12-02, round 12. Cards: [sorting/classes](../notes/embarch-os/bench-box/role/sorting/classes/card.md), [dut-and-plan](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
 
 ### 53 — The ladder's first rung, on the main PC, is dropped
 A build and flash on the main PC in a virtual machine under Windows: the T480 covers it, and M5 proves the flash there. What the main PC runs stays a draft card ([open.md](open.md)). Owner, 2026-12-02, round 12. [Card](../notes/embarch-os/bench-box/first-proof/scope/card.md).
@@ -182,8 +182,11 @@ A build and flash on the main PC in a virtual machine under Windows: the T480 co
 ### 54 — The host has no login for the agent
 The person may log in to the host's desktop (11); the agent never gets a host login or account, only its virtual machine. Narrows 10's host with no login. Owner, 2026-12-02, round 12. [Card](../notes/embarch-os/permissions/root/card.md).
 
-### 55 — The proof firmware is a test fixture inside `embarch-os`
-`fixtures/proof-firmware/` holds its commits as a patch series and a script that builds them into a throwaway git history, optionally with the planted regression at a chosen commit. No separate repo. Owner, 2026-12-02, round 12. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
+### 55 — The proof firmware as a test fixture inside `embarch-os` (retired 2026-12-02, see 57)
+`fixtures/proof-firmware/`: its commits as a patch series and a script building them into a throwaway history with the planted regression. Retired the same day: with no planted regression there is no proof firmware to keep.
 
 ### 56 — `embarch-os` is a private GitHub repo, for now
-The fixture of 55 is private with it. Owner, 2026-12-02, round 12.
+Owner, 2026-12-02, round 12.
+
+### 57 — The first hunt goes after a real regression in real firmware
+Owner, 2026-12-02: "skip my planted regression for a real use case". Supersedes 47's planted proof firmware and retires 55; the nRF54L15 DK stays M5's DUT. Which firmware and which regression are open ([open.md](open.md)). Round 12. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).

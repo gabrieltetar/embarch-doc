@@ -49,10 +49,12 @@ Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-acc
 
 Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **the proof firmware lives as a test fixture inside `embarch-os`**, `fixtures/proof-firmware/`: the commits as a patch series and a script that builds them into a throwaway git history, optionally with the planted regression at a chosen commit. No separate repo; `embarch-os` is private for now.
 
+Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **"skip my planted regression for a real use case"**. The hunt goes after a real regression in real firmware, which supersedes the proof firmware, its planted regression and its fixture; **the nRF54L15 DK stands as the DUT** for the flash and the host study. Which regression is open in [embarch-os/open.md](../../../../../embarch-os/open.md).
+
 ## Open
 
 1. **Which physical nRF54L15 DK serves as the first DUT**, and whether the dev-bench DK can be lent to the proof (buildable brief).
-2. **Which regression to plant** so that it is deterministic and shows on the wire.
+2. **Superseded by the owner above: no regression is planted.** It asked which regression to plant so that it is deterministic and shows on the wire.
 3. **Whether Core keeps and stamps a raw tap with no outpost manifest** ([drivers/pins](../../../drivers/pins/card.md) Open item 2).
 4. **Whether the example suite the Test route is decided to ship with is built yet**; neither E nor F needs it ([hil/04-premade-suites.md](../../../../hil/04-premade-suites.md#decided)).
 5. **Whether the proof runs the kit at 1.8 V or at 3.3 V**: its supply is programmable between the two (Nordic, read from a search summary), and the levels card argues the proof should not avoid 1.8 V.

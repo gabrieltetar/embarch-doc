@@ -45,6 +45,8 @@ Owner, 2026-11-29: **F, reached through G's ladder.** Rung 1 builds and flashes 
 
 Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **rung 1, a build and flash on the main PC in a virtual machine under Windows, is dropped**: the T480 covers it, and the DK milestone proves the flash there.
 
+Owner, 2026-12-02 ([round 12](../../../01-interview.md#round-12-the-proposal-accepted-then-its-open-items)): **no planted regression**: the hunt goes after a real regression in real firmware ([dut-and-plan](../dut-and-plan/card.md)).
+
 ## Open
 
 1. **Whether Core can take one grant over several runs**, so a hunt may run Tests rather than host studies with no prompt ([permissions/01-consequences.md](../../../permissions/01-consequences.md#open) item 5, [permissions/root](../../../permissions/root/card.md) Open item 6).

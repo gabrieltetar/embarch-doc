@@ -26,19 +26,19 @@ The target form of each part is its decision's; this is what the first box runs 
 - **Builds**: the host checks the commit out, read-only to the guest (20); evidence builds run pristine (22). `embarch-api` in the guest classes Core as remote, so it uploads the image to flash ([measured](../notes/embarch-os/bench-box/t480-measured.md#core-from-a-guest)).
 - **Plans** (26–28): a signed task object of a closed kind, `run` then `bisect`, signed by a key in an allowed-signers file and run by the runner on the host, with no model.
 - **The journal** (33, 34): hash-chained entries in a host folder, appended through the runner and read-only to the guest, signed once the runner holds a box key.
-- **Results** (30–32): a signed object naming every input (the firmware commit, the project's `embarch/` tree by hash, the OS commit, the bench and unit, the task) and the digests the agent was given (25); the verdict decided by code, the agent's summary a second object. Until the DK, the runner alone judges a native_sim run from the check script's exit code (52).
+- **Results** (30–32): a signed object naming every input (the firmware commit, the project's `embarch/` tree by hash, the OS commit, the bench and unit, the task) and the digests the agent was given (25); the verdict decided by code, the agent's summary a second object. Until the DK, the runner alone judges a native_sim run from its check's exit code (52).
 - **Reaching it**: Ethernet only, radio off, recorded with every run (38). The tunnel, the task route and the task page (36, 37) come after the first proof.
 - **The DUT's reset** goes through the probe until the pin chip lands (43, 44).
 
 ## 3. The first proof
 
-**The overnight hunt** (46): between a good and a bad commit in the proof firmware's history, a Zephyr firmware whose first commit is the shell sample (47) and which `embarch-os` builds from a fixture (55), find the one where a study fails, bisected with no model, the model link cut for most of the night, the guest broken once and restored (49). The owner plants the regression at a known commit, so the answer is right or wrong. **Until a board is attached to the T480, the DUT is a native_sim stand-in**, each commit run as a Linux program; the nRF54L15 DK replaces it for the flash and the host study (48). The runner alone judges each stand-in run, from the firmware's check script's exit code (52). The stand-in proves the bisect, the cut link, the rollback, the journal and the result with no hardware, and not the flash, Core's lease, the reset or Core's outcome record (inference). The first rung on the main PC is dropped (53).
+**The overnight hunt** (46): between a good and a bad commit, find the one where a check fails, bisected with no model, the model link cut for most of the night, the guest broken once and restored (49). **The hunt goes after a real regression in real firmware**, not one planted in a proof firmware (57). Recommended, not yet the owner's: **EmbArch's own `embarch-dev-bench`**, whose native_sim test suites let a hunt run with no board, and a real bug found by running its fix's own test back over the history; the concrete case is being chosen ([open.md](open.md)). **Until a board is attached to the T480, the DUT is a native_sim stand-in**, each commit run as a Linux program; the nRF54L15 DK replaces it for the flash and the host study (47, 48). The runner alone judges each stand-in run from its check's exit code (52). The stand-in proves the bisect, the cut link, the rollback, the journal and the result with no hardware, and not the flash, Core's lease, the reset or Core's outcome record (inference). The first rung on the main PC is dropped (53).
 
 ## 4. Repos
 
 | Repo | What it holds | State |
 |---|---|---|
-| `embarch-os` | The definition repository: first the host setup scripts, then the Rust host tools (50): the snapshot tree, the journal, the plan runner; later the gateway and the task route. `fixtures/proof-firmware/` holds the proof firmware's commits as a patch series and the script that builds them into a throwaway git history, the planted regression optionally at a chosen commit (55) | Private on GitHub (56); the first host setup on branches, `main` the initial commit |
+| `embarch-os` | The definition repository: first the host setup scripts, then the Rust host tools (50): the snapshot tree, the journal, the plan runner; later the gateway and the task route. | Private on GitHub (56); the first host setup on branches, `main` the initial commit |
 | `embarch-core`, `embarch-api`, `embarch-ui` | Hosted unchanged (4) | — |
 
 ## 5. Milestones
@@ -50,8 +50,8 @@ The owner's, with the design (51).
 | M1 | **`embarch-os` reproduces the T480's setup** | A wiped T480 reaches [the measured setup](../notes/embarch-os/bench-box/t480-measured.md#the-setup) from the repo's scripts alone, and every result names the OS commit it ran from |
 | M2 | **The snapshot tree and the journal** | A revert is a new branch with every node kept, as the T480 showed by hand; the journal is hash-chained in a host folder, read-only to the guest, unsigned until M3 gives the runner a key |
 | M3 | **The runner's `run`, then `bisect`, and the result object** | A signed task object runs on the host with no model; `bisect` wraps `git bisect run`; the result names every input and its snapshot node |
-| M4 | **The hunt on native_sim** | The runner finds the planted commit, judging each run by the check script's exit code (52), with the model link cut (inference: a host firewall rule, until the gateway exists) and the guest restored mid-hunt |
-| M5 | **The nRF54L15 DK** | The same hunt flashes through Core from the guest and runs each candidate as a host study with no prompt, the lease taken per run; the shell sample baselined from today's host |
+| M4 | **The hunt on native_sim** | The runner finds the commit that introduced the chosen real regression, judging each run by its check's exit code (52), with the model link cut (inference: a host firewall rule, until the gateway exists) and the guest restored mid-hunt |
+| M5 | **The nRF54L15 DK** | The hunt flashes each candidate through Core from the guest and runs it on the kit as a host study with no prompt, the lease taken per run |
 | Later | **The model gateway; the tunnel, task route and task page; the pin chip** | As decisions 24, 36, 37 and 43 stage them |
 
 ## 6. What it deliberately does not do
