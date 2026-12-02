@@ -1,6 +1,6 @@
 # 136 — The no-polling invariant states a property the three page scripts have
 
-**State:** open
+**State:** claimed by agent/ui/136-no-polling-invariant-allows-debounces-and-names-the-signin-wait, 2026-12-02 09:32
 **Source:** Fleet Ready issue (a reviewer's finding on `ui/135`); checked against `embarch-ui` `bac57c7`'s `assets/app.js`, `bench.js` and `desk.js`
 **Issue:** EMB-642
 **Scope:** ui
