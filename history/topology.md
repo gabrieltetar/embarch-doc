@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Changed
+- The embarch-topology README now describes all four features (`software`, `hardware`, `wire`, `bin`), the `software,wire` dependency line and its test run.
+
 ### Fixed
 - Declared-link serial/interface NotFound messages re-declare via dev-bench-link and say Core has no clear yet.
 - Core-served topology errors name UI, embarch-api and MCP fixes, not CLI subcommands Core's guard refuses (topology 075).
