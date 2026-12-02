@@ -1,6 +1,6 @@
 # boot-image/snapshots/dut-state: What does a rollback do about a DUT flashed from the world it rolls back?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -54,4 +54,4 @@ Owner, 2026-11-29: **Kept open until the first proof has run.** The owner, on th
 ## Open
 
 1. **What a reflash does not restore**, such as a settings partition the firmware keeps in flash, unless the reflash erases it (inference). It matters to an offered reflash and to D.
-2. **How the node of a flash is taken exactly**, before Core runs the flash, with Core unchanged ([when](../when/card.md) Open item 2).
+2. **How the node of a flash is taken exactly**, before Core runs the flash, with Core unchanged ([when](../when/card.md) Open item 1).

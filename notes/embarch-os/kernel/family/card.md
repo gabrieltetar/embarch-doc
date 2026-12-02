@@ -1,6 +1,6 @@
 # kernel/family: Does EmbArchOS run on the Linux kernel, or on a kernel built for it?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -46,5 +46,5 @@ Owner, 2026-11-29: **E, Linux twice.** The host's Linux kernel owns the bench (C
 1. **Whether a rollback that keeps the guest's running memory pays for itself** over a disk snapshot and a restart. The innovative brief says the first proof can measure it.
 2. **The processor class E leans toward.** E leans x86; the facts and the inference are on [kernel/base](../base/card.md), Open item 1, where the processor class is put to the owner.
 3. **Whether "the suite runs unchanged" rules out B for good, or only for now** ([kernel/01](../01-base-options.md#open) item 3). Under A or E, a later kernel swap stays possible as long as the agent's interfaces live above the kernel (the buildable brief's condition).
-4. **How the guest reaches Core's port** under E. Core binds `127.0.0.1` by default ([Core spec](../../../../embarch-core/spec.md) §2); the innovative brief proposes one virtio-vsock socket, the HIL container reaches Core over its own network. Neither was tried on a VM (inference).
+4. **How the guest reaches Core's port** under E: the innovative brief's one virtio-vsock socket, or the virtual machine's network, as the HIL container reaches Core over its own. The network is tried on the T480: through QEMU's user networking a guest reaches Core's default loopback bind ([Core spec](../../../../embarch-core/spec.md) §2) at `10.0.2.2`, with Core unchanged ([bench-box/t480-measured.md](../../bench-box/t480-measured.md#core-from-a-guest)). The socket is untried.
 5. **Whether F is worth a look later**, once a separation kernel's support for the chosen board is checked.

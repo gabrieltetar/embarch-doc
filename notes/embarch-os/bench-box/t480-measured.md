@@ -24,7 +24,7 @@ The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#
 | Firmware boot | UEFI with Secure Boot on; Debian's signed boot chain starts with it unchanged |
 | Storage | Kioxia XG6 512 GB NVMe, linked at PCIe 3.0 **x2** in an x4-capable slot |
 | Network | Intel I219-LM Ethernet at 1 Gb/s; Intel 8265 Wi-Fi |
-| Batteries | Two, internal and external; the charge start and stop thresholds are exposed under Linux and writable by root. The external one already held 75–80 %, set before the wipe |
+| Batteries | Two, internal and external; the charge start and stop thresholds are exposed under Linux and writable by root. The external one already held 75–80 %, set before the wipe; both are now set to 75–80 % ([below](#mains-power-and-batteries)) |
 | WWAN slot | Not visible to software: the firmware's slot table lists only the media-card and SIM slots, and no WWAN card is fitted |
 
 ## Booting a guest
@@ -45,8 +45,11 @@ Right after booting, the 16 GB build guest held 0.8 GB of host memory; the idle 
 | 16 GB, 8 vCPUs, warm | 37.1 s, 38.3 s | 2.7 s, 2.8 s |
 | 4 GB, 8 vCPUs | 42.3 s, 38.2 s | — |
 | 4 GB, 4 vCPUs | 44.4 s, 40.9 s | — |
+| No guest: on the host itself, 8 threads, caches dropped first | 38.4 s | — |
+| No guest: on the host itself, 8 threads, warm | 36.2 s, 36.3 s | 2.3 s, 2.4 s |
 
 - **Memory**: a clean build has at most 2.5 GB in use inside the guest (`MemTotal` minus `MemAvailable`), in every run. It builds in a 4 GB guest, where its peak is 2.2 GB.
+- **The guest costs a build about 1 s**: a clean build takes 36.2–38.4 s on the host and 37.1–39.4 s in a 16 GB guest, an incremental one 2.3 s against 2.7 s.
 - **Cores barely help**: halving the vCPUs costs 2–3 s. Why is inference: much of the build is CMake configuring, which runs on one core.
 - **Disk for one project**: 3.9 GB on the kept disk, of which the workspace is 2.9 GB, the Zephyr SDK 0.8 GB, the Python environment 0.24 GB and the build 61 MB.
 - **Setting the toolchain up** in a fresh guest, from a copied workspace and SDK, took 25 s, downloads included: registering the SDK, a Python environment and the workspace's requirements.
@@ -63,6 +66,26 @@ An external snapshot of the build guest's system disk through QMP (`blockdev-sna
 
 The builds that took a snapshot mid-way ran in 36.2 s and 38.4 s, within the spread of the builds that did not. Each snapshot left a new overlay of 0.5–5 MB, and the chain grew by one image each time.
 
+**Without a freeze, a snapshot is crash-consistent.** A guest appended numbered records to a log, syncing every 50, while it copied a directory tree in a loop; 13 snapshots were taken 2 s apart, the first 10 plain and the last 3 frozen. Each node was then opened on the host through a copy-on-write layer of its own, so the node itself was never written, checked with `e2fsck -fy` and its log read back:
+
+| Snapshots | Time | Opened like | `e2fsck` | The log |
+|---|---|---|---|---|
+| 10 plain | 54–81 ms | After a power cut: every one needed its journal replayed | Corrected only the free block and inode counts | Every record whole and in sequence |
+| 3 frozen | 229–347 ms | A clean unmount: no journal to replay | Nothing to correct | Every record whole and in sequence |
+
+What a plain snapshot loses is what the guest had not yet synced, as a power cut would (inference: ext4's journal guarantees no more).
+
+## The rollback tree
+
+[boot-image/layers](../boot-image/layers/card.md) F, as the owner decided it: a rollback starts a new branch on an older node and deletes nothing. Built from QEMU's external snapshots through QMP alone, without libvirt:
+
+1. A guest wrote marker A, took a frozen snapshot (node 1), wrote B, took another (node 2), and wrote C.
+2. **The revert to node 1 took 11.1 s**: 0.3 s to stop the guest and lay a fresh overlay on the node, 10.8 s to boot it to SSH. The guest held A only, and wrote D on its new branch.
+3. Node 2 booted at the same time in a guest of its own, holding A and B.
+4. Every image stayed on disk: both nodes, and the abandoned leaf that held C.
+
+A node is read-only once a snapshot freezes it; booting one directly instead of through an overlay would corrupt the branches built on it (inference: qcow2 does not guard a backing file against writes).
+
 ## Guests beside a build
 
 Idle guests of 4 GB and 2 vCPUs each, booted from the prepared image in steps of four while the 16 GB build guest stayed up, with a clean build at each step:
@@ -77,12 +100,26 @@ Idle guests of 4 GB and 2 vCPUs each, booted from the prepared image in steps of
 
 Each idle guest holds 525 MB, whatever its 4 GB allowance. **About 45 idle guests would fit beside one build before the host runs short** (inference: 18.8 GB free less a 2 GB margin, at 525 MB each). A guest doing work, an agent running in it, holds more; that was not measured.
 
+## Core from a guest
+
+A development Core (`embarch-core run --store`, unattested) ran on the host at its default loopback bind, `127.0.0.1:4884`, unchanged. A guest reached it at `10.0.2.2:4884`, the address QEMU's user networking gives the host's loopback, with `embarch-api` built for Linux:
+
+- **Found as remote** with `base_url = "auto"` and `host = "10.0.2.2"`, the class for which `embarch-api` uploads the image to flash. **A declared URL is classed same-machine** and sends Core a path, which from a guest names a file Core cannot see (read from the client's code; untried, since no board was attached).
+- **A status call** through the API took 68 ms from the guest and 66 ms on the host, the program's start included.
+- **A build through the API** in the guest took 37.6 s, as one run by hand.
+- **A flash** reached Core in both forms and stopped at "no debug probe found", with no board attached. Core also logged that probe-rs's udev rule is missing, which a Core not run as root needs before it sees a probe.
+
+## Mains power and batteries
+
+Both batteries' thresholds were set to start charging at 75 % and stop at 80 %. With the charger pulled for 21 s and plugged back, the host saw each change within half a second: the battery's udev event first, the AC supply reading `online=0` 0.14 s later, the AC udev event at 0.47 s. Both thresholds held through it. A host that must stop gracefully on a mains loss can watch for it ([bench-box/hardware/processor-class](hardware/processor-class/card.md) F).
+
 ## Not measured
 
-- **A build on the host itself**, so the virtual machine's cost to a build is unknown.
 - **`west update`** for a fresh workspace, and the network it needs.
 - **Whether the WWAN slot takes a second SSD**: it needs a look under the bottom cover.
-- **Whether a snapshot taken without a freeze is consistent**: only its time was measured.
+- **A flash from a guest with a board attached**, so the upload path is read from code, not watched.
+- **Core installed as the attested service**: only a development Core ran.
+- **A virtio-vsock socket** as the guest's path to Core, the alternative to the network.
 - **Building the guest image from a definition**, which the first box does not do ([boot-image/build-site](../boot-image/build-site/card.md)).
 - **Guests that are busy** rather than idle, and an agent's own memory inside one.
 

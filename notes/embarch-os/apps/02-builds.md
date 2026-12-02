@@ -27,7 +27,7 @@ From [embarch-api/spec.md](../../../embarch-api/spec.md):
 
 **Toolchains**: a `west` workspace per project, the Zephyr SDK, and whatever the project's build command calls ([embarch-zephyr.md](../../../embarch-zephyr.md)). Flashing tools are Core's ([../drivers/01-hardware-access.md](../drivers/01-hardware-access.md)). **Whether each toolchain and vendor tool ships for the box's CPU, 64-bit x86 or 64-bit ARM, has not been checked**, and it decides the hardware ([../bench-box/02-hardware.md](../bench-box/02-hardware.md)).
 
-**Build time**, measured on the first box ([t480-measured.md](../bench-box/t480-measured.md#building-in-a-guest)): a clean build of the dev-bench firmware takes 37–44 s in a guest, an incremental one under 3 s, and twice the vCPUs saves only 2–3 s. How much slower a smaller box is than a desktop is still unmeasured.
+**Build time**, measured on the first box ([t480-measured.md](../bench-box/t480-measured.md#building-in-a-guest)): a clean build of the dev-bench firmware takes 37–44 s in a guest, an incremental one under 3 s, twice the vCPUs saves only 2–3 s, and the guest costs about 1 s against a build on the host itself. How much slower a smaller box is than a desktop is still unmeasured.
 
 **Disk**, measured on the first box: 3.9 GB for one project, of which the `west` workspace is 2.9 GB, the Zephyr SDK 0.8 GB, the Python environment 0.24 GB and the build 61 MB ([t480-measured.md](../bench-box/t480-measured.md#building-in-a-guest)).
 

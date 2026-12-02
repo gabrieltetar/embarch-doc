@@ -10,7 +10,7 @@
 | Unblocks | `boot-image/snapshots/retention`, `boot-image/snapshots/during-plan`, `boot-image/snapshots/notice`, `boot-image/snapshots/dut-state`, `boot-image/updates/rollback`, `bench-box/first-proof/rollback-step` |
 | Recommended | G |
 
-What triggers a snapshot of the agent's world. A rollback can only return to a snapshot that was taken, so the triggers decide what a rollback can lose, and which states a result, a flash or a proposal can name later. The leaf: [README.md](README.md); the Open item it answers: [12-idea-disposable-box.md](../../../12-idea-disposable-box.md#open) item 2, whose idea lands in [02-snapshots.md](../../02-snapshots.md#bench-box).
+What triggers a snapshot of the agent's world. A rollback can only return to a snapshot that was taken, so the triggers decide what a rollback can lose, and which states a result, a flash or a proposal can name later. The leaf: [README.md](README.md); the Open item it answers: [12-idea-disposable-box.md](../../../12-idea-disposable-box.md#open) item 2, whose idea lands in [02-snapshots.md](../../02-snapshots.md#bench-box). **What a snapshot at a gate costs is measured on the T480**: 54–110 ms plain, 0.23–0.37 s with the guest's filesystems frozen, no measurable cost to a build running through it, and a plain one comes back crash-consistent, like a power cut ([bench-box/t480-measured.md](../../../bench-box/t480-measured.md#snapshots-at-a-gate)).
 
 ## The options
 
@@ -43,6 +43,5 @@ Owner, 2026-11-29: **G, reached through H.** The box snapshots the agent's world
 
 ## Open
 
-1. **Whether a snapshot is consistent when the guest agent will not freeze its filesystems.** Its time is measured: 62–110 ms without a freeze and 330–370 ms with one, idle or mid-build, with no measurable cost to the build ([bench-box/t480-measured.md](../../../bench-box/t480-measured.md#snapshots-at-a-gate)).
-2. **How a host point sees a flash before Core runs it**, with Core unchanged.
-3. **`bench-box/first-proof/rollback-step`** names this leaf in its Open item 1 and its recommendation needs "a snapshot at every task's start", which H's runner trigger gives; it does not list this card in its Depends on, and the owner's session adds it there.
+1. **How a host point sees a flash before Core runs it**, with Core unchanged.
+2. **`bench-box/first-proof/rollback-step`** names this leaf in its Open item 1 and its recommendation needs "a snapshot at every task's start", which H's runner trigger gives; it does not list this card in its Depends on, and the owner's session adds it there.

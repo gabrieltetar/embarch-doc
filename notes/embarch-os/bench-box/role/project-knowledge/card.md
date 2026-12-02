@@ -1,6 +1,6 @@
 # bench-box/role/project-knowledge: Does the box need the engineer's embarch/embarch.toml, or only a commit and a test plan?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -43,6 +43,6 @@ Owner, 2026-11-29: **E, reached through C.** A hand-off names by hash the firmwa
 
 ## Open
 
-1. **Whether the guest reaches the host's Core with `base_url = "auto"` and a configured host**, so that the artifact is uploaded, and how the host's Core binds to the virtual machine's network ([kernel/family](../../../kernel/family/card.md) Open item 4). Inferred from the deployment doc, untried.
+1. **Whether a flash from the guest uploads the artifact end to end**, untried without a board. The rest is tried on the T480: with `base_url = "auto"` and `host = "10.0.2.2"`, the guest's `embarch-api` finds the host's Core at its default loopback bind through QEMU's user networking and classes it remote, the class that uploads; a declared URL is classed same-machine ([t480-measured](../../t480-measured.md#core-from-a-guest), [kernel/family](../../../kernel/family/card.md) Open item 4).
 2. **The boot-image pass's `boot-image/per-project` leaf**, not yet carded: what the box keeps per project.
 3. **The same question is open in** [16-idea](../../../16-idea-builds-from-a-commit.md#open) item 1 and, in part, [workstation/02](../../../workstation/02-handing-work-to-the-box.md#open) item 3. Whether those link this card is left to the owner's session.

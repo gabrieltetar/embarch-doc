@@ -1,6 +1,6 @@
 # boot-image/snapshots/workspace: Do the test workspaces sit inside the rollback scope or outside it?
 
-**Status:** draft, 2026-11-29.
+**Status:** draft, 2026-12-01.
 
 | Field | Value |
 |---|---|
@@ -45,6 +45,6 @@ Owner, 2026-11-29: **C, outside, on the host.** The host checks the commit out a
 
 1. **The kept disk's place in the box's storage.** [bench-box/hardware/storage](../../../bench-box/hardware/storage/card.md) F puts the guest, its workspaces and caches on a second drive it calls wholly disposable; under this card the engineer's tree is on a kept disk that is not disposable, so it belongs on the main drive's side of that card's trust line, or is backed up off the box (judge, inference). That card's Open item 2 names this leaf.
 2. **Whether `west update` alone ever runs project code** (manifest imports, extensions), and so where a host checkout can run.
-3. **How the guest's `embarch-api` hands Core an image**: it uploads bytes to a Core it classes as remote and sends a path to a same-machine one; which applies to a guest is unchecked, and both are configuration (the buildable brief's Open item 6).
+3. **How the guest's `embarch-api` hands Core an image**: it uploads bytes to a Core it classes as remote and sends a path to a same-machine one, and both are configuration (the buildable brief's Open item 6). On the T480 a guest gets the upload with `base_url = "auto"` and `host = "10.0.2.2"`, and a declared URL would send a path from inside the guest that Core cannot open ([bench-box/t480-measured.md](../../../bench-box/t480-measured.md#core-from-a-guest)). Whether the box enforces the first is open.
 4. **The same question in the filesystem folder**: [filesystem/01-workspace.md](../../../filesystem/01-workspace.md#open) item 5, to be taken as one decision with this card; whether it links this card is left to the owner's session.
 5. **[bench-box/role/source-edits](../../../bench-box/role/source-edits/card.md)** names this leaf in its Open item 1: under F the agent's throwaway commits live in its own tree on the kept disk, survive every rollback, and reach a test only as a commit. That card does not list this one in its Depends on; the owner's session adds it there.
