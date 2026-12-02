@@ -43,6 +43,8 @@ F runs today with no new firmware: an nRF54L15 DK is the family Core flashes thr
 
 Owner, 2026-11-29: **E, reached through F.** An nRF54L15 DK runs a small public Zephyr proof firmware whose history of about sixteen commits holds one regression the owner plants at a known commit; its first commit is the Zephyr shell sample, run as a host study and baselined from today's host. Asked after the owner chose a reset-only first pin set ([pins/first-set](../../pins/first-set/card.md)): reading E's done GPIO needs an input that set does not carry, so the planted regression shows as a failing shell command until an input line is added (inference).
 
+Owner, 2026-12-01 ([round 11](../../../01-interview.md#round-11-the-proposal-a-stand-in-dut-rust)): **until a board is attached to the T480, a native_sim stand-in is the DUT**, each commit of the proof firmware built and run as a Linux program; the DK replaces it for the flash and the host study. This adds a step before the DK and leaves E through F standing.
+
 ## Open
 
 1. **Which physical nRF54L15 DK serves as the first DUT**, and whether the dev-bench DK can be lent to the proof (buildable brief).

@@ -124,6 +124,16 @@ The decision lane over [the first research pass](workflow/passes/2026-11-29-benc
 
 It touches [permissions/root](permissions/root/card.md), whose decided E gives the host no login (its Open item 7), and [boot-image/workstation](boot-image/workstation/README.md), whose facts carried round 8's answer.
 
+## Round 11: the proposal, a stand-in DUT, Rust
+
+2026-12-01, after the T480 was measured ([bench-box/t480-measured.md](bench-box/t480-measured.md)) and before any code.
+
+| Question | Answer | Recommended, not taken |
+|---|---|---|
+| What comes first, the proposal or code | **The proposal is written before any code**: [embarch-os-proposal.md](../../embarch-os-proposal.md) | — |
+| The first proof's DUT while no board is attached to the T480 | **A native_sim stand-in**: each commit of the proof firmware is built and run as a Linux program, and the nRF54L15 DK replaces it for the flash and the host study. **This adds a step before the DK; it does not change [bench-box/first-proof/dut-and-plan](bench-box/first-proof/dut-and-plan/card.md)'s decision** | — |
+| The language of the box's host tools | **Rust, like the rest of the suite**: the snapshot tree, the journal and the plan runner | — |
+
 ## Open
 
 The questions the owner kept open, each owned by a folder:
