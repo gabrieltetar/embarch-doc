@@ -32,16 +32,26 @@ The target form of each part is its decision's; this is what the first box runs 
 
 ## 3. The first proof
 
-**The overnight hunt** (46): between a good and a bad commit, find the one where a check fails, bisected with no model, the model link cut for most of the night, the guest broken once and restored (49). **The hunt goes after a real regression in real firmware**, not one planted in a proof firmware (57). Recommended, not yet the owner's: **EmbArch's own `embarch-dev-bench`**, whose native_sim test suites let a hunt run with no board, and a real bug found by running its fix's own test back over the history; the concrete case is being chosen ([open.md](open.md)). **Until a board is attached to the T480, the DUT is a native_sim stand-in**, each commit run as a Linux program; the nRF54L15 DK replaces it for the flash and the host study (47, 48). The runner alone judges each stand-in run from its check's exit code (52). The stand-in proves the bisect, the cut link, the rollback, the journal and the result with no hardware, and not the flash, Core's lease, the reset or Core's outcome record (inference). The first rung on the main PC is dropped (53).
+**The overnight hunt** (46): between a good and a bad commit, find the one where a check fails, bisected with no model, the model link cut for most of the night, the guest broken once and restored (49). **The hunt goes after a real regression in real firmware**, not one planted in a proof firmware (57). Recommended, not yet the owner's: the `embarch-outpost` ring regression of §4 ([open.md](open.md)). **Until a board is attached to the T480, the DUT is a native_sim stand-in**, each commit run as a Linux program; the nRF54L15 DK replaces it for the flash and the host study (47, 48). The runner alone judges each stand-in run from its check's exit code (52). The stand-in proves the bisect, the cut link, the rollback, the journal and the result with no hardware, and not the flash, Core's lease, the reset or Core's outcome record (inference). The first rung on the main PC is dropped (53).
 
-## 4. Repos
+## 4. The first hunt's case
+
+Searched for on 2026-12-02 **under WSL, not on the T480**: a regression that passes at an earlier commit and fails at a later one, decided by a test on native_sim.
+
+- **`embarch-dev-bench` has none.** Every bug fixed with a test was born with the code its test exercises. Its best case is a fix hunt: the length-prefix wrap fixed by `61c96c2`, over `d3b4f62`–`11280de`, 32 commits, about 1 s per incremental step. Its `pd-bench` app has none either.
+- **`embarch-outpost` has one.** At the Kconfig floor the ring takes more RAM than its budget: 16 slots of 20 B, 320 B against 256 B. It passes at `3007626` and `404039d`, comes back with the merge `fd3c9af`, which took the side branch's header wholesale and dropped the size guard and its ztest, and is fixed at `9b95b94`. A 13-line ztest grafted onto each commit decides it. Over `404039d`–`6e07fc8`, 28 commits, none unbuildable, a clean build takes about 13 s on an idle machine.
+- **The bisect mode decides the answer.** `git bisect --first-parent` names the merge `fd3c9af`. A plain bisect names `706aeb1` on the side branch, because its parent `332948f` counts as good, as an ancestor of the good commit, though it fails.
+
+Recommended, not yet the owner's: this outpost regression, bisected with `--first-parent`, the answer `fd3c9af`.
+
+## 5. Repos
 
 | Repo | What it holds | State |
 |---|---|---|
 | `embarch-os` | The definition repository: first the host setup scripts, then the Rust host tools (50): the snapshot tree, the journal, the plan runner; later the gateway and the task route. | Private on GitHub (56); the first host setup on branches, `main` the initial commit |
 | `embarch-core`, `embarch-api`, `embarch-ui` | Hosted unchanged (4) | — |
 
-## 5. Milestones
+## 6. Milestones
 
 The owner's, with the design (51).
 
@@ -54,7 +64,7 @@ The owner's, with the design (51).
 | M5 | **The nRF54L15 DK** | The hunt flashes each candidate through Core from the guest and runs it on the kit as a host study with no prompt, the lease taken per run |
 | Later | **The model gateway; the tunnel, task route and task page; the pin chip** | As decisions 24, 36, 37 and 43 stage them |
 
-## 6. What it deliberately does not do
+## 7. What it deliberately does not do
 
 - **Not a general-purpose OS**: it runs EmbArch and firmware work.
 - **No local model**, and no rewrite of the suite (3, 4).
