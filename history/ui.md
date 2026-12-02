@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Changed
+- The no-polling invariant now states what the page scripts do: debounces allowed, the desk sign-in poll named as a known gap (EMB-644).
 - embarch-ui spec: the no-polling invariant now says no timer fetches, and names the prompt countdown as the one interval.
 
 ### Fixed
