@@ -1,6 +1,6 @@
 # 198 — Core fails to build when topology's safe-off line cap and its own write cap disagree
 
-**State:** open
+**State:** claimed by agent/core/198-safe-off-line-cap-asserted-equal-to-the-write-cap, 2026-12-02 09:50
 **Source:** Fleet Ready issue; `embarch-topology/src/hardware/instrument.rs` `MAX_SAFE_OFF_LINE_LEN` ("assumed equal") checked against `embarch-core/src/exchange.rs` `MAX_WRITE_BYTES` on `main`
 **Issue:** EMB-625
 **Scope:** core
