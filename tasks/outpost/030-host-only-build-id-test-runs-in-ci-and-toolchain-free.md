@@ -1,6 +1,6 @@
 # 030 — The host-only build-ID test runs in CI and in a toolchain-free `run-all.sh`
 
-**State:** claimed by agent/outpost/030-host-only-build-id-test-runs-in-ci-and-toolchain-free, 2026-12-02 05:13
+**State:** done — build-ID leg in CI and before the WEST guard; README and open.md updated
 **Source:** Fleet Ready issue; `cmake -P tests/build_id_compose.cmake` measured passing with no Zephyr, `west` or SDK on 2026-12-02 by its filer
 **Issue:** EMB-615
 **Scope:** outpost
@@ -52,9 +52,9 @@ runs names all three legs.
 
 ## Done when
 
-- [ ] `host-tests.yml` has a job running `cmake -P tests/build_id_compose.cmake`, and its header lists three host legs.
-- [ ] `tests/run-all.sh` runs the build-ID leg before the `WEST` guard.
-- [ ] `README.md` describes `tests/build_id_compose.cmake` and `tests/overflow_block`.
-- [ ] `embarch-doc/embarch-outpost/open.md` names the legs the workflow runs.
-- [ ] `changelog.d/` fragment dropped.
-- [ ] Gate green (`../../embarch-fleet/gate.md`).
+- [x] `host-tests.yml` has a job running `cmake -P tests/build_id_compose.cmake`, and its header lists three host legs.
+- [x] `tests/run-all.sh` runs the build-ID leg before the `WEST` guard.
+- [x] `README.md` describes `tests/build_id_compose.cmake` and `tests/overflow_block`.
+- [x] `embarch-doc/embarch-outpost/open.md` names the legs the workflow runs.
+- [x] `changelog.d/` fragment dropped.
+- [x] Gate green (`../../embarch-fleet/gate.md`).
