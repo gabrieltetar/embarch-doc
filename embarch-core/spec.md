@@ -42,7 +42,7 @@ Reached two ways — over HTTP by `embarch-api`, and by its own CLI (`run`/`inst
 
 **An installed, autostarting OS service is the normal deployment** — if Core is up at boot, `embarch-api` always finds it running. `install --service` registers only a binary `installed-release.json` lists, under Core's own account ([decision 157](decisions/platform.md)); a source build runs as a development Core (`run`, or `embarch deploy-core`).
 
-**Two stores, and Core says which** ([decision 129](decisions/auth.md)). `run --service` keeps `signing-key`, `public-key`, both logs and the identity store in `<data dir>/store/`, which it never creates (a missing one fails the start, naming the elevated install); the token pair and `study_results/` stay in the data dir. `run --store <dir>` keeps all of it, tokens and results included, in `<dir>`, made if missing. Neither flag is the one-folder layout, unchanged. `GET /status` and the challenge answer carry `mode` (`service` or `development`) and `keyid`.
+**Two stores, and Core says which** ([decision 129](decisions/auth.md)). `run --service` keeps `signing-key`, `public-key`, both logs and the identity store in `<data dir>/store/`, which only the elevated install creates (a missing one fails the start); the token pair and `study_results/` stay in the data dir. `run --store <dir>` keeps all of it, tokens, results and logs included, in `<dir>`, made if missing. Neither flag is the one-folder layout, unchanged. `GET /status` and the challenge answer carry `mode` (`service` or `development`) and `keyid`.
 
 Platforms, self-elevation and the SCM start rule: [spec/deployment.md](spec/deployment.md).
 
