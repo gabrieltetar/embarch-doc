@@ -1,6 +1,6 @@
 # 058 — Remove Core's deprecated halted field after its date
 
-**State:** claimed by agent/suite/058-remove-cores-deprecated-halted-field-after-its-date, 2026-12-02 00:49 — window ts 1796195474.389819 closed 00:41 with no objection
+**State:** done — halted removed from Core, core-client and the mem_read renderer; decisions 97 and 83 amended
 **Source:** suite review audit, 2026-11-23: the removal is decided and dated in three docs, and nothing was queued to do it
 **Issue:** EMB-312
 **Scope:** suite
@@ -41,10 +41,10 @@ repo's `main` compiles on its own at every step.
 
 ## Done when
 
-- [ ] The `halted` field is gone from Core's response, from core-client, and
+- [x] The `halted` field is gone from Core's response, from core-client, and
       the renderer branch in `tools.rs` is gone.
-- [ ] No doc says "deprecated, removed after" about it; decisions 97 and 83
+- [x] No doc says "deprecated, removed after" about it; decisions 97 and 83
       amended to say it was removed.
-- [ ] `changelog.d/` fragments dropped for `core` and `api`.
-- [ ] Gate green in both code repos and `embarch-doc`
+- [x] `changelog.d/` fragments dropped for `core` and `api`.
+- [x] Gate green in both code repos and `embarch-doc`
       (`../../embarch-fleet/protocol.md` §10).
