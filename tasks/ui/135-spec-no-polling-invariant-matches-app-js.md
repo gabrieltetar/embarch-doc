@@ -1,6 +1,6 @@
 # 135 — The spec's no-polling invariant states what `app.js` does today
 
-**State:** open
+**State:** claimed by agent/ui/135-spec-no-polling-invariant-matches-app-js, 2026-12-02 05:13
 **Source:** Fleet Ready issue, checked against `embarch-ui/assets/app.js` on `main`
 **Issue:** EMB-636
 **Scope:** ui
