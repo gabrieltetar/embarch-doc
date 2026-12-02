@@ -1,6 +1,6 @@
 # 135 — The spec's no-polling invariant states what `app.js` does today
 
-**State:** claimed by agent/ui/135-spec-no-polling-invariant-matches-app-js, 2026-12-02 05:13
+**State:** done — invariant reworded to match app.js
 **Source:** Fleet Ready issue, checked against `embarch-ui/assets/app.js` on `main`
 **Issue:** EMB-636
 **Scope:** ui
@@ -41,6 +41,6 @@ polling. The worker's call on the wording.
 
 ## Done when
 
-- [ ] The invariant states a property `app.js` has today.
-- [ ] `changelog.d/` fragment dropped.
-- [ ] `python3 scripts/check-docs.py` green.
+- [x] The invariant states a property `app.js` has today.
+- [x] `changelog.d/` fragment dropped.
+- [x] `python3 scripts/check-docs.py` green.
