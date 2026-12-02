@@ -1,6 +1,6 @@
 # 078 — CI builds, tests and lints the `software,wire` feature set its `Cargo.toml` names as a gate item
 
-**State:** claimed by agent/topology/078-ci-builds-the-software-wire-feature-set, 2026-12-02 09:31
+**State:** done — test.yml runs test and clippy for software,wire; hand check: an unconditional hardware-only re-export fails the new cell
 **Source:** Fleet Ready issue; `embarch-topology/Cargo.toml`'s `[features]` header ("GATE ITEM"), checked against `.github/workflows/test.yml` on `main`
 **Issue:** EMB-620
 **Scope:** topology
@@ -45,8 +45,8 @@ clippy step, like its neighbours.
 
 ## Done when
 
-- [ ] `test.yml` runs `cargo test --locked --no-default-features --features software,wire` and `cargo clippy --locked --no-default-features --features software,wire --all-targets -- -D warnings`.
-- [ ] Both pass locally in the worktree.
-- [ ] The hand check above is stated in the commit message: an unconditional re-export of a `hardware`-only item fails the new cell.
-- [ ] Gate green (`../../embarch-fleet/protocol.md` §10), including the three feature sets `gate.md` names for this crate.
-- [ ] `changelog.d/` fragment dropped.
+- [x] `test.yml` runs `cargo test --locked --no-default-features --features software,wire` and `cargo clippy --locked --no-default-features --features software,wire --all-targets -- -D warnings`.
+- [x] Both pass locally in the worktree.
+- [x] The hand check above is stated in the commit message: an unconditional re-export of a `hardware`-only item fails the new cell.
+- [x] Gate green (`../../embarch-fleet/protocol.md` §10), including the three feature sets `gate.md` names for this crate.
+- [x] `changelog.d/` fragment dropped.
