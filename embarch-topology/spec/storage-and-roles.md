@@ -16,7 +16,7 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 
 **Enrolling keeps a role unique going forward:** it displaces any other board already holding that role, and returns the displaced row rather than dropping it silently (decision 20). **That uniqueness is a write-time rule, not a store invariant** — nothing on the load path checks it, so a hand-edited or pre-2026-08-31 `enrollment.toml` can still hold two rows sharing a role. If it does, only the first (by file order) comes back as displaced; any further row sharing that role is removed with no record. **A probe moving between roles reports the role it vacates**, which keeps its board type and link facts with no probe bound, and the new row inherits no link facts (decision 42). **Every store write is a temp file renamed over the original** (decision 43), so a cut write cannot leave a partial or empty store.
 
-**A declared link serial or interface can also be *unset*** (`set-dev-bench-link --clear-serial`/`--clear-interface`): `NotFound` names which rule emptied the candidate list and routes to clearing it (decision 27).
+**A declared link serial or interface can also be *unset*** (`set-dev-bench-link --clear-serial`/`--clear-interface`): `NotFound` names which rule emptied the candidate list and says to re-declare the current value (decision 27).
 
 **A detected port says whether it was guessed** (dev-bench's link only: a direct signal whose declared serial matches several ports is refused as `SignalAmbiguous`, decision 46) — the result carries how many candidates the lowest-interface rule chose among, **so a caller reports "COM16, guessed among 2" rather than "COM16".**
 

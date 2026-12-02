@@ -1,6 +1,6 @@
 # 076 — The declared-link messages name only operations that exist
 
-**State:** claimed by agent/topology/076-declared-link-messages-name-only-operations-that-exist, 2026-12-02 04:52
+**State:** done — both messages re-declare via dev-bench-link and say Core has no clear yet; decision 27 amended
 **Source:** reviewer finding on `topology/075` (`embarch-topology` `50df03e`), checked against `embarch-api` and Core
 **Issue:** EMB-640
 **Scope:** topology
@@ -58,10 +58,10 @@ that refuse while Core runs.
 
 ## Done when
 
-- [ ] The `DeclaredSerial` and `DeclaredInterface` messages name only
+- [x] The `DeclaredSerial` and `DeclaredInterface` messages name only
       operations the named surface actually has.
-- [ ] The two existing tests for those arms assert the new text.
-- [ ] Decision 27 and the messages agree on how a stale declared
+- [x] The two existing tests for those arms assert the new text.
+- [x] Decision 27 and the messages agree on how a stale declared
       serial/interface is replaced or unset while Core runs.
-- [ ] `changelog.d/` fragment dropped.
-- [ ] Gate green (`../../embarch-fleet/gate.md`).
+- [x] `changelog.d/` fragment dropped.
+- [x] Gate green (`../../embarch-fleet/gate.md`).
