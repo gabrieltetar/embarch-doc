@@ -1,6 +1,6 @@
 # 131 — `doctor` reads a project through `embarch-firmware-build`'s types instead of a hand copy
 
-**State:** claimed by agent/umbrella/131-doctor-reads-projectconfig-from-the-shared-build-crate, 2026-12-02 09:50
+**State:** done — doctor re-exports embarch_firmware_build::config::ProjectConfig; hand copy and shadow test removed; decision 20 amended in place
 **Source:** Fleet Ready issue; `embarch-umbrella/src/config.rs`'s module header and drift test, and `embarch-umbrella` decision 20's second amendment (`decisions/mirrors.md`), checked against `embarch-api/crates/embarch-firmware-build/src/config.rs` on `main`
 **Issue:** EMB-624
 **Scope:** umbrella
@@ -59,8 +59,8 @@ every field the real types declare today.
 
 ## Done when
 
-- [ ] `doctor` checks 6 to 9 read a project through `embarch-firmware-build`'s types, or decision 20 records why not and the shadow names every current field.
-- [ ] No comment or doc in `embarch-umbrella` says `ProjectConfig` lives only in `embarch-api`'s binary, or names `tests/project_config_fixture.rs`.
-- [ ] `cargo build`, `cargo test` and `cargo clippy --all-targets -- -D warnings` pass in `embarch-umbrella`.
-- [ ] Gate green (`../../embarch-fleet/protocol.md` §10).
-- [ ] `changelog.d/` fragment dropped; `status.d/` fragment for any suite-level fact made false.
+- [x] `doctor` checks 6 to 9 read a project through `embarch-firmware-build`'s types, or decision 20 records why not and the shadow names every current field.
+- [x] No comment or doc in `embarch-umbrella` says `ProjectConfig` lives only in `embarch-api`'s binary, or names `tests/project_config_fixture.rs`.
+- [x] `cargo build`, `cargo test` and `cargo clippy --all-targets -- -D warnings` pass in `embarch-umbrella`.
+- [x] Gate green (`../../embarch-fleet/protocol.md` §10).
+- [x] `changelog.d/` fragment dropped; `status.d/` fragment for any suite-level fact made false.
