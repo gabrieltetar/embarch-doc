@@ -4,7 +4,7 @@
 
 Why it is the way it is. Current truth: [spec.md](spec.md). Unresolved: [open.md](open.md).
 
-**Numbers are permanent identifiers**, unique to this sub-project, never renumbered or reused ([DOC-CONVENTIONS.md](../DOC-CONVENTIONS.md)). Every entry is the owner's, from [the interview](../notes/embarch-os/01-interview.md) of 2026-11-29 to 2026-12-02 (a "round" is its round) or from a decision card, linked as **card** with the option chosen. **The card holds the options, what each costs and the rejected alternatives**; an entry states the answer and the first box's form of it. 1–51 were carried in `embarch-os-proposal.md` until the owner accepted it (51); 52–57 followed the next day, 55 retired by 57 the same day.
+**Numbers are permanent identifiers**, unique to this sub-project, never renumbered or reused ([DOC-CONVENTIONS.md](../DOC-CONVENTIONS.md)). Every entry is an owner's answer, from [the interview](../notes/embarch-os/01-interview.md) (a "round" is its round) or from a decision card, linked as **card** with the option chosen, **except 21 and 27: recommended in the proposal and accepted with it** (51), never answered one by one. **The card holds the options, what each costs and the rejected alternatives**; an entry states the answer and the first box's form of it.
 
 ## Foundations
 
@@ -58,7 +58,7 @@ The first box updates only when the person asks. [Card](../notes/embarch-os/boot
 ## The agent's world
 
 ### 16 — The guest's disk is a tree; a rollback deletes nothing
-A rollback starts a new branch on an older node, and every result names its node. The first guest has a system disk kept as a tree and a kept disk outside it (21); forks as second virtual machines come later. [Card](../notes/embarch-os/boot-image/layers/card.md) F through G.
+A rollback starts a new branch on an older node, and every result names its node. The first guest has a system disk kept as a tree and a kept disk outside it (21). Forks as second virtual machines wait on the T480's RAM measured during a build, which [Guests beside a build](../notes/embarch-os/bench-box/t480-measured.md#guests-beside-a-build) has since done; when they come is the owner's. [Card](../notes/embarch-os/boot-image/layers/card.md) F through G.
 
 ### 17 — A snapshot whenever the world is about to be cited
 Before every act whose record will name it, and the node's hash goes into that record. The first box's triggers: on request, on a timer, at each runner task, before an update. [Card](../notes/embarch-os/boot-image/snapshots/when/card.md) G through H.
@@ -73,7 +73,7 @@ Every plan input is host-held, so a rollback reaches nothing a plan holds. The f
 The host checks the commit out; builds write to a scratch area of their own. F, two owners and one path into evidence, was recommended and not taken. [Card](../notes/embarch-os/boot-image/snapshots/workspace/card.md) C.
 
 ### 21 — The kept disk holds the engineer's trees and the caches, not the test workspaces
-The layers card listed the test workspaces on the kept disk; 20, the later answer, puts them on the host. The proposal recommended that reading and the owner accepted it with the proposal (51), 2026-12-01.
+Recommended, accepted with the proposal (51). The layers card listed the test workspaces on the kept disk; 20, the later answer, puts them on the host.
 
 ### 22 — Evidence builds are sealed
 A throwaway build guest from the signed image, the host's read-only checkout, the project's toolchain volume, and a cache only such builds write. The first box keeps downloads on the kept disk and the compiler cache in the rollback, and builds evidence pristine. [Card](../notes/embarch-os/boot-image/snapshots/build-cache/card.md) F through D, E's rule.
@@ -93,7 +93,7 @@ A digest sized to the agent's budget: what changed, every value's age, the acts 
 `run`, `bisect`, `repeat` or `check`, each with a declared rule table and nothing else; new behaviour arrives as a new kind in reviewed runner code. `run` first (fetch, build, flash, start the study, write the result), `bisect` next. [Card](../notes/embarch-os/bench-box/first-proof/plan-format/card.md) E through F.
 
 ### 27 — The runner runs on the host
-An inference in the proposal from 9's card, whose E puts the plan runner on the host, accepted with it (51). Answers the plan-format card's Open item 3.
+Recommended, accepted with the proposal (51): an inference from 9's card, whose E puts the plan runner on the host. Answers the plan-format card's Open item 3.
 
 ### 28 — The engineer's key is the only root; every other submitter holds a signed capability
 The first box takes one signed task object, the engineer's and the agent's keys in an allowed-signers file. [Card](../notes/embarch-os/bench-box/role/submitters/card.md) E through B.
@@ -156,13 +156,13 @@ Two units of one design, one live at a time; a failing study re-runs on the twin
 ## The first proof
 
 ### 46 — The overnight hunt, laddered
-Bisect a study's failure between a good and a bad commit as a plan with no model, the model link cut for most of the night, the guest broken once and rolled back, the agent reporting in the morning. The reset runs through the probe until the pin chip lands; the ladder's first rung is dropped (53). [Card](../notes/embarch-os/bench-box/first-proof/scope/card.md) F through G.
+Rung 2 is the overnight hunt on the T480, handed from the main PC: bisect a study's failure between a good and a bad commit as a plan with no model, the model link cut for most of the night, the guest broken once and rolled back, the agent sorting and reporting in the morning. The reset runs through the probe until the pin chip lands; the ladder's first rung is dropped (53). The hand-off from the main PC needs the task route, which comes after M5 (inference from the milestones; [open.md](open.md)). [Card](../notes/embarch-os/bench-box/first-proof/scope/card.md) F through G.
 
 ### 47 — The first proof's DUT is an nRF54L15 DK
-The kit stands as M5's DUT. Its firmware, a public proof firmware of about sixteen commits from the Zephyr shell sample with a regression the owner planted, was superseded on 2026-12-02 by 57. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md) E through F.
+The kit is M5's DUT, for the flash and the host study; the firmware it runs is 57's, not the card's proof firmware with a planted regression. [Card](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md) E through F.
 
 ### 48 — A native_sim stand-in before the DK
-Until a board is attached to the T480, each commit of the proof firmware is built and run as a Linux program; the DK replaces it for the flash and the host study. A step added before the DK, not a change to 47. Round 11; since 57 the firmware is a real one.
+Until a board is attached to the T480, each commit of the hunted firmware (57) is built and run as a Linux program; the DK replaces it for the flash and the host study. A step added before the DK, not a change to 47. Round 11.
 
 ### 49 — The guest breaks mid-hunt and the box recovers on its own
 The host's plan finishes its run, the OS restores the guest from the task's start snapshot, and the next digest names the rollback. The first run of it is cued, after the report. [Card](../notes/embarch-os/bench-box/first-proof/rollback-step/card.md) E through A.
@@ -171,10 +171,10 @@ The host's plan finishes its run, the OS restores the guest from the task's star
 The snapshot tree, the journal and the plan runner, like the rest of the suite. Round 11.
 
 ### 51 — The design accepted, its milestones with it
-Owner, 2026-12-01: "accept proposal" (round 12), after round 11 put the proposal before any code. **The milestones M1 to M5 and Later in [spec.md](spec.md) are the owner's**, as are the proposal's recommended readings (27, 21). The proposal folded into these three files and was deleted.
+Owner, 2026-12-01: "accept proposal" (round 12), after round 11 put the proposal before any code. **The milestones M1 to M5 and Later in [spec.md](spec.md) are the owner's.** The proposal's recommended readings accepted with it are 21 and 27; its other recommendations stay in [open.md](open.md).
 
 ### 52 — Until the DK, the runner alone judges a native_sim run
-From the proof firmware's check script's exit code, the hunted firmware's own check since 57; Core's outcome comes first again (31) once the DK runs a host study. Owner, 2026-12-02, round 12. Cards: [sorting/classes](../notes/embarch-os/bench-box/role/sorting/classes/card.md), [dut-and-plan](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
+From the proof firmware's check script's exit code; Core's outcome comes first again (31) once the DK runs a host study. What judges a run of 57's real firmware is open ([open.md](open.md)). Owner, 2026-12-02, round 12. Cards: [sorting/classes](../notes/embarch-os/bench-box/role/sorting/classes/card.md), [dut-and-plan](../notes/embarch-os/bench-box/first-proof/dut-and-plan/card.md).
 
 ### 53 — The ladder's first rung, on the main PC, is dropped
 A build and flash on the main PC in a virtual machine under Windows: the T480 covers it, and M5 proves the flash there. What the main PC runs stays a draft card ([open.md](open.md)). Owner, 2026-12-02, round 12. [Card](../notes/embarch-os/bench-box/first-proof/scope/card.md).
@@ -183,7 +183,7 @@ A build and flash on the main PC in a virtual machine under Windows: the T480 co
 The person may log in to the host's desktop (11); the agent never gets a host login or account, only its virtual machine. Narrows 10's host with no login. Owner, 2026-12-02, round 12. [Card](../notes/embarch-os/permissions/root/card.md).
 
 ### 55 — The proof firmware as a test fixture inside `embarch-os` (retired 2026-12-02, see 57)
-`fixtures/proof-firmware/`: its commits as a patch series and a script building them into a throwaway history with the planted regression. Retired the same day: with no planted regression there is no proof firmware to keep.
+`fixtures/proof-firmware/`: its commits as a patch series and a script building them into a throwaway history with the planted regression. Replaced by 57: with no planted regression there is no proof firmware to keep.
 
 ### 56 — `embarch-os` is a private GitHub repo, for now
 Owner, 2026-12-02, round 12.

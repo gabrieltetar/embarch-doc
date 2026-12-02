@@ -176,7 +176,7 @@ Measured on 2026-12-02 by the first Rust host tools, the snapshot tree, the jour
 | Journal entries | All signed |
 | A graceful stop of the guest | 3.1 s |
 
-**These agree with the hand-measured figures** above: the revert with [the rollback tree](#the-rollback-tree)'s 11.1 s (0.3 s to lay the overlay), the snapshots with [Snapshots at a gate](#snapshots-at-a-gate) and the M4 spike's 161–222 ms frozen.
+**Against the earlier figures**, each taken by a different method (by hand, by the M4 spike's scripts, by these tools), never side by side: the frozen snapshot agrees with the spike's 161–222 ms and is shorter than [Snapshots at a gate](#snapshots-at-a-gate)' 329–366 ms and the crash test's 229–347 ms; the plain one is within that section's 54–110 ms; the revert lays its overlay in the same 0.2–0.3 s as [the rollback tree](#the-rollback-tree) but reaches SSH sooner, 9.4–10.5 s against 11.1 s.
 
 | The runner | Measured |
 |---|---|
