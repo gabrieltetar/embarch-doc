@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-01.
 
-The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, and the two sections of the M4 spike on 2026-12-02, unless it is marked "inference". The cards that asked each question cite this note; the numbers live only here.
+The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, the M4 spike's two sections and the host tools' on 2026-12-02, unless it is marked "inference" or says it ran elsewhere. The cards that asked each question cite this note; the numbers live only here.
 
 ## The setup
 
@@ -162,13 +162,36 @@ Measured on 2026-12-02 by the same spike, on one 2 GB, 2-vCPU guest: a frozen sn
 - **The guest agent answered 0.3–0.6 s before SSH** on all 8 boots.
 - The serial and firmware signals rest on console settings that live in the guest, so an agent can silence them; the deadline does not depend on the guest (inference).
 
+## The host tools
+
+Measured on 2026-12-02 by the first Rust host tools, the snapshot tree, the journal and the runner, from `embarch-os`'s local branch `feature/embarch-os-host-tools` (commits `7d2af56`, `8948a8a`, `556cc49`, `47966c3`). The snapshot tree and the journal ran on the T480 with a throwaway guest from the prepared image; the runner ran on a toy repository, then on real firmware under WSL.
+
+| Snapshot tree and journal, on the T480 | Measured |
+|---|---|
+| A frozen snapshot, the guest paused | 179–211 ms |
+| A plain snapshot | 100 ms |
+| A revert, to SSH answering | 9.4–10.5 s: 0.20–0.32 s to stop the guest and lay the overlay, the rest booting |
+| Branches A, A+B, A+B+C and A+D | Each came back with its own markers |
+| Collecting uncited nodes | Every cited node kept |
+| Journal entries | All signed |
+| A graceful stop of the guest | 3.1 s |
+
+**These agree with the hand-measured figures** above: the revert with [the rollback tree](#the-rollback-tree)'s 11.1 s (0.3 s to lay the overlay), the snapshots with [Snapshots at a gate](#snapshots-at-a-gate) and the M4 spike's 161–222 ms frozen.
+
+| The runner | Measured |
+|---|---|
+| A `run` of 2 runs, on a toy repository | 0.78 s |
+| A `bisect`, on a toy repository | 1.28 s; it checked both ends first, skipped the commit whose manifest had changed, and found the bad commit |
+| Provisioning one workspace of real firmware with `west update`, under WSL, from a scratch clone of `embarch-dev-bench` | About 25 min, for 8.85 GB |
+| Its `serial_protocol` test suite on native_sim, through the runner, under WSL | Built in 13.8 s, ran in 2.7 s, passed |
+
 ## Mains power and batteries
 
 Both batteries' thresholds were set to start charging at 75 % and stop at 80 %. With the charger pulled for 21 s and plugged back, the host saw each change within half a second: the battery's udev event first, the AC supply reading `online=0` 0.14 s later, the AC udev event at 0.47 s. Both thresholds held through it. A host that must stop gracefully on a mains loss can watch for it ([bench-box/hardware/processor-class](hardware/processor-class/card.md) F).
 
 ## Not measured
 
-- **`west update`** for a fresh workspace, and the network it needs.
+- **`west update` on the T480**: one workspace took about 25 min for 8.85 GB under WSL ([the host tools](#the-host-tools)), not on the box.
 - **Whether the WWAN slot takes a second SSD**: it needs a look under the bottom cover.
 - **A flash from a guest with a board attached**, so the upload path is read from code, not watched.
 - **Core installed as the attested service**: only a development Core ran.
