@@ -1,6 +1,6 @@
 # 110 — The live read names its halt from `found`, not the deprecated `halted`
 
-**State:** claimed by agent/atlas/110-the-live-read-names-its-halt-from-found-not-the-deprecated-halted, 2026-12-02 00:23
+**State:** done — live read names its halt from found; halted only for older Core
 **Source:** `tasks/suite/058` (EMB-312): Core's `/live/mem-read` drops its deprecated `halted` field, and a grep before that pass found this repo reading it, which the task had not listed
 **Issue:** EMB-312
 **Scope:** atlas
@@ -36,10 +36,10 @@ the atlas right at every step, since `found` is already in today's answer.
 
 ## Done when
 
-- [ ] `live.py` no longer reads `halted` for a current Core's answer; the
+- [x] `live.py` no longer reads `halted` for a current Core's answer; the
       line says the same thing as today for a running core and an already
       halted one, and "unknown" for an answer with neither field.
-- [ ] Tests cover all three cases.
-- [ ] Gate green (`../../embarch-fleet/gate.md`, the Python bullet); any doc
+- [x] Tests cover all three cases.
+- [x] Gate green (`../../embarch-fleet/gate.md`, the Python bullet); any doc
       in `embarch-atlas/` that names the `halted` field updated. No new
       numbered decision.
