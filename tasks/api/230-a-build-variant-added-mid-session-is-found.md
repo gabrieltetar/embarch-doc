@@ -1,6 +1,6 @@
 # 230 — A build variant added to `embarch.toml` during a session builds without restarting the server
 
-**State:** open
+**State:** claimed by agent/api/230-a-build-variant-added-mid-session-is-found, 2026-12-02 09:50
 **Source:** Fleet Ready issue (an audit finding); the project config loading behind `build`, `build_each`, `build_and_flash` and `flash`'s `build_variant` in `embarch-api`
 **Issue:** EMB-601
 **Scope:** api
