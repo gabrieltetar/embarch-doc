@@ -1,6 +1,6 @@
 # 105 — CI runs the tests behind `hil-test`, `hil-image`, `verdicts` and `pdf-text`, and fails on a feature with no test cell
 
-**State:** open
+**State:** claimed by agent/study-designer/105-ci-runs-the-hil-verdict-image-and-pdf-tests, 2026-12-02 09:50
 **Source:** Fleet Ready issue; `embarch-study-designer/.github/workflows/test.yml` checked against `Cargo.toml`'s `[features]` and the crate-level `#![cfg(feature = …)]` on `tests/*.rs`, on `main`
 **Issue:** EMB-617
 **Scope:** study-designer
