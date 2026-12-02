@@ -1,6 +1,6 @@
 # 102 — The README's module table lists every module
 
-**State:** open
+**State:** claimed by agent/study-designer/102-readme-module-table-lists-every-module, 2026-12-02 04:52
 **Source:** `embarch-study-designer/README.md` "## Layout", checked against `src/`
 **Issue:** EMB-639
 **Scope:** study-designer
