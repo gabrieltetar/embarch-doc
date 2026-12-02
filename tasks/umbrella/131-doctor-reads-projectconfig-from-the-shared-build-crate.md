@@ -1,6 +1,6 @@
 # 131 — `doctor` reads a project through `embarch-firmware-build`'s types instead of a hand copy
 
-**State:** open
+**State:** claimed by agent/umbrella/131-doctor-reads-projectconfig-from-the-shared-build-crate, 2026-12-02 09:50
 **Source:** Fleet Ready issue; `embarch-umbrella/src/config.rs`'s module header and drift test, and `embarch-umbrella` decision 20's second amendment (`decisions/mirrors.md`), checked against `embarch-api/crates/embarch-firmware-build/src/config.rs` on `main`
 **Issue:** EMB-624
 **Scope:** umbrella
