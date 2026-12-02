@@ -1,6 +1,6 @@
 # 075 — Core-served topology errors name a fix that works while Core runs
 
-**State:** open
+**State:** claimed by agent/topology/075-core-served-errors-name-a-fix-that-works-while-core-runs, 2026-12-02 04:29
 **Source:** `embarch-topology/open.md` — the `NotFound` zero-ports lead-in bullet, checked against the code
 **Issue:** EMB-613
 **Scope:** topology
