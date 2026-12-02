@@ -1,6 +1,6 @@
 # 031 — compact `embarch-outpost/open.md`
 
-**State:** open
+**State:** claimed by agent/outpost/031-compact-outpost, 2026-12-02 09:31
 **Scope:** outpost
 **Hardware:** none
 **Owner:** no
