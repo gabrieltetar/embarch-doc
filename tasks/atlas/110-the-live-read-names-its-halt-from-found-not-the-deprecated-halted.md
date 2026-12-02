@@ -1,6 +1,6 @@
 # 110 — The live read names its halt from `found`, not the deprecated `halted`
 
-**State:** open
+**State:** claimed by agent/atlas/110-the-live-read-names-its-halt-from-found-not-the-deprecated-halted, 2026-12-02 00:23
 **Source:** `tasks/suite/058` (EMB-312): Core's `/live/mem-read` drops its deprecated `halted` field, and a grep before that pass found this repo reading it, which the task had not listed
 **Issue:** EMB-312
 **Scope:** atlas
