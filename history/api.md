@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Fixed
+- A build variant added to embarch.toml during an MCP session builds without a restart; an unknown-variant refusal names the config file it read ([config](../embarch-api/interfaces/config.md)).
+
 ### Removed
 - `mem_read` drops `halted`; its text line reads Core's `found`, and an answer without it says so ([decision 83](../embarch-api/decisions/failure-reporting.md)).
 ## 2026-11
