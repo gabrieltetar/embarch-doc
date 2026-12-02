@@ -1,6 +1,6 @@
 # 076 — The declared-link messages name only operations that exist
 
-**State:** open
+**State:** claimed by agent/topology/076-declared-link-messages-name-only-operations-that-exist, 2026-12-02 04:52
 **Source:** reviewer finding on `topology/075` (`embarch-topology` `50df03e`), checked against `embarch-api` and Core
 **Issue:** EMB-640
 **Scope:** topology
