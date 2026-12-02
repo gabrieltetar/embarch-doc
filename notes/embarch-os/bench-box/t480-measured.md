@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-01.
 
-The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, unless it is marked "inference". The cards that asked each question cite this note; the numbers live only here.
+The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, and the two sections of the M4 spike on 2026-12-02, unless it is marked "inference". The cards that asked each question cite this note; the numbers live only here.
 
 ## The setup
 
@@ -109,6 +109,59 @@ A development Core (`embarch-core run --store`, unattested) ran on the host at i
 - **A build through the API** in the guest took 37.6 s, as one run by hand.
 - **A flash** reached Core in both forms and stopped at "no debug probe found", with no board attached. Core also logged that probe-rs's udev rule is missing, which a Core not run as root needs before it sees a probe.
 
+## Cutting the model link
+
+Measured on 2026-12-02 by the M4 spike, on throwaway 2 GB, 2-vCPU guests of the prepared image, each QEMU in its own systemd unit. The aim: the guest stops reaching the internet, where the model is, while the host still reaches it over SSH, it still reaches Core at `10.0.2.2:4884`, and the host keeps its own internet, switched both ways with no restart. Probes ran every ~60 ms over one SSH session held open through five cuts and five restores.
+
+**Recommended by the spike: two NICs on the guest.** A bench NIC with `restrict=on`, carrying only the SSH forward and a `guestfwd` to Core, and a model NIC on ordinary user networking, switched with QMP `set_link`. Beside it, the fallback for a guest whose NICs cannot change:
+
+| | Two NICs, `set_link` | nftables on the host, matching the QEMU unit's cgroup |
+|---|---|---|
+| Switch command | 49–88 ms off, 52–95 ms on | 27–81 ms off, 89–113 ms on |
+| An open SSH session, through 10 switches | Survived; longest gap 0.47 s | Survived; longest gap 0.48 s |
+| Core while cut | Answered every probe | Answered every probe |
+| HTTPS by name, IPv4 and IPv6, DNS and ping from the guest while cut | Fail at once | Fail; HTTPS hangs until the caller's timeout |
+| A download already streaming | Froze, resumed within 8 s of the restore | Froze, resumed |
+| Host privilege per switch | None: the guest's owner speaks QMP | Root or `CAP_NET_ADMIN` |
+| Change to the guest | A second NIC, a network config, the model NIC marked optional | None |
+
+- **No probe started after a cut command returned got through**; after a restore, traffic flowed 129–140 ms after the command started.
+- **Root in the guest did not get around the two NICs**: a default route through the bench NIC's gateway failed at once, and so did DNS on it. `restrict=on` also blocked IPv6 (libslirp 4.8.0).
+- **Core through the bench NIC's `guestfwd`**, a `socat` QEMU starts per connection: `GET /status` took 6.5 ms (median of 20), against 1.5 ms through an ordinary NIC.
+- **Swapping the NIC itself** for a restricted one at runtime dropped every open SSH session at every switch (10 of 10), a new session working 1.35–1.55 s later, and reset a streaming download. The spike rejected it.
+- **A cut is lost when the guest starts again**, in both forms, and a rollback starts it again. Started paused (`-S`), cut, then `cont`, the guest answered SSH 11.6 s after the start with the link already down. The nftables rule names the unit's cgroup, which is new at every start, so it goes stale unless the unit re-creates it before QEMU runs.
+- **A cut model NIC stalls the boot**: SSH answered after 128.7 s instead of 11.6 s, `systemd-networkd-wait-online` waiting out its timeout, unless the image's netplan marks that NIC `optional: true`. cloud-init's rendering of the seed drops the flag, so the image must carry its own.
+- **An ordinary user-networking NIC reaches every service on the host's loopback**, not only Core: a guest connected to another guest's SSH forward on `127.0.0.1`. The current dev guest has the same reach; the bench NIC never has it.
+- **QMP `quit` is a power cut**: two edits made in the guest seconds before it were lost.
+
+## Restoring a guest that will not boot
+
+Measured on 2026-12-02 by the same spike, on one 2 GB, 2-vCPU guest: a frozen snapshot at "task start", a marker written after it, a break, a reboot from inside the guest. A watcher on the host held a QMP monitor of its own, armed on the reboot's `RESET` event, and read the firmware's debug log and the serial console from host files, with a 60 s deadline on the guest agent and SSH as the backstop. The firmware tried only the system disk and reset 5 s after a failed boot.
+
+| Break | First signal | Seconds after the reset |
+|---|---|---|
+| The boot sector zeroed | Firmware log, "Boot failed" | 0.10 |
+| The kernel deleted | Serial log, GRUB's "file not found" | 0.5 |
+| `systemd` replaced by a script that exits 1 | Serial log, "Kernel panic" | 4.1 |
+| A required mount of a filesystem that does not exist | The deadline; emergency mode showed on the serial log only at 95.2 | 60 |
+| None: a healthy reboot, twice | Guest agent 9.0–9.4, SSH 9.4–9.9; nothing fired | — |
+
+| Restore, over 6 runs | Seconds |
+|---|---|
+| QMP `quit` | 0.15–0.31 |
+| A new leaf on the task-start node | 0.02–0.05 |
+| The guest started paused | 0.09–0.14 |
+| `cont` to the guest agent and SSH answering | 9.8–11.1 |
+| **Total** | **10.1–11.6** |
+| The frozen snapshot at task start, for comparison | 0.161–0.222 |
+
+- **After every restore the marker was gone and the kernel back**, and the broken leaf stayed on disk as a branch.
+- **End to end**, a deleted kernel was detected and restored 10.7 s after the reboot; a break only the deadline catches takes about 71.5 s.
+- **pvpanic never fired**: Debian's cloud kernel builds it as a module that is not in the initramfs, so an early panic never reached QMP. The serial pattern caught it.
+- **One guest reboot raises two `RESET` events 3–4 ms apart.** A watcher that counted them read every reboot as a reset loop until resets under 1 s apart were merged.
+- **The guest agent answered 0.3–0.6 s before SSH** on all 8 boots.
+- The serial and firmware signals rest on console settings that live in the guest, so an agent can silence them; the deadline does not depend on the guest (inference).
+
 ## Mains power and batteries
 
 Both batteries' thresholds were set to start charging at 75 % and stop at 80 %. With the charger pulled for 21 s and plugged back, the host saw each change within half a second: the battery's udev event first, the AC supply reading `online=0` 0.14 s later, the AC udev event at 0.47 s. Both thresholds held through it. A host that must stop gracefully on a mains loss can watch for it ([bench-box/hardware/processor-class](hardware/processor-class/card.md) F).
@@ -122,5 +175,10 @@ Both batteries' thresholds were set to start charging at 75 % and stop at 80 %. 
 - **A virtio-vsock socket** as the guest's path to Core, the alternative to the network.
 - **Building the guest image from a definition**, which the first box does not do ([boot-image/build-site](../boot-image/build-site/card.md)).
 - **Guests that are busy** rather than idle, and an agent's own memory inside one.
+- **A restored guest started already cut**: each half was measured, not the two together.
+- **A firmware upload through the bench NIC's `guestfwd`**, and its throughput beside an ordinary NIC.
+- **The model gateway as one more `guestfwd`** on the bench NIC.
+- **A guest that breaks during a running build**, and a loaded host's effect on the 60 s deadline.
+- **nftables keyed on a dedicated uid**, and `reject` instead of `drop` in the cgroup rule's cut chain.
 
-The scripts and the raw samples are on the T480 under `~/vmtest/`.
+The scripts and the raw samples are on the T480 under `~/vmtest/`. The M4 spike's write-up, scripts and raw results are in the private `embarch-os` repo, branch `feature/embarch-os-m4-spike`: `docs/m4-spike.md` and `spike/m4/`; it left the T480 as it found it.
