@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Added
+- topology CI now tests and lints the `software,wire` feature set embarch-core-client, embarch-ui and embarch-umbrella build (topology/078).
+
 ### Changed
 - The embarch-topology README now describes all four features (`software`, `hardware`, `wire`, `bin`), the `software,wire` dependency line and its test run.
 
