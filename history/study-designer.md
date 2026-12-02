@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Changed
+- Study-designer CI now runs the tests behind hil-test, hil-image, verdicts and pdf-text, and fails on a feature with no test cell.
 - Study-designer open list: the divergence bullet now cites embarch-ui decision 68 and asks only for a real-repo sighting.
 - study-designer README's module table now lists all 37 modules in src/, with feature gates and decisions.
 
