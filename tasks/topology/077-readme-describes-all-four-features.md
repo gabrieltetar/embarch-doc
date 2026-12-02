@@ -1,6 +1,6 @@
 # 077 — The README describes all four features, `wire` included
 
-**State:** claimed by agent/topology/077-readme-describes-all-four-features, 2026-12-02 05:12
+**State:** done — README describes software, hardware, wire, bin; software,wire dep line and test run added; gate green in all three feature cells; spec already states the three features so doc tree untouched
 **Source:** Fleet Ready issue, checked against `embarch-topology/Cargo.toml` on `main`
 **Issue:** EMB-637
 **Scope:** topology
@@ -52,8 +52,8 @@ line stands whichever way that lands.
 
 ## Done when
 
-- [ ] The README describes `software`, `hardware`, `wire` and `bin`.
-- [ ] It shows the `software,wire` dependency line and names who uses it.
-- [ ] Its test section includes the `--no-default-features --features software,wire` run.
-- [ ] `changelog.d/` fragment dropped.
-- [ ] Gate green (`../../embarch-fleet/gate.md`).
+- [x] The README describes `software`, `hardware`, `wire` and `bin`.
+- [x] It shows the `software,wire` dependency line and names who uses it.
+- [x] Its test section includes the `--no-default-features --features software,wire` run.
+- [x] `changelog.d/` fragment dropped.
+- [x] Gate green (`../../embarch-fleet/gate.md`).
