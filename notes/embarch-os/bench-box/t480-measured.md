@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-01.
 
-The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, the M4 spike's two sections and the host tools' on 2026-12-02, unless it is marked "inference" or says it ran elsewhere. The cards that asked each question cite this note; the numbers live only here.
+The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, the M4 spike's two sections, the host tools' and the definition repository's on 2026-12-02, unless it is marked "inference" or says it ran elsewhere. The cards that asked each question cite this note; the numbers live only here.
 
 ## The setup
 
@@ -184,6 +184,24 @@ Measured on 2026-12-02 by the first Rust host tools, the snapshot tree, the jour
 | A `bisect`, on a toy repository | 1.28 s; it checked both ends first, skipped the commit whose manifest had changed, and found the bad commit |
 | Provisioning one workspace of real firmware with `west update`, under WSL, from a scratch clone of `embarch-dev-bench` | About 25 min, for 8.85 GB |
 | Its `serial_protocol` test suite on native_sim, through the runner, under WSL | Built in 13.8 s, ran in 2.7 s, passed |
+
+## The definition repository
+
+Measured on 2026-12-02 from `embarch-os`'s local branch `feature/embarch-os-first-proof` (the commits after `c7fff29` through `f79fa6e`): `host/setup.sh` in 15 named, idempotent steps, the guest image build pinned by SHA512, `bin/embarchos-vm` (create, run, stop, status, wait-ready, snapshot, revert, tree, thaw, reseed, with a per-guest lock in every verb that changes state), and `test/host-under-test.sh` with `test/proofs/`. **It ran in a throwaway Debian 13 virtual machine on the T480, under nested KVM, not on the T480's own host.**
+
+| Step | Measured |
+|---|---|
+| The setup from scratch | 267–306 s |
+| Of which the packages | 116–154 s |
+| Of which the guest image build | 127–128 s |
+| Of which the first dev-guest boot, its 200 GB kept disk formatted | 23 s |
+| A re-run on the finished box | 1.6 s, nothing changed |
+| The rollback proofs | 2 of 2 passed |
+| The recovery proofs | 22 of 22 passed |
+| Upgrading a guest built by hand | 7 of 7 passed, `/work` intact |
+
+- **The lid, wake-on-LAN, battery and desktop steps were skipped** in the virtual machine, which they detect; they are tested only by the hand setup they copy.
+- **Two reviews and a verification pass** found and fixed defects before any of it ran on the T480 itself.
 
 ## Mains power and batteries
 
