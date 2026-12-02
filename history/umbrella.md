@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Changed
+- doctor reads ProjectConfig from embarch-firmware-build; the hand copy and its shadow drift test are gone (mirrors 20).
+
 ### Fixed
 - The umbrella README now names embarch-core as a fourth required build sibling, with why, and in its layout line.
 ## 2026-11
