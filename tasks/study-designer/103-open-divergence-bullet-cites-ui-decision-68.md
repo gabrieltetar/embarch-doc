@@ -1,6 +1,6 @@
 # 103 — The open list's divergence bullet cites what the UI already does
 
-**State:** open
+**State:** claimed by agent/study-designer/103-open-divergence-bullet-cites-ui-decision-68, 2026-12-02 05:12
 **Source:** Fleet Ready issue, checked against `embarch-doc/embarch-study-designer/open.md` and `embarch-ui` decision 68 on `main`
 **Issue:** EMB-638
 **Scope:** study-designer
