@@ -1,6 +1,6 @@
 # 198 — Core fails to build when topology's safe-off line cap and its own write cap disagree
 
-**State:** claimed by agent/core/198-safe-off-line-cap-asserted-equal-to-the-write-cap, 2026-12-02 09:50
+**State:** done — const assertion in exchange.rs ties MAX_WRITE_BYTES to topology MAX_SAFE_OFF_LINE_LEN
 **Source:** Fleet Ready issue; `embarch-topology/src/hardware/instrument.rs` `MAX_SAFE_OFF_LINE_LEN` ("assumed equal") checked against `embarch-core/src/exchange.rs` `MAX_WRITE_BYTES` on `main`
 **Issue:** EMB-625
 **Scope:** core
@@ -44,7 +44,11 @@ constant alone fails `cargo build` in `embarch-core`.
 
 ## Done when
 
-- [ ] Changing either constant alone fails `cargo build` in `embarch-core`.
-- [ ] The commit message says which side was changed by hand to check it.
-- [ ] Gate green (`../../embarch-fleet/protocol.md` §10).
-- [ ] `changelog.d/` fragment dropped; spec updated if it states the limit.
+- [x] Changing either constant alone fails `cargo build` in `embarch-core`.
+- [x] The commit message says which side was changed by hand to check it.
+- [x] Gate green (`../../embarch-fleet/protocol.md` §10).
+- [x] `changelog.d/` fragment dropped; spec updated if it states the limit.
+
+## Notes
+
+Native Windows build of embarch-core not run (owner's debt, gate.md). Spec does not state the safe-off length limit, so it is unchanged. Hand check: Core-side `MAX_WRITE_BYTES` set to 4095, `cargo build` failed on the assertion, restored.
