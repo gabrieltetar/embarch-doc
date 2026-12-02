@@ -1,6 +1,6 @@
 # 078 — CI builds, tests and lints the `software,wire` feature set its `Cargo.toml` names as a gate item
 
-**State:** open
+**State:** claimed by agent/topology/078-ci-builds-the-software-wire-feature-set, 2026-12-02 09:31
 **Source:** Fleet Ready issue; `embarch-topology/Cargo.toml`'s `[features]` header ("GATE ITEM"), checked against `.github/workflows/test.yml` on `main`
 **Issue:** EMB-620
 **Scope:** topology
