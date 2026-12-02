@@ -22,4 +22,4 @@ The owner chose a real regression in real firmware for the first hunt ([round 12
 
 1. Whether the owner takes the outpost regression ([embarch-os/open.md](../../../embarch-os/open.md)).
 2. Whether a native_sim ztest can fail as a host study on the nRF54L15 DK, as M5 needs. Untried.
-3. Whether the runner's `bisect` runs `--first-parent`, and how the result names the grafted test as an input.
+3. How the result names the grafted test as an input. The runner's `bisect` ran first-parent on the T480 and found `fd3c9af` ([the first hunt](t480-measured.md#the-first-hunt)).

@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-01.
 
-The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, the M4 spike's two sections, the host tools' and the definition repository's on 2026-12-02, unless it is marked "inference" or says it ran elsewhere. The cards that asked each question cite this note; the numbers live only here.
+The first real bench box is a spare ThinkPad T480 ([round 8](../01-interview.md#round-8-the-keystone-cards-and-the-first-machines)). On 2026-12-01 it was wiped and given a stock Debian host, as [boot-image/build-site](../boot-image/build-site/card.md) decided for the first box, and the questions the cards had left as "unmeasured" were measured on it. **Every number here was measured on that machine on that day**, the M4 spike's two sections, the host tools', the definition repository's and the first hunt's on 2026-12-02, unless it is marked "inference" or says it ran elsewhere. The cards that asked each question cite this note; the numbers live only here.
 
 ## The setup
 
@@ -202,6 +202,37 @@ Measured on 2026-12-02 from `embarch-os`'s local branch `feature/embarch-os-firs
 
 - **The lid, wake-on-LAN, battery and desktop steps were skipped** in the virtual machine, which they detect; they are tested only by the hand setup they copy.
 - **Two reviews and a verification pass** found and fixed defects before any of it ran on the T480 itself.
+
+## The first hunt
+
+Milestone M4, run on 2026-12-02 by the host tools of `embarch-os`'s local branch `feature/embarch-os-host-tools` (through `6d9224d`). The hunt: the `embarch-outpost` ring regression of [the search](first-hunt-search.md), over `404039d`–`6e07fc8`, first-parent, looking for the first failing commit. Each step's check ran in a hunt guest over SSH, on a read-only virtiofs checkout and an 8.7 GB native_sim workspace cache, with **the model link cut throughout** by the two-NIC switch of [Cutting the model link](#cutting-the-model-link): no internet in the guest, SSH answering.
+
+| Step | On the T480 |
+|---|---|
+| Provisioning the workspace | 357 s (about 25 min under WSL) |
+| The hunt guest's boot to SSH | 11.6 s |
+| Its cloud-init and packages | 54 s |
+| Its toolchain environment | 16.5 s |
+| The link-cut switch, QMP | 1.2 ms |
+| **The hunt, 7 steps** | **553.5 s** |
+| A build in the guest | 70–88 s each, against 7–13 s under WSL |
+| A test | 0.25–0.4 s each |
+
+- **The result names `fd3c9af`**, attribution the commit, confirmed, citing the task-start snapshot node. All 7 steps match the per-commit results the search found by hand.
+- **The builds are the hunt's cost.** Why a guest build takes 70–88 s here against 7–13 s under WSL is under investigation; uncached virtiofs reads are the guess (inference).
+
+**Then the cued break** ([Restoring a guest that will not boot](#restoring-a-guest-that-will-not-boot) for the method):
+
+| | Measured |
+|---|---|
+| The break | The boot sector zeroed |
+| Detected, from the firmware log | 1.01 s after the reset; the watcher probes the guest agent first, with a 1 s timeout |
+| Restored to the task-start node | 12.1 s: stopped at 0.32 s, the new leaf at 0.82 s, the guest booting to SSH in 11.3 s |
+| The broken leaf | Kept as a branch |
+| The journal | 51 entries, every one verifying, signed by the box key |
+
+- **Under WSL, with the host executor**, the same hunt took 60.3 s, and the `embarch-dev-bench` fix hunt found `61c96c2` in 142.5 s.
+- **Not built yet**: the reasoning step's digest, so the rollback is a journaled revert with its reason and nothing more; and the OS-commit field, which reads "stock, unpinned".
 
 ## Mains power and batteries
 
