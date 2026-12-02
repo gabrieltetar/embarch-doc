@@ -1,6 +1,6 @@
 # notes/embarch-os: an operating system for LLM agents at the bench
 
-Research into **EmbArchOS**: an operating system whose main user is an LLM agent, running EmbArch on a small box at the bench, with the engineer's normal computer as its second role. Gathered in an interview with the owner on 2026-11-29. **Every answer recorded in these files is the owner's, 2026-11-29, unless it sits under Open or is marked "recommended" or "inference".** Nothing here is accepted design: it folds into a proposal (`embarch-os-proposal.md`, not yet written) once the owner calls it.
+Research into **EmbArchOS**: an operating system whose main user is an LLM agent, running EmbArch on a small box at the bench, with the engineer's normal computer as its second role. Gathered in an interview with the owner on 2026-11-29. **Every answer recorded in these files is the owner's, 2026-11-29, unless it sits under Open or is marked "recommended" or "inference".** Nothing here is accepted design: it folds into [embarch-os-proposal.md](../../embarch-os-proposal.md), written 2026-12-01 and still a proposal, as the owner accepts it.
 
 **Start with [00-goal.md](00-goal.md).** [01-interview.md](01-interview.md) holds every answer; [02-method.md](02-method.md) holds how the folders were derived and how the research continues.
 
@@ -9,7 +9,7 @@ Research into **EmbArchOS**: an operating system whose main user is an LLM agent
 | File | Subtopic |
 |---|---|
 | [00-goal.md](00-goal.md) | **The goal**, what is decided, what would make it worth building, what it is not |
-| [01-interview.md](01-interview.md) | The six interview rounds, the folder-architecture choice and the process from here, every answer dated |
+| [01-interview.md](01-interview.md) | Every interview round, the folder-architecture choice and the process from here, every answer dated |
 | [02-method.md](02-method.md) | Agent needs first, the classic-OS cross-check, the order of the rounds |
 | [10-idea-llm-native.md](10-idea-llm-native.md) | The agent is the main user |
 | [11-idea-one-os-two-roles.md](11-idea-one-os-two-roles.md) | A bench box and a workstation, one OS |
