@@ -1,6 +1,6 @@
 # 077 — The README describes all four features, `wire` included
 
-**State:** open
+**State:** claimed by agent/topology/077-readme-describes-all-four-features, 2026-12-02 05:12
 **Source:** Fleet Ready issue, checked against `embarch-topology/Cargo.toml` on `main`
 **Issue:** EMB-637
 **Scope:** topology
