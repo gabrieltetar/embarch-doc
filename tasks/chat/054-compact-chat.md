@@ -1,6 +1,6 @@
 # 054 — compact `embarch-chat/spec.md`
 
-**State:** open
+**State:** claimed by agent/chat/054-compact-chat, 2026-12-02 00:11
 **Scope:** chat
 **Hardware:** none
 **Owner:** no
