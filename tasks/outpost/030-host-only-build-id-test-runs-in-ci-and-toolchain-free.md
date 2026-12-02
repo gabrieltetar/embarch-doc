@@ -1,6 +1,6 @@
 # 030 — The host-only build-ID test runs in CI and in a toolchain-free `run-all.sh`
 
-**State:** open
+**State:** claimed by agent/outpost/030-host-only-build-id-test-runs-in-ci-and-toolchain-free, 2026-12-02 05:13
 **Source:** Fleet Ready issue; `cmake -P tests/build_id_compose.cmake` measured passing with no Zephyr, `west` or SDK on 2026-12-02 by its filer
 **Issue:** EMB-615
 **Scope:** outpost
