@@ -59,4 +59,4 @@ In order: **`--config <path>`**, then **`EMBARCH_API_CONFIG`**, then **a cwd-upw
 
 `[dev_bench]` — zero or one, EmbArch's own rig rather than a `[[projects]]` entry: [dev-bench-config.md](dev-bench-config.md).
 
-**Deliberately absent:** config fragments/`include` (`[core]` is 3 lines), hot-reload (loads once; an edit needs a reconnect), and a project-adding tool (the list barely churns; `zephyr-west` needs none for board, variant, revision, app) — all manual TOML editing.
+**Deliberately absent:** config fragments/`include` (`[core]` is 3 lines), a file watcher (instead, the MCP server re-reads the file on a project lookup whenever its modification time or size changed, so a project or build variant added during a session is found by the next call without a reconnect; a file that no longer parses refuses the call naming its path; `[core]`, `[dev_bench]` and `[publish]` are still read at startup), and a project-adding tool (the list barely churns; `zephyr-west` needs none for board, variant, revision, app) — all manual TOML editing.

@@ -1,6 +1,6 @@
 # 230 — A build variant added to `embarch.toml` during a session builds without restarting the server
 
-**State:** claimed by agent/api/230-a-build-variant-added-mid-session-is-found, 2026-12-02 09:50
+**State:** done — variant list re-read on file change; refusal names the config path
 **Source:** Fleet Ready issue (an audit finding); the project config loading behind `build`, `build_each`, `build_and_flash` and `flash`'s `build_variant` in `embarch-api`
 **Issue:** EMB-601
 **Scope:** api
@@ -47,7 +47,13 @@ missing names the config file path it read.
 
 ## Done when
 
-- [ ] A variant appended to `embarch.toml` after a build call in the same server process is accepted by the next `build_each` call, proven by a host-side test.
-- [ ] The refusal, when a variant really is missing, names the config file path it read.
-- [ ] Gate green (`../../embarch-fleet/protocol.md` §10).
-- [ ] `spec.md`/`decisions.md` updated where they state when configuration is read; `changelog.d/` fragment dropped.
+- [x] A variant appended to `embarch.toml` after a build call in the same server process is accepted by the next `build_each` call, proven by a host-side test.
+- [x] The refusal, when a variant really is missing, names the config file path it read.
+- [x] Gate green (`../../embarch-fleet/protocol.md` §10).
+- [x] `spec.md`/`decisions.md` updated where they state when configuration is read; `changelog.d/` fragment dropped.
+
+## Result
+
+The MCP server re-reads `embarch.toml` on each project lookup when its mtime or size changed (`src/fresh_config.rs`; the server's own config and a desk repo's own), re-applying the worktree rebase (decision 106), so a project or variant added mid-session is found. `[core]`, `[dev_bench]`, `[publish]` stay startup-read. A file that no longer parses refuses the call naming its path. Amended text, no new decision: `interfaces/config.md` (hot-reload line), `decisions/session-desk.md` (loaded once), `decisions/build.md` 106 (once at startup).
+
+Shared-crate change, additive: `embarch-firmware-build`'s `ProjectConfig` gains `pub config_path: Option<PathBuf>` (`#[serde(skip)]`, set by `Config::load_from_path`); the unknown-variant refusal now reads `(configured in <path>: ...)`. A struct-literal `ProjectConfig { .. }` in a consumer would need the field; none in embarch-ui.
