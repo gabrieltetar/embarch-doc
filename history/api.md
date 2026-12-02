@@ -2,6 +2,10 @@
 
 **Status:** active, 2026-09-02. Assembled from `changelog.d/` fragments by `scripts/build_changelog.py`; newest window first. Capped at 20 KB: over that, whole windows roll off the end, oldest first — never the newest, so a single over-cap window stays and says so — into [archive/](archive/).
 
+## 2026-12
+
+### Removed
+- `mem_read` drops `halted`; its text line reads Core's `found`, and an answer without it says so ([decision 83](../embarch-api/decisions/failure-reporting.md)).
 ## 2026-11
 
 ### Added
