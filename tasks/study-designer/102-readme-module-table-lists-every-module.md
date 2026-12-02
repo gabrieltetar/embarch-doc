@@ -1,6 +1,6 @@
 # 102 — The README's module table lists every module
 
-**State:** claimed by agent/study-designer/102-readme-module-table-lists-every-module, 2026-12-02 04:52
+**State:** done — README module table lists all 37 src modules
 **Source:** `embarch-study-designer/README.md` "## Layout", checked against `src/`
 **Issue:** EMB-639
 **Scope:** study-designer
@@ -39,8 +39,8 @@ lives cannot find it from the README.
 
 ## Done when
 
-- [ ] Every module in `src/` other than `lib.rs` has a row, naming its gating
+- [x] Every module in `src/` other than `lib.rs` has a row, naming its gating
       feature where it has one.
-- [ ] `changelog.d/` fragment dropped, if the repo's changelog takes README
+- [x] `changelog.d/` fragment dropped, if the repo's changelog takes README
       fixes (check `changelog.d/README.md`).
-- [ ] Gate green (`../../embarch-fleet/gate.md`).
+- [x] Gate green (`../../embarch-fleet/gate.md`).
