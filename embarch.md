@@ -69,8 +69,10 @@ Moved to [suite/architecture.md](suite/architecture.md) on 2026-12-03, verbatim:
 | Doc | What it is |
 |---|---|
 | [suite/user-guide.md](suite/user-guide.md) | Getting started and day-to-day use, for an engineer new to EmbArch |
+| [suite/troubleshooting.md](suite/troubleshooting.md) | When something breaks: what each failure `embarch doctor` reports actually means |
 | [suite/agent-guide.md](suite/agent-guide.md) | Driving EmbArch from Claude Code, and which of its MCP tools should ask you first |
 | [suite/studies-guide.md](suite/studies-guide.md) | Studies, the dev bench, and [DUT traces](suite/trace-guide.md) |
+| [suite/analog-guide.md](suite/analog-guide.md) | Recording an audio-rate analog signal on an nRF52840 DK dev bench, and exporting it as WAV |
 | [suite/hil-guide.md](suite/hil-guide.md) | The HIL guide, for the agent first: the trust claim, choosing a mode, and a Study from question to verified zip |
 | [suite/architecture.md](suite/architecture.md) | The architecture sketch: who links whom, and which crates touch hardware |
 | [suite/features.md](suite/features.md) | Every feature and **how far it is actually verified** |

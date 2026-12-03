@@ -1,6 +1,6 @@
 # embarch-dev-bench: the analog source and the USB device
 
-**Status:** active, 2026-11-24. What is built for audio-rate analog capture. Why: [decisions/analog.md](../decisions/analog.md), decisions 60 to 66. The walkthrough for an engineer: [studies guide](../../suite/studies-guide.md) §5.
+**Status:** active, 2026-11-24. What is built for audio-rate analog capture. Why: [decisions/analog.md](../decisions/analog.md), decisions 60 to 66. The walkthrough for an engineer: [analog guide](../../suite/analog-guide.md).
 
 **One backend, one board.** The interface is SoC-neutral and N-channel-ready (`analog_source.h`); **the only backend is nRF52's, so the nRF52840 DK is the only board that samples** (decision 60). Any other build links a backend whose prepare returns `-ENOTSUP`. It calls nrfx SAADC directly (advanced mode, internal timer, double-buffered, 12-bit, gain 1/4 on a VDD/4 reference, offset calibration per session): **the one exception to "portable Zephyr APIs only"** ([spec §3](../spec.md)), and the board's `&adc` node is disabled so Zephyr's driver never claims the SAADC.
 
