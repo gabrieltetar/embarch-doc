@@ -8,6 +8,7 @@
 - last_session takes handoff: true (CLI --handoff --session) to leave a short Handoff line on the work item; the printout is unchanged.
 
 ### Fixed
+- The last_session tool is no longer annotated read-only, and its handoff line goes to the folder rule's desk, not always the default one ([handoff](../embarch-chat/spec/handoff.md)).
 - The webview font check accepts a computed family name with or without quotes, and still fails on any other family (chat/057, EMB-658).
 ## 2026-11
 
