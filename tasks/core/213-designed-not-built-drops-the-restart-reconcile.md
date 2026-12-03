@@ -1,6 +1,6 @@
 # 213 — `open/designed-not-built.md` drops the restart reconcile Core built
 
-**State:** claimed by agent/core/213-designed-not-built-drops-the-restart-reconcile, 2026-12-03 15:18
+**State:** done — restart reconcile removed from the open list; main.rs:480 calls seal_interrupted at start; other gaps still unbuilt per code
 **Source:** `embarch-core/open/designed-not-built.md` — "The Test run executor's gaps (decisions 136, 137): a reconcile of a run a restart left `started`"; `embarch-core/decisions/test-run-record.md` — "A run Core's restart left (`<id>.started.json`, no record) is sealed at the next start as `interrupted`" (decision 153).
 **Scope:** core
 **Hardware:** none
@@ -16,5 +16,5 @@ Found by a refill sweep on 2026-12-03: an open list that names built work as unb
 
 ## Done when
 
-- [ ] `open/designed-not-built.md` no longer lists the restart reconcile; every gap it keeps is still unbuilt per the code.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] `open/designed-not-built.md` no longer lists the restart reconcile; every gap it keeps is still unbuilt per the code.
+- [x] Gate green; `changelog.d/` fragment dropped.
