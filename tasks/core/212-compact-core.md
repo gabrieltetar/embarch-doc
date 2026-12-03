@@ -1,14 +1,12 @@
 # 212 — compact `embarch-core/decisions/publish.md`
 
-**State:** blocked — publish is still moving: the verify pair api/244 lands with core/211
-
-**Unparks when:** api/244 is landed and no further publish unit is queued
+**State:** open
 **Scope:** core
 **Hardware:** none
 **Owner:** no
 **Compacts:** embarch-core/decisions/publish.md
 **Size debt due:** 2027-01-02
-**In flux:** yes
+**In flux:** no
 **Must not delete:** decision 116's two-route contract and its refusals; decision 118's head-under-lock rule; decision 120's restore refusals; decision 170's label rule and its reason order.
 
 ## What
