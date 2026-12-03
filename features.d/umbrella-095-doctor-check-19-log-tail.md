@@ -1,0 +1,1 @@
+| `doctor` check 19 — the last ten lines of Core's log over `GET /logs/recent`, informational; a skip or unusable answer is a warn | Shipped; unit-tested over the judge only, **not run against a live Core** | unit | 43 |

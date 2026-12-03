@@ -58,9 +58,9 @@ This repo also holds the suite's Claude Code plugin marketplace, named `embarch`
 
 ## The `doctor` chain
 
-An ordered chain of eighteen checks; each emits pass/warn/fail plus a concrete fix line. A
-nineteenth is designed and unbuilt — [interfaces/doctor-chain.md](interfaces/doctor-chain.md)
-says so outright. That file also holds the full table: what each check does, which decision
+An ordered chain of nineteen checks; each emits pass/warn/fail plus a concrete fix line. The
+nineteenth is the tail of Core's log over `GET /logs/recent`, informational. [interfaces/doctor-chain.md](interfaces/doctor-chain.md)
+holds the full table: what each check does, which decision
 governs it, and which never fail the run outright.
 
 ## Token handling
