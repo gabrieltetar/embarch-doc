@@ -1,6 +1,6 @@
 # 055 — `last_session` can leave a Handoff line on the work item
 
-**State:** open
+**State:** claimed by agent/chat/055-last-session-can-leave-a-handoff-line, 2026-12-03 01:47
 **Source:** Linear EMB-610, found reading `embarch-chat/open.md` against `src/lastSession.ts` for host-side work.
 **Issue:** EMB-610
 **Scope:** chat
