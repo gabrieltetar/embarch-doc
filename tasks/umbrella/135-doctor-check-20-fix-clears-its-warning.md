@@ -1,6 +1,6 @@
 # 135 — Doctor's check 20 names a fix that clears its own warning
 
-**State:** open
+**State:** claimed by agent/umbrella/135-doctor-check-20-fix-clears-its-warning, 2026-12-03 13:47
 **Source:** Linear EMB-667; `embarch-umbrella` decisions 72 (`decisions/install-core-platforms.md`) and 75 (`decisions/container-statement.md`).
 **Issue:** EMB-667
 **Scope:** umbrella
