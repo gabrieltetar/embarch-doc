@@ -1,6 +1,6 @@
 # 207 — compact `embarch-core/decisions/test-run-publish.md`
 
-**State:** open
+**State:** claimed by agent/core/207-compact-core, 2026-12-03 14:57
 **Scope:** core
 **Hardware:** none
 **Owner:** no
