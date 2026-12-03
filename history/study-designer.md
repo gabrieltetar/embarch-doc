@@ -8,6 +8,7 @@
 - embarch-study-designer gains `plot_ticks` (`pdf-text`), ported from embarch-api: one tick algorithm for the plot helper and `verify` ([hil-pdf.md](../embarch-study-designer/interfaces/hil-pdf.md)).
 
 ### Changed
+- study-designer spec.md compacted out of reserve: the retired FFI note and a history clause dropped, the HIL index tightened; every built half keeps its feature and link.
 - Study-designer CI now runs the tests behind hil-test, hil-image, verdicts and pdf-text, and fails on a feature with no test cell.
 - Study-designer open list: the divergence bullet now cites embarch-ui decision 68 and asks only for a real-repo sighting.
 - study-designer README's module table now lists all 37 modules in src/, with feature gates and decisions.
