@@ -1,6 +1,6 @@
 # 245 — decision 162 says what Core writes into a Test run's record
 
-**State:** open
+**State:** claimed by agent/api/245-decision-162-says-what-a-test-run-record-carries, 2026-12-03 15:13
 **Source:** `embarch-api/decisions/verify-report.md` decision 162 — "**[Assumed]** that Core writes `observed.statement` into a Test run's record: this unit did not read Core"; `embarch-core` decision 170 (`core/211`) found a Test run's signed record carries no `observed.statement` (`test_run_record.rs`).
 **Scope:** api
 **Hardware:** none
