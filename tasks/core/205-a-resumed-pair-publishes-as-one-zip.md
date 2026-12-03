@@ -1,6 +1,6 @@
 # 205 — a resumed Test run publishes as one zip with the run it resumes
 
-**State:** open
+**State:** claimed by agent/core/205-a-resumed-pair-publishes-as-one-zip, 2026-12-03 10:31
 **Source:** Linear EMB-609; decisions 149 (`embarch-core/decisions/test-run-publish.md`, last paragraph) and 153 (`decisions/test-run-resume.md`); `embarch-core/open.md` ("A resumed pair is not published as one zip (153)").
 **Issue:** EMB-609
 **Scope:** core
