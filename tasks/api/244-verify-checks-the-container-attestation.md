@@ -1,6 +1,6 @@
 # 244 — `verify` and the report check the container attestation label
 
-**State:** open
+**State:** claimed by agent/api/244-verify-checks-the-container-attestation, 2026-12-03 14:29 — pair with core/211, landed together
 **Source:** Linear EMB-454; `embarch-api` decision 124 (`decisions/verify-report.md`); `notes/hil/06-report-and-publish.md`, "The audit appendix" and "Verify"; `embarch-core/interfaces/signing.md`'s `observed.statement` and `observed.changed_during_run`.
 **Issue:** EMB-454
 **Scope:** api
