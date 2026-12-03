@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- A resumed Test run publishes with the run it resumes as one zip: latest verdict per test, both records, a published entry for each run ([149](../embarch-core/decisions/test-run-publish.md)).
 - PUT /test-runs/{id}/restore/{name} hands a swept Test run's files back, digest-checked, to republish it ([decision 168](../embarch-core/decisions/test-run-restore.md)).
 - Core lists the definitions it keeps (`GET /definitions`) and keeps a dev-bench or host study by its hash like one (`POST /definitions`); a study that ran is listed with its run ids (decision 167).
 - Core's signed run record names the engineer's container statement in force and any change during the run (decision 166, tasks/core/202).

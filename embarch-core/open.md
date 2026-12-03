@@ -34,7 +34,7 @@ What is unresolved and what closes it. Truth: [spec.md](spec.md). Why: [decision
 
 - **A republish after the retention sweep needs the caller to resend the earlier zip's files** (decision 120): Core checks them against its logged manifest; open is embarch-api sending them (`tasks/api/172`). The segment is the whole run log.
 
-- **A Test run's captures are held until it is published** (144, 149): a `published` entry naming its `run_id` releases them. A resumed pair publishes as one zip (149). A swept one, pair included, is restored with `PUT /test-runs/{later}/restore/{name}` (168); `embarch-api` sending its files is not built.
+- **A Test run's captures are held until it is published** (144, 149): a `published` entry naming its `run_id` releases them. A resumed pair publishes as one zip (149). A swept one is restored with `PUT /test-runs/{later}/restore/{name}` (168), which `embarch-api` sends from the earlier zip; no test restores a pair.
 
 ## Structural limits
 
