@@ -1,6 +1,6 @@
 # 144 — compact `embarch-ui/decisions/live-study.md`
 
-**State:** open
+**State:** claimed by agent/ui/144-compact-ui, 2026-12-03 12:58
 **Scope:** ui
 **Hardware:** none
 **Owner:** no
