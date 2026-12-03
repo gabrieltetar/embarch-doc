@@ -1,6 +1,6 @@
 # 200 — Core keeps the engineer's statement of where the agent runs
 
-**State:** open
+**State:** claimed by agent/core/200-core-keeps-the-container-statement, 2026-12-03 01:03
 **Source:** Linear EMB-468, found while planning the HIL standalone container pass from `notes/hil/14-implementation-plan.md`.
 **Issue:** EMB-468
 **Scope:** core
