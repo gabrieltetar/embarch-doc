@@ -1,0 +1,1 @@
+| `embarch-api person mirror` — fill the person's `embarch/` from Core's definitions, run log and call log and the agent's outbox, diffs and a typed `yes` for conflicts; CLI only | Built; mock Core only | unit | 155 |

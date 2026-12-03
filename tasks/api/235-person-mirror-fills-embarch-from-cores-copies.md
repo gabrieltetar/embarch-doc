@@ -1,6 +1,6 @@
 # 235 — `embarch-api person mirror` fills the person's `embarch/` from Core's copies and the agent's outbox
 
-**State:** claimed by agent/api/235-person-mirror-fills-embarch-from-cores-copies, 2026-12-03 03:37
+**State:** done — person mirror built: Core definitions, results, call log and outbox through the confined writer; mock Core only
 **Source:** Linear EMB-458; `notes/hil/12-prevention.md` ("The repo is the boundary's one door"); decision 132 (`embarch-api/decisions/person-mirror.md`); `embarch-core` decision 167 (`GET /definitions`).
 **Issue:** EMB-458
 **Scope:** api
@@ -19,11 +19,11 @@ In the container topology the agent's studies, tests and plans live in its clone
 
 ## Done when
 
-- [ ] Against a fake Core and a temp outbox, a study, a test, a plan, the test results and the live log land in the person's `embarch/`.
-- [ ] A conflicting name and an outbox change each show a diff; without a typed `yes` nothing is written.
-- [ ] An outbox file of an unknown kind is ignored and named.
-- [ ] In container mode the subcommand refuses.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a fake Core and a temp outbox, a study, a test, a plan, the test results and the live log land in the person's `embarch/`.
+- [x] A conflicting name and an outbox change each show a diff; without a typed `yes` nothing is written.
+- [x] An outbox file of an unknown kind is ignored and named.
+- [x] In container mode the subcommand refuses.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 

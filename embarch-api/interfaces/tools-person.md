@@ -15,3 +15,4 @@ Each subcommand sends the **person's token** (config `person_token`, `EMBARCH_PE
 | `person statement [--container yes\|no]` | bare: `GET /statement`, prints the state and date or `no container stated`; with the flag: `GET /statement/card` (shows its `statement` and `text`), then `PUT /statement` `{agent_in_container, nonce}` (`no` clears) | refused before any token is read when `container.toml` marks the agent's container; Core decision 165 |
 
 `--json` prints `{success, sent, response | error}` (stamped like every verb) on stdout; the card and the question stay on stderr.
+| `person mirror [--repo <p>] [--exchange <p>]` | `GET /definitions`, `GET /definitions/{hash}`, `GET /run-log`, `GET /call-log`; the outbox `<exchange>/outbox/embarch/` | Writes the person's `embarch/` through the confined writer; a name holding other bytes and every outbox change is a quoted diff and a typed `yes`; refused in a container; [decision 155](../decisions/person-mirror-command.md) |
