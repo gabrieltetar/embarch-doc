@@ -20,7 +20,7 @@ Decision 110: a report renders to PDF inside the binary, offline and reproducibl
 
 **The page number footer is the compile's**: `report.typ` is included under `#set page(footer: …)` printing the number alone, centred (`hil-pdf.md`).
 
-**`plot_ticks` lives in this crate**, since the shared crate is not this sub-project's; the Typst helper carries the same algorithm and a test holds the two equal. Two refinements of `hil-pdf.md`: **the compare-corrections are f64**, not exact, so `(-0.3, 0.3)` gives step 0.1 (0.15 / 0.1 is 1.4999999999999998) where exact arithmetic gives 0.2; and a step below 1 is `m / 10^-e`, one correctly rounded division.
+**`plot_ticks` lives in `embarch-study-designer`** (`pdf-text`), and this crate re-exports it from `report_pdf` and deletes its own copy (EMB-627); the Typst helper carries the same algorithm and a test holds the two equal. Two refinements of `hil-pdf.md`: **the compare-corrections are f64**, not exact, so `(-0.3, 0.3)` gives step 0.1 (0.15 / 0.1 is 1.4999999999999998) where exact arithmetic gives 0.2; and a step below 1 is `m / 10^-e`, one correctly rounded division.
 
 **The cost of Typst, measured:** cold `cargo build` of the workspace 66 s without it, 147 s with it (debug); release 71 s without, 187 s with the Typst crates built on top; the **release binary 21.5 MB without, 84.3 MB with** (embedded fonts and the packages included), the debug binary linking it not measured. It is a default feature, `pdf`, since `publish` is this binary's job; `--no-default-features` builds without it.
 

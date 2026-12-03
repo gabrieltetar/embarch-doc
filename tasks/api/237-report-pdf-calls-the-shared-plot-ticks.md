@@ -1,6 +1,6 @@
 # 237 — `report_pdf` calls the shared crate's `plot_ticks` and deletes its copy
 
-**State:** claimed by agent/api/237-report-pdf-calls-the-shared-plot-ticks, 2026-12-03 11:25
+**State:** done — report_pdf re-exports the shared plot_ticks and drops its copy; cargo build/test/clippy green, Typst-equality test passes
 **Source:** Linear EMB-627; `embarch-study-designer/interfaces/hil-pdf.md` ("One implementation"); `embarch-api/open/unmeasured-details.md` ("`plot_ticks` still lives here").
 **Issue:** EMB-627
 **Scope:** api
@@ -17,7 +17,7 @@ Once `tasks/study-designer/106` puts `plot_ticks`, `Ticks` and `TickError` in `e
 
 ## Done when
 
-- [ ] `embarch-api` builds against the shared `plot_ticks` with its own copy deleted.
-- [ ] `cargo test` in `embarch-api`, with its default `pdf` feature on, passes, the Typst-equality test included.
-- [ ] `embarch-api/open/unmeasured-details.md` no longer says it lives in `embarch-api`.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] `embarch-api` builds against the shared `plot_ticks` with its own copy deleted.
+- [x] `cargo test` in `embarch-api`, with its default `pdf` feature on, passes, the Typst-equality test included.
+- [x] `embarch-api/open/unmeasured-details.md` no longer says it lives in `embarch-api`.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.

@@ -8,7 +8,7 @@
 - `render_report(&Staging, &RenderOptions { ident, timestamp_unix }) -> Result<Vec<u8>, ReportPdfError>`: compiles `report.typ` from the staging root and returns the PDF. `ReportPdfError` is `Stage`, `Compile` (Typst's own diagnostics) or `Pdf`.
 - `report_text(&Staging, &RenderOptions)`: the text runs per page, for tests.
 - `vendored_files() -> Vec<VendoredFile { path, sha256, bytes }>`: every embedded package file, in path order, for the zip's package list.
-- `plot_ticks(lo, hi) -> Result<Ticks, TickError>`, `TICK_TARGET`, `TYPST_VERSION`.
+- `plot_ticks(lo, hi) -> Result<Ticks, TickError>`, `TICK_TARGET` (both re-exported from `embarch-study-designer`), `TYPST_VERSION`.
 
 ## What the compile does
 
