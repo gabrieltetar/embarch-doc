@@ -1,6 +1,6 @@
 # 239 — Test-run verify checks a resumed pair's zip
 
-**State:** open
+**State:** claimed by agent/api/239-test-run-verify-checks-a-resumed-pairs-zip, 2026-12-03 12:31
 **Source:** Linear EMB-662; `embarch-core` decision 149 and `interfaces/test-runs.md` (the pair layout); `embarch-api` decisions 146 and 156.
 **Issue:** EMB-662
 **Scope:** api
