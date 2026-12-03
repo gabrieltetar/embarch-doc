@@ -1,6 +1,6 @@
 # 026 — `promptu memory` lists the rules a hook enforces
 
-**State:** open
+**State:** claimed by agent/promptu/026-memory-inventory-lists-hook-enforced-rules, 2026-12-03 13:25
 **Source:** Linear EMB-602; `embarch-promptu` decision 8 (`decisions/memory.md`); `embarch-chat` decision 98 (`decisions/promptu.md`).
 **Issue:** EMB-602
 **Scope:** promptu
