@@ -3,7 +3,7 @@
 **Status:** active, 2026-09-12.
 
 The runtime stack `embarch-core-client` needed, its extraction out of this repo's own
-`core_client.rs`/`config.rs`/`token_discovery.rs`, one WSL2 predicate it delegates, which topology types it names rather than copies, and the two token scopes. The funnel and the crate's home (55, 66) are in [client-crate-funnel.md](client-crate-funnel.md); the types that took on Core's later fields (137, 139, 150), which apply rule 58, are in [client-crate-types.md](client-crate-types.md). Split out of [core-link.md](core-link.md) on
+`core_client.rs`/`config.rs`/`token_discovery.rs`, one WSL2 predicate it delegates, which topology types it names rather than copies, and the two token scopes. The funnel and the crate's home (55, 66) are in [client-crate-funnel.md](client-crate-funnel.md); the types that took on Core's later fields (137, 139, 150), which apply rule 58, are in [client-crate-types.md](client-crate-types.md). Container mode (153) is in [container-mode.md](container-mode.md). Split out of [core-link.md](core-link.md) on
 2026-09-11 (`api/067`) along a topical seam, not as a squeeze.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md). Address

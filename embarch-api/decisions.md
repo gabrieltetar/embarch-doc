@@ -41,6 +41,7 @@ Why it is the way it is, split by mission. Current truth: [spec.md](spec.md). Un
 | [What board.yml/app scanning trusts](decisions/zephyr-scan.md) — the retired SoC-override hatch, the uncached scan's cost bound, and the `app/`/`apps/` scan, and CPU clusters from `soc.yml` | 13, 22, 63, 86, 127 | 6.5 KB |
 | [Reaching Core](decisions/core-link.md) — address resolution and artifact transfer | 11, 14, 15, 17, 26 | 3.9 KB |
 | [The shared firmware-build crate](decisions/firmware-build-crate.md) — why `config`/`zephyr`/`resolve`/`build`/`json_out` left this repo for a sibling `embarch-ui` can reach, and the streaming build log that followed | 78, 79 | 4.7 KB |
+| [Container mode](decisions/container-mode.md) — in the agent's container the client reads Core's address, token and fingerprint copy from its mounts, classed `Remote`; a person-scoped client errors | 153 | 2.5 KB |
 | [The shared client crate](decisions/client-crate.md) — extraction, the stack, older-Core parsing, one WSL2 predicate, the retired mirrored `embarch-topology` types, and the two token scopes | 36, 37, 38, 58, 62, 72, 109 | 8.2 KB |
 | [The client crate's types follow Core's additions](decisions/client-crate-types.md) — a Test run prompt's kind and answer value, `/status`'s `mode` and `keyid`, and its one `host_type_schema_version` read from either key | 137, 139, 150 | 4.2 KB |
 | [The client crate's funnel and home](decisions/client-crate-funnel.md) — the one auth-and-send funnel, where the crate lives, and the token sent only after a verified challenge | 55, 66, 133 | 6.7 KB |

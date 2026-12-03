@@ -1,6 +1,6 @@
 # 232 — embarch-api in the agent's container finds Core from its mounts
 
-**State:** claimed by agent/api/232-container-mode-finds-core-from-its-mounts, 2026-12-03 01:03
+**State:** done — container mode built in embarch-core-client, tests and docs; hardware debt recorded
 **Source:** Linear EMB-455, found while planning the HIL standalone container pass from `notes/hil/14-implementation-plan.md` and reading the client's WSL2 detection.
 **Issue:** EMB-455
 **Scope:** api
@@ -27,14 +27,22 @@ Every tool call the agent makes from its container depends on it, and EMB-459 an
 
 ## Done when
 
-- [ ] With a temp root holding the mount files, the client reads Core's address, the agent token and the fingerprint copy from them, and a fixture `/proc/version` saying "microsoft" changes nothing.
-- [ ] A flash against a fake Core arrives as multipart.
-- [ ] A `person-token` file beside the agent token is never opened, and a person-scoped client errors.
-- [ ] Outside container mode, every existing test passes unchanged.
-- [ ] `embarch-api/decisions/client-crate.md` and `interfaces/config.md` describe container mode.
-- [ ] A hardware-verification debt is left here for the first container session.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+- [x] With a temp root holding the mount files, the client reads Core's address, the agent token and the fingerprint copy from them, and a fixture `/proc/version` saying "microsoft" changes nothing.
+- [x] A flash against a fake Core arrives as multipart.
+- [x] A `person-token` file beside the agent token is never opened, and a person-scoped client errors.
+- [x] Outside container mode, every existing test passes unchanged.
+- [x] `embarch-api/decisions/client-crate.md` and `interfaces/config.md` describe container mode.
+- [x] A hardware-verification debt is left here for the first container session.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
 
 ## Dispatch note
 
 No `embarch-api` file is in size reserve. Decisions over or near their limit, if you edit one: `lease#90` -504 B, `test-plans#134` -231 B, `ledger#98` 15 B, `bench-exchange#89` 122 B, `verify-test-run#146` 158 B, `failure-reporting#67` 192 B left. If your work pushes a file into reserve, file `tasks/api/<NNN>-compact-api.md` in the same commit.
+
+## Hardware-verification debt
+
+For the first container session: in a started agent container (`embarch agent up`), run `embarch-api status` and expect `container: <name>`, token mode `matched` against the service Core; run a `flash` of a real image to a bench board and confirm Core received multipart bytes; run `embarch-api person ...` and confirm it refuses with "the person's token is never in the agent's container". Unverified on a real container: the `core-addr` format (taken as a bare host, with the port from `container.toml` `core_port`), and that the Core in the WSL-host topology answers on that address.
+
+## Notes
+
+`embarch-core-client` gained a `toml` dependency (the manifest of a consumer such as `embarch-ui` resolves it from the shared registry; its lockfile may need `cargo update -p embarch-core-client` on its next build). No change was needed in `embarch-topology`.

@@ -1,0 +1,1 @@
+| `embarch-api` in the agent's container — finds Core, the agent token and the fingerprint copy from the container's mounts, sends firmware as bytes, refuses a person scope | Built; mock Core only | unit | 153 |

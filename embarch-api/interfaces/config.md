@@ -30,6 +30,8 @@ In order: **`--config <path>`**, then **`EMBARCH_API_CONFIG`**, then **a cwd-upw
 | `serial_timeout_secs` | integer | no | 15 | |
 | `bootload_timeout_secs` | integer | no | 300 | `bootload` alone: two re-enumerations and a default-buffer upload outlast a flash ([../decisions](../decisions/bootload.md) 80) |
 
+**Container mode** (inside the agent's container, found by `/etc/embarch-agent/container.toml`, [../decisions](../decisions/container-mode.md) 153): `base_url`, `host` and `port` are not used to find Core. The address is `/etc/embarch-agent/start/core-addr` with `core_port` from `container.toml` (`port` if absent), the agent token `/run/embarch/token`, the fingerprint copy `/etc/embarch-agent/core-fingerprint`, the development token `/run/embarch/dev-token` when mounted. A person-scoped client errors. `status` prints the container's `name`.
+
 ## `[[projects]]` — zero or more
 
 | Field | Type | Req | Default | Notes |
