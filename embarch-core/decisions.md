@@ -49,7 +49,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [An instrument's metrology and calibration on its measurements](decisions/instrument-metrology.md) | 140 | 2.9 KB |
 | [The run log, retention before publish, and the discard](decisions/run-log.md) | 111, 112, 165 | 7.1 KB |
 | [Measurements at a study's end](decisions/measurements.md) | 113, 114, 115, 121 | 7.3 KB |
-| [Core's side of publish](decisions/publish.md) | 116, 117, 118, 119, 120 | 8.3 KB |
+| [Core's side of publish](decisions/publish.md) | 116, 117, 118, 119, 120, 170 | 8.3 KB |
 | [The call log](decisions/call-log.md) | 122, 156 | 7.9 KB |
 | [The call log fails closed](decisions/call-log-fail-closed.md) | 158 | 3.8 KB |
 | [The call log's quota](decisions/call-log-quota.md) | 161 | 2.9 KB |

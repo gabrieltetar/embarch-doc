@@ -1,6 +1,6 @@
 # 211 — Publish labels a person's acts by Core's mode and the container statement
 
-**State:** claimed by agent/core/211-publish-labels-the-container-attestation, 2026-12-03 14:29 — pair with api/244, landed together
+**State:** done — attestation takes the record statement and the log; decision 170; unit-tested
 **Source:** Linear EMB-454; `embarch-core` decisions/publish.md (the attestation paragraph and its `[Assumed]` line); `notes/hil/06-report-and-publish.md`, "The audit appendix"; `embarch-core/interfaces/signing.md`'s `observed.statement` and `observed.changed_during_run`.
 **Issue:** EMB-454
 **Scope:** core
@@ -37,7 +37,11 @@ When this is done, `report-data.json`'s attestation is built by the rule below, 
 
 ## Done when
 
-- [ ] `attestation` takes Core's mode, the record's statement and the person's acts; one test per label and per "not protected" reason (a development Core, no container stated, changed during the run, changed before the publish).
-- [ ] A record with no `observed.statement` key gets no `attestation.statement` and today's label; a record with no `observed.release` keeps the milestone-1 shape; both tested.
-- [ ] A new decision in `decisions/publish.md` records the rule; `interfaces/publish.md`'s attestation shape lists `statement` and the third label.
-- [ ] Gate green (`../../embarch-fleet/gate.md`, the native Windows build recorded as a debt), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] `attestation` takes Core's mode, the record's statement and the person's acts; one test per label and per "not protected" reason (a development Core, no container stated, changed during the run, changed before the publish).
+- [x] A record with no `observed.statement` key gets no `attestation.statement` and today's label; a record with no `observed.release` keeps the milestone-1 shape; both tested.
+- [x] A new decision in `decisions/publish.md` records the rule; `interfaces/publish.md`'s attestation shape lists `statement` and the third label.
+- [x] Gate green (`../../embarch-fleet/gate.md`, the native Windows build recorded as a debt), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Hardware-verification debt
+
+None for hardware. Native Windows build of `embarch-core` not run (hidapi `build.rs` on Linux; worktree symlinks on Windows). A real service Core's publish after a statement entry is not run; the unit tests cover the rule.
