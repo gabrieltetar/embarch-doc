@@ -7,6 +7,9 @@
 ### Changed
 - Outpost open.md compacted out of reserve (3,800 B); every open question kept.
 - Outpost CI runs the build-ID cmake test too; run-all.sh runs it before the WEST guard; README covers build_id_compose and overflow_block.
+
+### Decided
+- embarch-outpost decision 22 and suite decision 2 name all the host-only test legs CI runs, including the build-ID cmake leg ([decisions](../embarch-outpost/decisions/testing.md)).
 ## 2026-11
 
 ### Changed
