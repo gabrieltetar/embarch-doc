@@ -1,6 +1,6 @@
 # 143 — The Topology tab's Signals form takes a direct signal's baud
 
-**State:** claimed by agent/ui/143-signals-form-takes-a-direct-signals-baud, 2026-12-03 12:06
+**State:** done — Signals form takes a direct signal baud; Rust test and drive_topology.py check added
 **Source:** Linear EMB-396; `suite/studies-guide.md` §4 step 1 ("the form has no `baud` field yet"); `embarch-topology` decision 37.
 **Issue:** EMB-396
 **Scope:** ui
@@ -25,7 +25,7 @@ The tab is the one human surface for declaring a wire (`embarch-ui` decision 10)
 
 ## Done when
 
-- [ ] A test shows a direct signal declared through `POST /api/signals` with a `baud` reaches the stub Core's declare with that `baud`, and one declared without it sends none.
-- [ ] The form's `baud` field appears only for a direct route, and the signal list shows a stored `baud`.
-- [ ] `embarch-ui`'s spec or decisions say the form takes a direct signal's `baud`.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for `suite/studies-guide.md`.
+- [x] A test shows a direct signal declared through `POST /api/signals` with a `baud` reaches the stub Core's declare with that `baud`, and one declared without it sends none.
+- [x] The form's `baud` field appears only for a direct route, and the signal list shows a stored `baud`.
+- [x] `embarch-ui`'s spec or decisions say the form takes a direct signal's `baud`.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for `suite/studies-guide.md`.
