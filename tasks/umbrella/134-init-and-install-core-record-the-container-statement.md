@@ -1,6 +1,6 @@
 # 134 — init and install-core record the container statement; doctor and core stop read it
 
-**State:** claimed by agent/umbrella/134-init-and-install-core-record-the-container-statement, 2026-12-03 13:25
+**State:** done — init offer, install-core step 8, doctor check 20 and down gated on the statement; host-side only, debt in open.md
 **Source:** Linear EMB-450; `embarch-umbrella` decision 72 (`decisions/install-core-platforms.md`); `notes/hil/12-prevention.md` ("The root of trust", and the boundary's last rule).
 **Issue:** EMB-450
 **Scope:** umbrella
@@ -34,9 +34,15 @@ The container topology's first run for record needs the statement and the grant 
 
 ## Done when
 
-- [ ] Against a fake Core and a stub `embarch-api`, `init --container` runs the statement command on yes and nothing on no.
-- [ ] The generated `install-core` script records the statement only with `--agent-in-container`.
-- [ ] `doctor` warns on a grant with no statement, with the fix line, and passes the other three cases.
-- [ ] `core stop` takes the unelevated path only with a container stated.
-- [ ] A hardware-verification debt is written for the owner's first container-topology run: the offer, the statement in Core, `doctor`'s check and `core stop` unelevated on a real install.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a fake Core and a stub `embarch-api`, `init --container` runs the statement command on yes and nothing on no.
+- [x] The generated `install-core` script records the statement only with `--agent-in-container`.
+- [x] `doctor` warns on a grant with no statement, with the fix line, and passes the other three cases.
+- [x] `core stop` takes the unelevated path only with a container stated.
+- [x] A hardware-verification debt is written for the owner's first container-topology run: the offer, the statement in Core, `doctor`'s check and `core stop` unelevated on a real install.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Notes
+
+- `embarch core stop` is `embarch down`. Not under root, with no container stated, it prints the elevated line and exits 1 without trying; on Windows it cannot tell elevation and keeps trying. Decision 75, `decisions/container-statement.md`.
+- The install-core step 8 pipes `yes` to `embarch-api person statement --container yes` as root and only notes a refusal. Whether root finds the person token is assumed; the debt in `open.md` covers it.
+- `open.md` stays in reserve (4,627 of 5,120 B): every hardware-debt clause was kept word for word, so no compaction happened and `tasks/umbrella/127` stays parked with In flux: yes.

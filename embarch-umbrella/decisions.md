@@ -18,7 +18,7 @@ Decision numbers are permanent and address this sub-project, not a file. Cite th
 | [decisions/projects.md](decisions/projects.md) | 13, 17, 41, 65 | What `init` derives from a firmware repo, and what it refuses to guess; the registry of repos and the agent's container folders |
 | [decisions/prune-policy.md](decisions/prune-policy.md) | 26 | `doctor` measures `study_results/` and build directories and deletes nothing; what a `--prune` needs first |
 | [decisions/serial-port.md](decisions/serial-port.md) | 55 | Why `init` never writes `serial_port`, unlike board and chip |
-| [decisions/doctor.md](decisions/doctor.md) | 18, 31, 53 | The check chain, and the states it refuses to conflate |
+| [decisions/doctor.md](decisions/doctor.md) | 18, 31, 53 | The check chain, and the states it refuses to conflate; check 20 is [decision 75](decisions/container-statement.md) |
 | [decisions/locate-api.md](decisions/locate-api.md) | 42 | How `locate_api` finds `embarch-api` — the agent CLI's registration and `setup`'s install directory, not just `PATH` |
 | [decisions/bind.md](decisions/bind.md) | 22 | Check 17: whether Core is listening where this topology can reach it |
 | [decisions/sticky-host.md](decisions/sticky-host.md) | 48, 51 | What a saved `--host` attests to, and now, whether `apply_plan` clears it |
@@ -37,5 +37,6 @@ Decision numbers are permanent and address this sub-project, not a file. Cite th
 | [decisions/agent-container.md](decisions/agent-container.md) | 62, 63, 64 | The agent's container rendered by pure functions: each mount's mode, the hardening, the forbidden-input scan; the firewall script, its allowlist and Core's address; the image and its west mounts |
 | [decisions/agent-clone.md](decisions/agent-clone.md) | 66 | The agent half of the entrypoint: the clone, its one remote, the west config, the `embarch/` link and seed, the skill and the MCP registration, on first start |
 | [decisions/agent-runtime.md](decisions/agent-runtime.md) | 67 | `embarch agent up`, `down`, `status` and `shell` over one Docker/Podman adapter, running the vector `init` recorded and checking the definition, fingerprint and firewall |
+| [decisions/container-statement.md](decisions/container-statement.md) | 75 | `init --container` offers, and `install-core --agent-in-container` records, the person's container statement; `doctor` check 20 compares it with the grant and `down` takes the unelevated stop only with it |
 
 **Decisions 27 and 29 are one decision under two numbers** — an insertion renumbered it. See [release.md](decisions/release.md).

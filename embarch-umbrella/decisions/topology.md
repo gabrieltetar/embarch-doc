@@ -20,6 +20,8 @@ An ordered candidate list, each tried with a short-timeout status call: loopback
 
 ### 7 — Starting Core across the WSL2⟷Windows boundary is supported, because it is the same physical machine
 
+Stopping Core needs no elevation only where the person has stated that every agent runs in a container, and a stop without it elevates ([decision 75](container-statement.md)).
+
 WSL2 can invoke a Windows binary directly, so `up` from the WSL2 side is mechanically possible. **Controlling a *system* service needs elevation, and not only on Windows** — a systemd system unit wants root or a polkit prompt too, confirmed on Linux where an unprivileged start fails with "Interactive authentication required". This decision originally treated elevation as a Windows-only tax.
 
 **Reversed on the never-self-elevate half.** It originally had umbrella and Core never self-elevate anywhere — print the exact command, exit nonzero, let a human paste it into a shell they open themselves — reasoned as acceptable *because* Core autostarts, making elevation rare. **That reasoning covered first-time install but not updating an already-installed Core's binary**, which has no reason to be rare once the suite is under active development, and which had **no supported path at all** beyond manual service-stop/copy/start surgery in a hand-opened elevated shell. Self-elevation now happens **in `embarch-core` itself, not as a second copy of the logic here**, since umbrella already reaches every privileged operation by shelling out to that CLI. The one case it does not cover — no GUI and no TTY — falls back to this decision's original behaviour, since **there is no one there to click through a prompt anyway.**

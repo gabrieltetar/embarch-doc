@@ -43,3 +43,5 @@ Decision 18 gated the scan on `class == Local`, reasoning "Core must be enumerat
 **The fix folds in the evidence `core_belongs_to`'s callers already have and it does not: the located binary's own `windows_exe_from_wsl2` flag.** `usb_scan_for` now scans when `winner_class == Local` **and** (not under WSL2, **or** a located `embarch-core` is a native Linux binary rather than a Windows exe reached through interop). No located binary at all reduces to the same "assume the Windows host" call `core_belongs_to` already makes, for the same reason: a guest-local Core that `setup` installed would already be on `PATH`.
 
 **Unexercised, like the rest of this check's fail branch** ([open.md](../open.md)) — there is no mirrored-networking bench. Tested only against synthetic `Located` values.
+
+**Check 20** (the install's grant against Core's container statement) is [decision 75](container-statement.md).

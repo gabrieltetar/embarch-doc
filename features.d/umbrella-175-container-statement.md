@@ -1,0 +1,1 @@
+| `init --container` and `install-core --agent-in-container` record the engineer's container statement in Core; `doctor` check 20 compares it with the grant and `down` stops unelevated only with it — **tested against a stub `embarch-api`; never run against a real Core** | Built | no | 75 |
