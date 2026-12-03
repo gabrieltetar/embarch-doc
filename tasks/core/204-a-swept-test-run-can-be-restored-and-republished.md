@@ -1,6 +1,6 @@
 # 204 — a published Test run the sweep took can be restored and republished
 
-**State:** open
+**State:** claimed by agent/core/204-a-swept-test-run-can-be-restored-and-republished, 2026-12-03 03:37
 **Source:** Linear EMB-634; decisions 120 (`embarch-core/decisions/publish.md`) and 149 (`decisions/test-run-publish.md`); `embarch-core/open.md` ("Publish, not yet complete").
 **Issue:** EMB-634
 **Scope:** core
