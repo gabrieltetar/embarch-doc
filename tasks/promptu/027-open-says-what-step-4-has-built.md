@@ -1,6 +1,6 @@
 # 027 — `open.md` says what step 4 has built
 
-**State:** open
+**State:** claimed by agent/promptu/027-open-says-what-step-4-has-built, 2026-12-03 15:13
 **Source:** `embarch-promptu/open.md` — "**The weekly sheet without the Desk** (decision 30) is decided, not built: build step 4."; `embarch-promptu/decisions/learning.md` decision 30 — "`week mark` and `week apply` built (EMB-279, 2026-11-23) … a plugin skill, typed `/embarch-promptu:review` … built, promptu/023".
 **Scope:** promptu
 **Hardware:** none
