@@ -26,7 +26,7 @@ The data (`kind: "test_run"`, deterministic, no clock) is read from the prepared
 
 **Not done:** the route that serves a revision's files is 150.
 
-**Measured:** unit tests over the real routes cover the above. **Not run:** a real Test run's publish, a third-party DSSE verifier, the native Windows build.
+**Measured:** unit tests over the real routes cover the above, and the manifest verifies under a DSSE v1 check. **Not run:** a real Test run's publish, a third-party DSSE verifier, the native Windows build.
 
 ### 150 — `GET /test-runs/{id}/publish/{revision}/files/{name}` is 116's file route over a Test run's files
 
