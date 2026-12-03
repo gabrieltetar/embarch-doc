@@ -1,6 +1,6 @@
 # 243 — One flash-dev-bench call flashes every image of a sysbuild build
 
-**State:** open
+**State:** claimed by agent/api/243-flash-dev-bench-flashes-each-sysbuild-image, 2026-12-03 13:47
 **Source:** Linear EMB-562; `embarch-api` decisions 81 (`decisions/bootload.md`) and 160 (`decisions/dev-bench.md`).
 **Issue:** EMB-562
 **Scope:** api
