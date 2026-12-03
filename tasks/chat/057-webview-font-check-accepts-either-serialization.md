@@ -1,6 +1,6 @@
 # 057 — The webview font check passes whichever way the browser serializes the family name
 
-**State:** open
+**State:** claimed by agent/chat/057-webview-font-check-accepts-either-serialization, 2026-12-03 02:46
 **Source:** Linear EMB-658; found gating `chat/055` on its merge result.
 **Issue:** EMB-658
 **Scope:** chat
