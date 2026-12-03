@@ -1,6 +1,6 @@
 # 067 — `suite/user-guide.md` and `suite/studies-guide.md` are in reserve
 
-**State:** open
+**State:** claimed by agent/suite/067-compact-suite-guides, 2026-12-03 15:46 — run by the leg itself; window closed 15:42, no reply in ts 1796335974.772949
 **Source:** `doc/105` (EMB-560) added the WinUSB-before-enroll step to both guides, after `doc/104` (EMB-569) rewrote the studies guide's §5: the user guide went from 23,022 to 24,223 B and the studies guide from 22,516 to 23,269 B, both in reserve (cap 25,600 B).
 **Scope:** suite
 **Hardware:** none
