@@ -1,6 +1,6 @@
 # 241 — compact `embarch-api/interfaces/studies.md`
 
-**State:** open
+**State:** claimed by agent/api/241-compact-api, 2026-12-03 14:57
 **Scope:** api
 **Hardware:** none
 **Owner:** no
