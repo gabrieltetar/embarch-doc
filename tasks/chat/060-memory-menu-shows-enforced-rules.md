@@ -1,8 +1,6 @@
 # 060 — The Memory menu shows the rules a hook enforces
 
-**State:** blocked — needs `promptu memory --json`'s `hooks` scope and `enforced_by` field, which `promptu/026` adds
-
-**Unparks when:** promptu/026 lands
+**State:** open — `promptu/026` landed the `hooks` scope and `enforced_by` (`embarch-promptu` decision 48, code `0dd044b`)
 **Source:** Linear EMB-602; `embarch-chat` decision 98 (`decisions/promptu.md`).
 **Issue:** EMB-602
 **Scope:** chat
@@ -22,6 +20,7 @@ The owner wants to see which of his rules are enforced and which rely on the age
 ## Dispatch note
 
 - No comments in code, doc comments included (the owner's rule since 2026-12-01).
+- Since `promptu/026` landed, the menu already draws the new scope as an empty "Hooks" row: `webview/chat/rail.tsx`'s `memoryTree` maps every scope, and the rules sit in the top-level `hooks` list, not in `entries`. `chatHost.ts` adds each scope's `files` to the set the menu may open. The shape is `embarch-promptu` decision 48 and `interfaces.md` §5 (the rules folder is promptu's `hook_rules_dir` config key).
 - `embarch-chat` decisions near their size limit: `launcher` 123 (36 B left), `promptu` 96 (204 B). Decision 98 shares `decisions/promptu.md` with 96: amend 98 by a pointer from a new decision if the file has no room.
 
 ## Done when

@@ -2,6 +2,10 @@
 
 **Status:** active, 2026-11-09. Assembled from `changelog.d/` fragments by `scripts/build_changelog.py`; newest window first. Capped at 20 KB: over that, whole windows roll off the end, oldest first — never the newest, so a single over-cap window stays and says so — into [archive/](archive/).
 
+## 2026-12
+
+### Added
+- promptu memory lists the enabled hook rules (a `hooks` scope) and an entry's `enforced_by` rule file; the rules folder is `hook_rules_dir` in the config (embarch-promptu decision 48).
 ## 2026-11
 
 ### Added
