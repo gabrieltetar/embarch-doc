@@ -12,6 +12,7 @@
 - Core keeps the person's statement of where the agent runs: GET /statement, person-only card and PUT, in the run log and /status (decision 165).
 
 ### Changed
+- Compacted core interfaces/hardware.md: the /status row keeps the field set and test pointer, field rationale left to decisions 13, 67, 68, 93, 129, 162, 165.
 - Core asserts at compile time that its exchange write cap equals topology's safe-off line cap; changing either alone fails the build.
 
 ### Fixed
