@@ -1,6 +1,6 @@
 # 212 — compact `embarch-core/decisions/publish.md`
 
-**State:** claimed by agent/core/212-compact-core, 2026-12-03 15:13
+**State:** done — publish.md compacted out of reserve
 **Scope:** core
 **Hardware:** none
 **Owner:** no
