@@ -1,6 +1,6 @@
 # 054 — A host test drives the dev bench's log backend through `log_panic()`
 
-**State:** open
+**State:** claimed by agent/dev-bench/054-log-backend-test-drives-log-panic, 2026-12-03 12:31
 **Source:** Linear EMB-607; `embarch-dev-bench/open.md` ("Never exercised": the fatal-error path is designed and untested).
 **Issue:** EMB-607
 **Scope:** dev-bench
