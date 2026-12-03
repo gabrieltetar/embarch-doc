@@ -1,6 +1,6 @@
 # 106 — The HIL guide's container sentence reads without a link an adopter cannot follow
 
-**State:** claimed by agent/doc/106-hil-guide-container-sentence-reads-without-a-link, 2026-12-03 15:39
+**State:** done — status.d fragment carries the linkless replacement sentence for suite/hil-guide.md, applied at the fold; api/247 owes the copy
 **Source:** `api/246` (2026-12-03), from its worker and its reviewer: `doc/103` gave `suite/hil-guide.md` its only markdown link, to `suite/agent-guide.md` §1.2 by a relative path, and `embarch-api` decision 108 ships the guide in the binary as a byte-identical copy, so `embarch-api guide hil` prints a relative link an adopter's agent, which has no `embarch-doc`, cannot open.
 **Scope:** doc
 **Hardware:** none
@@ -18,5 +18,5 @@ A dead link in the one text the binary prints to an adopter's agent is the first
 
 ## Done when
 
-- [ ] The sentence holds no link and says the same thing; `suite/hil-guide.md` has no relative link left.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] The sentence holds no link and says the same thing (status.d/doc-hil-guide-container-sentence.md, applied to suite/hil-guide.md at the fold); `suite/hil-guide.md` has no relative link left.
+- [x] Gate green; `changelog.d/` fragment dropped.
