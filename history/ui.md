@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Changed
+- A struct tap's chart values reach the Live Study feed as one row per second of the tap's clock, like analog sample blocks; every value still plots.
 - The no-polling invariant now states what the page scripts do: debounces allowed, the desk sign-in poll named as a known gap (EMB-644).
 - embarch-ui spec: the no-polling invariant now says no timer fetches, and names the prompt countdown as the one interval.
 
