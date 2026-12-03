@@ -1,6 +1,6 @@
 # 242 — Switching the dev bench's board builds without a hand step
 
-**State:** open
+**State:** claimed by agent/api/242-dev-bench-builds-a-folder-per-board, 2026-12-03 13:25
 **Source:** Linear EMB-561; `embarch-api` decision 32 (`decisions/dev-bench.md`); `embarch-api/interfaces/dev-bench-config.md`.
 **Issue:** EMB-561
 **Scope:** api
