@@ -1,6 +1,6 @@
 # embarch-promptu: spec
 
-**Status:** active, 2026-11-24. Build step 1 (memory) is installed in warn mode; steps 2 and 3 are on `main`, not installed; **step 5 (the chat's 💡 linker kinds) is under way**: its contract is §15 (EMB-403), its choices forks L1–L22, nothing built yet; **step 4 is under way**: `week pack`, `status`, `show`, `desk`, `draft`, `mark`, `apply`, `run` and `timer` are built (EMB-273–279), and the sheet carries decision 15's five numbers with a control and the feel line (EMB-278); the terminal review skill is promptu/023. The step-by-step status, with every EMB reference: [spec/status.md](spec/status.md).
+**Status:** active, 2026-11-24. Build step 1 (memory) is installed in warn mode; steps 2 and 3 are installed at 0.3.0 in both of the owner's Claude Code logins since 2026-10-30 [measured 2026-12-03], and step 4's review skill (0.4.0, promptu/023) is not; **step 5 (the chat's 💡 linker kinds) is under way**: its contract is §15 (EMB-403), its choices forks L1–L22, nothing built yet; **step 4 is under way**: `week pack`, `status`, `show`, `desk`, `draft`, `mark`, `apply`, `run` and `timer` are built (EMB-273–279), and the sheet carries decision 15's five numbers with a control and the feel line (EMB-278); the terminal review skill is promptu/023. The step-by-step status, with every EMB reference: [spec/status.md](spec/status.md).
 
 What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.md). Reference: [interfaces.md](interfaces.md), and the repo's own [docs/contract.md](../../embarch-promptu/docs/contract.md), the interface every build step shares.
 
@@ -16,11 +16,11 @@ What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.
 - **`promptu memory check [<path>...]`**: the same checks on files as they stand.
 - **`promptu calls`** and **`promptu prior`**: a recorded session's tool calls by class, and what a prompt's earlier runs asked. [spec/read-commands.md](spec/read-commands.md).
 - **`promptu week status`, `show`, `run`, `timer` and `desk`** (EMB-275, 277): read-only views of the week folder, no model, no network. **`week pack`'s session events** (EMB-274). [spec/read-commands.md](spec/read-commands.md).
-- **The plugin** `embarch-promptu` 0.1.0, the two hooks, installed from the `embarch` marketplace (decision 20).
+- **The plugin** `embarch-promptu` 0.3.0 (the two hooks, `/promptu`, the forks), installed from the `embarch` marketplace in both of the owner's Claude Code logins since 2026-10-30 [measured 2026-12-03]; the repo is at 0.4.0 (the review skill), not installed (decision 20).
 
-## 2b. Build steps 2 and 3, not installed
+## 2b. Build steps 2 and 3, installed at 0.3.0
 
-Step 2 (the terminal pass, `/promptu`; committed) and step 3 (the CLI, `embarch-chat`'s rail and `embarch-desk`'s Start work; built): [spec/build-steps.md](spec/build-steps.md).
+Step 2 (the terminal pass, `/promptu`) and step 3 (the CLI, `embarch-chat`'s rail and `embarch-desk`'s Start work), both installed at 0.3.0 since 2026-10-30 [measured 2026-12-03]: [spec/build-steps.md](spec/build-steps.md).
 
 ## 3. Invariants
 
