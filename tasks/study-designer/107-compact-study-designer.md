@@ -1,6 +1,6 @@
 # 107 — compact `embarch-study-designer/spec.md`
 
-**State:** claimed by agent/study-designer/107-compact-study-designer, 2026-12-03 15:55
+**State:** done — spec.md 9,050 to 8,729 B, out of reserve
 **Scope:** study-designer
 **Hardware:** none
 **Owner:** no
@@ -17,5 +17,5 @@
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can `spec.md` alone say what the shared crate holds today?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can `spec.md` alone say what the shared crate holds today?

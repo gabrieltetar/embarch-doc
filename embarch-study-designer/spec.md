@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-09-02.
 
-What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.md). Types: [interfaces/types.md](interfaces/types.md) · [interfaces/decoders.md](interfaces/decoders.md) · [interfaces/eap.md](interfaces/eap.md). The HIL reducers (built, feature `reducers`; [hil-reducers.md](interfaces/hil-reducers.md)). The HIL verdict rules (built, feature `verdicts`; [hil-verdicts.md](interfaces/hil-verdicts.md)). An image's load segments and identity, and `bench-firmware.json`'s shape (built, feature `hil-image`, `image_segments`; [hil-image.md](interfaces/hil-image.md)). A study's measurement declarations (built, always compiled; [hil-declarations.md](interfaces/hil-declarations.md)). The HIL test, suite and plan (built, `hil-test`; [hil-tests.md](interfaces/hil-tests.md)). The HIL file shapes (design, except the reducers' and verdicts' halves; [hil-shapes.md](interfaces/hil-shapes.md) is the index, with [hil-run.md](interfaces/hil-run.md) and [hil-pdf.md](interfaces/hil-pdf.md)). The PDF text extractor, number grammar and `plot_ticks` (built, feature `pdf-text`; [hil-pdf.md](interfaces/hil-pdf.md)). Analog capture: the `AnalogInput` source, framed blocks and the session (built, always compiled; [analog.md](interfaces/analog.md)). What a study carries and which seal covers it: [spec/carriage.md](spec/carriage.md).
+What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.md). Types: [interfaces/types.md](interfaces/types.md) · [interfaces/decoders.md](interfaces/decoders.md) · [interfaces/eap.md](interfaces/eap.md). The HIL reducers (built, feature `reducers`; [hil-reducers.md](interfaces/hil-reducers.md)). The HIL verdict rules (built, feature `verdicts`; [hil-verdicts.md](interfaces/hil-verdicts.md)). An image's load segments and identity, and `bench-firmware.json`'s shape (built, feature `hil-image`, `image_segments`; [hil-image.md](interfaces/hil-image.md)). A study's measurement declarations (built, always compiled; [hil-declarations.md](interfaces/hil-declarations.md)). The HIL test, suite and plan (built, `hil-test`; [hil-tests.md](interfaces/hil-tests.md)). The remaining HIL file shapes (design; index [hil-shapes.md](interfaces/hil-shapes.md), with [hil-run.md](interfaces/hil-run.md) and [hil-pdf.md](interfaces/hil-pdf.md)). The PDF text extractor, number grammar and `plot_ticks` (built, `pdf-text`; [hil-pdf.md](interfaces/hil-pdf.md)). Analog capture: the `AnalogInput` source, framed blocks and the session (built, always compiled; [analog.md](interfaces/analog.md)). What a study carries and which seal covers it: [spec/carriage.md](spec/carriage.md).
 
 ## 1. What it is
 
@@ -29,7 +29,7 @@ Three consumers in two languages: two Cargo dependents, and dev-bench, which lin
 - **A capacity limit refuses; it never truncates.** Every bound is disclosed, and exceeding one is a named error **naming the bound actually exceeded** — not a neighbouring bound reused because its error already existed.
 - **Loss is reported.** A stream that dropped records says so on close; a row that cannot fit is dropped and logged rather than truncated into a plausible-wrong value.
 - **Numbers are exact or absent.** Integers render as integers; a trailing partial element is dropped rather than zero-padded; addition saturates rather than wrapping. **A plausible wrong number is the failure this crate keeps refusing to produce.**
-- **The wire enum is append-only.** Variants are never reordered or removed, which is what makes postcard's discriminant give forward compatibility for free. The one discriminant reuse was safe only because no firmware carrying the old shapes had ever been flashed.
+- **The wire enum is append-only.** Variants are never reordered or removed, which is what makes postcard's discriminant give forward compatibility for free.
 - **Symmetric human and agent access.** Every capability reaches both an MCP tool and a CLI subcommand, converging on the same modules.
 
 ## 3. Feature and target split
@@ -45,8 +45,6 @@ Three consumers in two languages: two Cargo dependents, and dev-bench, which lin
 **Every cell above is built on every push** by `.github/workflows/test.yml` — the two narrow cells with `cargo build`, not `cargo test`, which resolver v2 contaminates with the dev-dependency's `serde/std` ([decisions/ci.md](decisions/ci.md) decision 64).
 
 **The custom-action registry** (`ActionRegistry`/`StructRegistry`, `std`-only, behind `study-ui`) reads and writes `<firmware_repo_root>/embarch/study-actions.toml` — engineer-authored names and literal byte choices for a DUT's custom GATT actions, never linked into dev-bench or the plain Cargo-dependency use of `embarch-core`/`embarch-api`. Format, `validate`'s refusals, and why: [decisions/registry.md](decisions/registry.md).
-
-**No `extern "C"` surface:** the FFI staticlib and its `ffi` feature were retired on 2026-11-10 (decisions 7, 23), since its only live call was the schema version.
 
 ## 4. Result storage
 
