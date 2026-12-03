@@ -20,8 +20,18 @@ Why `init` and `install-core` record the engineer's statement that every LLM age
 
 **Reversal:** the owner strikes any of the four, or Core's statement moves out of `person statement`.
 
-### 76 — Check 20's fix is the statement, not a second install; no command removes the grant yet (EMB-667)
+### 76 — Check 20's fix is the statement, not a second install; `revoke-grant` removes the grant (EMB-667, EMB-668)
 
-Decision 72 keeps the grant across an install with or without the flag, and the record's `agent_in_container` is sticky, so the fix decision 75 first named (re-run `install-core` without the flag) left the same warning on the next `doctor`. The warning's fix is now `embarch-api person statement --container yes` from the person's own terminal, said to be for when every agent session runs in a container: that is the one step that makes check 20 pass (grant and container: `agree`). Where an agent does not run in one, **no command removes the grant** (a polkit rule or a service ACE, plus the sticky record), and the fix line says so rather than naming a step that does not work. A removal path (`install-core` revoking the grant and clearing the record on both platforms, elevated) is not built: it cannot be tested without a real Core and elevation, and is filed as an issue. Tested: the fix text names the statement command and not `install-core`.
+Decision 72 keeps the grant across an install with or without the flag, and the record's `agent_in_container` is sticky, so the fix decision 75 first named (re-run `install-core` without the flag) left the same warning on the next `doctor`. The warning's fix is now `embarch-api person statement --container yes` from the person's own terminal, said to be for when every agent session runs in a container: that is the one step that makes check 20 pass (grant and container: `agree`). Where an agent does not run in one, the fix line names [decision 77](#77)'s `revoke-grant` (it first said no command removed the grant). Tested: the fix text names the statement command, `revoke-grant`, and not `install-core`.
 
-**Reversal:** `install-core` gains a revoke path; the fix line then names it for the no-container case.
+**Reversal:** none; the removal path it waited for is decision 77.
+
+### 77 — `embarch revoke-grant` removes the grant and clears the record, elevated; it amends 72's "the grant is sticky" (EMB-668)
+
+[Decision 72](install-core-platforms.md) kept the grant, and the record's `agent_in_container`, across every install because nothing removed them. This is the removal: a sibling subcommand `embarch revoke-grant [--dry-run] [--data-dir DIR]`, not a flag on `install-core`, since it needs no release, no verification and no staging. **Linux:** a root `sh` script deletes `/etc/polkit-1/rules.d/50-embarch-core.rules`, the one file the install wrote, and checks it is gone; run as root from the person's login. **Windows:** an elevated PowerShell script reads the service descriptor, removes the one `(A;;RPWPLC;;;<engineer SID>)` ACE and prints `REVOKE-BEFORE` and `REVOKE-AFTER`; the command fails unless the pure `remove_start_stop_ace` of the first gives the second, as step 7 does. Neither touches the service, the store or the tokens.
+
+**The record is cleared only after the script succeeded**: `agent_in_container` false and its date removed, the rest of `installed-release.json` kept. A revoke with no grant, or no record, succeeds and changes nothing. Check 20 then reads no grant: `agree` with no container stated, `stated-no-grant` with one. Core's own statement is not touched; it is the person's, through `embarch-api person statement`. A later `install-core --agent-in-container` grants again. [Decision 76](#76)'s fix line names this command.
+
+**Measured vs assumed:** host side only: both scripts as text, `sh -n`, the Linux script run against a stand-in file, the descriptor edit against its pure twin, the record clear and check 20's judgement. Nothing ran elevated or on a real service. Assumed: polkit rereads `rules.d` without a restart, and the engineer's SID in `whoami` is the one the install granted. Debt: [open.md](../open.md).
+
+**Reversal:** the owner strikes the subcommand, or the grant moves out of polkit and the service ACL.

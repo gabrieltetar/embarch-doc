@@ -1,0 +1,1 @@
+| `embarch revoke-grant` — removes the `--agent-in-container` grant (polkit rule, service ACE) and clears its record, elevated — **scripts and record clear tested host-side; never run elevated** | Built | no | 77 |

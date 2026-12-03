@@ -1,6 +1,6 @@
 # 136 — `install-core` can revoke the start-and-stop grant it installed
 
-**State:** claimed by agent/umbrella/136-install-core-revokes-the-start-and-stop-grant, 2026-12-03 14:29
+**State:** done — revoke-grant built host-side; decision 77; elevated runs are debt
 **Source:** Linear EMB-668; `embarch-umbrella` decisions 72 (`decisions/install-core-platforms.md`), 75 and 76 (`decisions/container-statement.md`).
 **Issue:** EMB-668
 **Scope:** umbrella
@@ -26,8 +26,16 @@ Filed by the worker of `umbrella/135`, which judged the removal too large to fol
 
 ## Done when
 
-- [ ] An elevated revoke removes the grant on Linux and on Windows and clears the `agent_in_container` record, with host-side tests of each platform's generated script and a test that, after the record is cleared, check 20 judges `agree`.
-- [ ] Check 20's fix line names the revoke for a person whose agents do not all run in a container, with a test that the fix text names it.
-- [ ] A new decision records the revoke and amends 72 and 76 by pointer; `interfaces/doctor-chain.md` row 20 matches.
-- [ ] The elevated run on each platform is recorded as a hardware-verification debt here and in `open.md`.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] An elevated revoke removes the grant on Linux and on Windows and clears the `agent_in_container` record, with host-side tests of each platform's generated script and a test that, after the record is cleared, check 20 judges `agree`.
+- [x] Check 20's fix line names the revoke for a person whose agents do not all run in a container, with a test that the fix text names it.
+- [x] A new decision records the revoke and amends 72 and 76 by pointer; `interfaces/doctor-chain.md` row 20 matches.
+- [x] The elevated run on each platform is recorded as a hardware-verification debt here and in `open.md`.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Result
+
+`embarch revoke-grant [--dry-run] [--data-dir DIR]` (`src/revoke_grant.rs`), decision 77 in `decisions/container-statement.md`, amending 72 by pointer and 76's fix wording. Linux: root script deletes the polkit rule file. Windows: elevated script removes the one `(A;;RPWPLC;;;SID)` ACE, checked against the pure `remove_start_stop_ace`. The record's `agent_in_container` and date are cleared only after the script succeeds. `open.md` compacted to 3,837 B (out of reserve).
+
+## Hardware-verification debt
+
+Elevated run of `revoke-grant` on Windows (`sc sdshow` loses exactly the ACE; unelevated `sc stop` refused) and on Linux as root (rule file gone; `systemctl stop` prompts; polkit rereads `rules.d` unprompted), then `doctor` check 20 reads `agree`. Recorded in `embarch-umbrella/open.md`, the install-core entry.

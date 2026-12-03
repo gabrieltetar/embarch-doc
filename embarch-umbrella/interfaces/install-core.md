@@ -24,7 +24,7 @@
 | `previous_suite_version` | The replaced version, or `null` for a first install |
 | `staging` | `release-staging/<n>`, relative to the data dir |
 | `installed_at` | UTC, RFC 3339, whole seconds |
-| `agent_in_container` | `true` once an install ran with `--agent-in-container` (decision 72); kept by a later install without the flag, since nothing removes the grant. `false` when absent, so an older record reads |
+| `agent_in_container` | `true` once an install ran with `--agent-in-container` (decision 72); kept by a later install without the flag; only `embarch revoke-grant` clears it (decision 77). `false` when absent, so an older record reads |
 | `agent_in_container_at` | UTC, RFC 3339: the install that last stated it, or `null` |
 
 **Order of the elevated half:** create the staging folder restricted; copy or unpack; verify on the copy; compare versions; hash the manifest and binaries; write the record. Any failure removes the staging folder and leaves an existing record as it was. Versions that are not `major.minor.patch[-pre]` cannot be ordered and are refused without `--allow-downgrade`.
