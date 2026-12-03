@@ -1,6 +1,6 @@
 # 135 — Doctor's check 20 names a fix that clears its own warning
 
-**State:** claimed by agent/umbrella/135-doctor-check-20-fix-clears-its-warning, 2026-12-03 13:47
+**State:** done — check 20 fix names the statement; decision 76; revoke path filed as EMB-668
 **Source:** Linear EMB-667; `embarch-umbrella` decisions 72 (`decisions/install-core-platforms.md`) and 75 (`decisions/container-statement.md`).
 **Issue:** EMB-667
 **Scope:** umbrella
@@ -25,6 +25,6 @@ A doctor check whose fix does not clear it teaches the person to ignore the chec
 
 ## Done when
 
-- [ ] Check 20's warning names a fix that, followed, makes the next `doctor` run pass, with a test that the fix text names the step that clears it (and, if a removal command is added, a test that it clears the grant the check reads).
-- [ ] Decision 75's fix wording matches the code, and any new removal path has its own decision.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Check 20's warning names a fix that, followed, makes the next `doctor` run pass, with a test that the fix text names the step that clears it (and, if a removal command is added, a test that it clears the grant the check reads).
+- [x] Decision 75's fix wording matches the code, and any new removal path has its own decision.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
