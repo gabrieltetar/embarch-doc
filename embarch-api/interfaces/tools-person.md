@@ -12,5 +12,6 @@ Each subcommand sends the **person's token** (config `person_token`, `EMBARCH_PE
 | `person unit <key> --serial <s> --revision <r>` | `PUT /units/{key}` `{serial, board_revision}` | Core decision 147 |
 | `person name <name>` | `PUT /person` `{name}` | Core decision 147 |
 | `person call-log-quota <size>` | `GET /call-log` (shows `size_bytes`, `quota_bytes`, the request); `PUT /call-log/quota` `{quota_bytes}` | `size` is bytes or `KiB`/`MiB`/`GiB`/`TiB`; a `400` (0) and a `403` come back as their own text; Core decision 161 |
+| `person statement [--container yes\|no]` | bare: `GET /statement`, prints the state and date or `no container stated`; with the flag: `GET /statement/card` (shows its `statement` and `text`), then `PUT /statement` `{agent_in_container, nonce}` (`no` clears) | refused before any token is read when `container.toml` marks the agent's container; Core decision 165 |
 
 `--json` prints `{success, sent, response | error}` (stamped like every verb) on stdout; the card and the question stay on stderr.

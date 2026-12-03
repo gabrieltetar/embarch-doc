@@ -1,0 +1,1 @@
+| `embarch-api person statement` — shows Core's container statement; `--container` makes or clears it with the person's token and the card's nonce after a typed `yes`; refused in the agent's container | Built; mock Core only | unit | 141 |

@@ -1,6 +1,6 @@
 # 233 — `embarch-api person statement` makes or clears the container statement
 
-**State:** claimed by agent/api/233-person-statement-makes-or-clears-the-container-statement, 2026-12-03 01:47
+**State:** done — person statement subcommand and three core-client methods; mock-Core tests; mock Core only
 **Source:** Linear EMB-456; `notes/hil/12-prevention.md` ("the CLI covers every act the UI does"; the statement is recorded "with the person's token, at `embarch init` or later on the card").
 **Issue:** EMB-456
 **Scope:** api
@@ -25,12 +25,12 @@ The container-statement chain is being built issue by issue; Core's half landed 
 
 ## Done when
 
-- [ ] Against a fake Core, `--container yes` sends the person's token and the card's nonce, and `--container no` clears it.
-- [ ] Without a typed yes, nothing is sent (a fake Core counting `PUT /statement` calls sees zero).
-- [ ] In container mode the subcommand refuses before reading any token.
-- [ ] The MCP server registers no `person` subcommand, the new one included.
-- [ ] `embarch-doc/embarch-api/interfaces/tools.md` documents the subcommand where the `person` verb is documented; `spec.md` and `open.md` updated as they need.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a fake Core, `--container yes` sends the person's token and the card's nonce, and `--container no` clears it.
+- [x] Without a typed yes, nothing is sent (a fake Core counting `PUT /statement` calls sees zero).
+- [x] In container mode the subcommand refuses before reading any token.
+- [x] The MCP server registers no `person` subcommand, the new one included.
+- [x] `embarch-doc/embarch-api/interfaces/tools.md` documents the subcommand where the `person` verb is documented; `spec.md` and `open.md` updated as they need.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 
