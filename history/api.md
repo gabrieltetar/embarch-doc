@@ -13,6 +13,7 @@
 - embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
 
 ### Changed
+- Compacted embarch-api/open.md out of reserve (3,976 to 3,873 B); every open item and decision reference kept.
 - Open list: a Test run's step targets are recorded by Core since 155; only older rows and a real Core's row remain open (api 149).
 - The pinned HIL guide copy in embarch-api takes the linkless container sentence from suite/hil-guide.md (api/247).
 - The pinned `guide hil` text takes the suite guide's container sentence; its agent-guide link is relative and does not resolve in a printout (decision 108).
