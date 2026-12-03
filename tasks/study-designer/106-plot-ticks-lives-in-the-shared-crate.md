@@ -1,6 +1,6 @@
 # 106 — `plot_ticks` lives in the shared crate's `pdf-text` half
 
-**State:** open
+**State:** claimed by agent/study-designer/106-plot-ticks-lives-in-the-shared-crate, 2026-12-03 10:31
 **Source:** Linear EMB-627; `embarch-study-designer/interfaces/hil-pdf.md` ("One implementation"; "The plot helper's tick algorithm"); `embarch-api` decision 110.
 **Issue:** EMB-627
 **Scope:** study-designer
