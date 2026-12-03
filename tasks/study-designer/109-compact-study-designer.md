@@ -1,18 +1,19 @@
 # 109 — compact `embarch-study-designer/interfaces/hil-pdf.md`
 
-**State:** blocked — the footer rule is still design
-**Unparks when:** the footer rule is built, or a leg that edits hil-pdf.md finds it settled
+**State:** open
 **Scope:** study-designer
 **Hardware:** none
 **Owner:** no
 **Compacts:** embarch-study-designer/interfaces/hil-pdf.md
 **Size debt due:** 2026-12-18
-**In flux:** yes
+**In flux:** no
 **Must not delete:** the five tick fixtures and their note on `f64` slack, the opaque-word rule, the footer band measurement, the `OutOfRange` refusal line.
 
 ## What
 
 `hil-pdf.md` is at 11,233 of 12,288 B, inside the reserve, after `study-designer/108` added the refusal of tick texts past `u64`. The built halves and the still-design footer rule share one file, and the built part can shrink once the footer rule is built.
+
+**Unparked 2026-12-03, from the refill sweep after `ui/141`'s fold.** The condition was "the footer rule is built": in `embarch-api`, `src/report_pdf.rs`'s `WRAPPER` prints the centred page-number footer, `src/publish.rs` refuses a `report.typ` that sets its own footer, and `src/verify_report.rs`'s `footer_word` admits one run by the 5 mm centre and 8 to 16 mm baseline band and fails a page whose footer is not its index (embarch-api decision 123). So hil-pdf.md's status line, "the footer rule is still design", is stale: check the three files, correct that line, and let the footer section say what is built.
 
 ## Done when
 
