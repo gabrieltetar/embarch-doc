@@ -1,6 +1,6 @@
 # 204 — a published Test run the sweep took can be restored and republished
 
-**State:** claimed by agent/core/204-a-swept-test-run-can-be-restored-and-republished, 2026-12-03 03:37
+**State:** done — PUT /test-runs/{id}/restore/{name} built; decision 168; host-tested only
 **Source:** Linear EMB-634; decisions 120 (`embarch-core/decisions/publish.md`) and 149 (`decisions/test-run-publish.md`); `embarch-core/open.md` ("Publish, not yet complete").
 **Issue:** EMB-634
 **Scope:** core
@@ -17,11 +17,11 @@ Decision 120 restores a swept Study run through `PUT /study/{id}/restore/manifes
 
 ## Done when
 
-- [ ] A unit test publishes a Test run, sweeps it, restores its manifest and files through the new routes, and republishes it as revision 2 naming revision 1.
-- [ ] A forged manifest, a file not listed as a subject and a wrong digest are each refused with nothing written.
-- [ ] `report-data` on a half-restored Test run answers `409` naming the missing file.
-- [ ] Decision 149 and `interfaces/test-runs.md` describe the restore.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A unit test publishes a Test run, sweeps it, restores its manifest and files through the new routes, and republishes it as revision 2 naming revision 1.
+- [x] A forged manifest, a file not listed as a subject and a wrong digest are each refused with nothing written.
+- [x] `report-data` on a half-restored Test run answers `409` naming the missing file.
+- [x] Decision 149 and `interfaces/test-runs.md` describe the restore.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 

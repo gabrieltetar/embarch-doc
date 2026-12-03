@@ -60,6 +60,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [A Test run's own signed record, and each study's amended with its test](decisions/test-run-record.md) | 144, 145, 146 | 7.5 KB |
 | [A manual verdict, a unit's serial and the person's name](decisions/manual-verdicts.md) | 147 | 3.0 KB |
 | [A Test run's publish: report data and the manifest](decisions/test-run-publish.md) | 148, 149, 150, 154 | 8.8 KB |
+| [A swept Test run is restored and republished](decisions/test-run-restore.md) | 168 | 3.0 KB |
 | [Keeping the host awake through a Test run](decisions/test-run-awake.md) | 152 | 2.2 KB |
 | [An interrupted Test run and its resume](decisions/test-run-resume.md) | 153 | 4.1 KB |
 | [A step's target in the signed events](decisions/test-run-target.md) | 155 | 2.7 KB |

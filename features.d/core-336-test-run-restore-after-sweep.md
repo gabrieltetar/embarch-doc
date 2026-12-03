@@ -1,0 +1,1 @@
+| `PUT /test-runs/{id}/restore/{name}` — a swept Test run's earlier manifest and files taken back, each checked against a manifest Core signed and logged, so it republishes as the next revision | Built — **host-tested only; embarch-api does not send the files yet; no real sweep of a Test run on the Windows service** | unit | 168 |

@@ -1,6 +1,6 @@
 # embarch-core: the publish routes
 
-**Status:** active, 2026-11-26 (`tasks/core/135`, [decisions 116 to 119](../decisions/publish.md); the Test run's two routes, [148, 149](../decisions/test-run-publish.md)). Index: [../interfaces.md](../interfaces.md). Consumer: embarch-api's `publish` (M1.10) and `verify` (M1.11).
+**Status:** active, 2026-11-26 (`tasks/core/135`, [decisions 116 to 119](../decisions/publish.md); the Test run's two routes, [148, 149](../decisions/test-run-publish.md), [168](../decisions/test-run-restore.md)). Index: [../interfaces.md](../interfaces.md). Consumer: embarch-api's `publish` (M1.10) and `verify` (M1.11).
 
 All take the token (either) and are lease-open. Errors are plain text. The table is a **Study's** publish; **a Test run's** is [below](#a-test-runs-publish).
 
@@ -29,6 +29,7 @@ Both lease-open, either token ([decisions 148 and 149](../decisions/test-run-pub
 | `POST` | `/test-runs/{run_id}/report-data` | none | `200 {revision, report_data_sha256, keyid, report_data}`; `404` no such prepared run; `409` the run has not ended, has no signed record, a record, result or study record gone or not the file the run log bound, or a study whose captures were discarded (the body says which) |
 | `GET` | `/test-runs/{run_id}/publish/{revision}/files/{name}` | none | As a Study's ([decision 150](../decisions/test-run-publish.md)): `200` the bytes of one of the five publish files above or any file the revision's manifest names that Core made (`run.json`, `result.json`, `test-run.dsse.json`, `studies/<study_id>/<name>`); **at the pending revision** the run's own files, the ones the manifest will sign; `404` otherwise (any other name, a climbing name, a file embarch-api made, another revision) |
 | `POST` | `/test-runs/{run_id}/publish` | `{"files": [{"name", "sha256"}]}`, embarch-api's own files | `200 {revision, entry, keyid}`; `400` a bad, duplicate or Core-produced name; `409` no `report-data` yet or it changed since (a verdict, a declaration or a run on the unit entered, or another token scope), or another publish took the revision; `404` |
+| `PUT` | `/test-runs/{run_id}/restore/{name}` | the file's bytes | As a Study's restore ([decision 168](../decisions/test-run-restore.md)): the earlier revision's `manifest.dsse.json` first, accepted only if the run log recorded its hash for this `run_id`; then each file it lists (`result.json`, `test-run.dsse.json`, `studies/<study_id>/<name>`, and `run.json`, checked and not written); `200 {restored, sha256}`; `404` a run Core never prepared or ended; `409` a file before a manifest; `422` a forged manifest, an unlisted name, a wrong digest or a publish file; nothing written for a refusal. `report-data` on a half-restored run is `409` naming the first missing file |
 
 Files in `test-runs/<run_id>.publish/r<N>/`: `report-data.json`, `report-data.dsse.json`, `run.json` (the canonical bytes whose hash the run's record names), `run-log-segment.jsonl`, `call-log-segment.jsonl` (when the run's record names a range) and `manifest.dsse.json`. Served by the route below.
 
