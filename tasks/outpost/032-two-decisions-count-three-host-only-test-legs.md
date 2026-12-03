@@ -1,6 +1,6 @@
 # 032 — Two decisions count three toolchain-free test legs, not two
 
-**State:** claimed by agent/outpost/032-two-decisions-count-three-host-only-test-legs, 2026-12-03 12:06
+**State:** done — decision 22 amended in place; suite decision 2 via status.d
 **Source:** Linear EMB-643 (a reviewer's note on `outpost/030`); `embarch-outpost/open.md` already says three.
 **Issue:** EMB-643
 **Scope:** outpost
@@ -28,6 +28,6 @@ A reader checking CI against the decisions finds a leg the decisions do not name
 
 ## Done when
 
-- [ ] `embarch-outpost/decisions/testing.md` decision 22's title and body no longer say there are two toolchain-free legs.
-- [ ] A `status.d/` fragment asks for `suite/decisions/tooling.md` decision 2 to name the three host-only legs CI runs.
-- [ ] `python3 scripts/check-docs.py` green, `changelog.d/` fragment dropped if the repo's history should carry it.
+- [x] `embarch-outpost/decisions/testing.md` decision 22's title and body no longer say there are two toolchain-free legs.
+- [x] A `status.d/` fragment asks for `suite/decisions/tooling.md` decision 2 to name the three host-only legs CI runs.
+- [x] `python3 scripts/check-docs.py` green, `changelog.d/` fragment dropped if the repo's history should carry it.
