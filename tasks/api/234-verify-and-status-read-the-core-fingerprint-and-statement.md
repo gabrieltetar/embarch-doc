@@ -1,6 +1,6 @@
 # 234 — `verify` reads `embarch/core-fingerprint`, and `status` names the container statement
 
-**State:** open
+**State:** claimed by agent/api/234-verify-and-status-read-the-core-fingerprint-and-statement, 2026-12-03 02:46
 **Source:** Linear EMB-459; `notes/hil/12-prevention.md` ("The root of trust"); decision 153 (`embarch-api/decisions/container-mode.md`) for container mode.
 **Issue:** EMB-459
 **Scope:** api
