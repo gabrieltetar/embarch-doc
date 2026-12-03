@@ -18,7 +18,7 @@ What is unresolved and what closes it. Truth: [spec.md](spec.md). Why: [decision
 
 - **The run log's tail is anchored only from a publish on** (111, 118): a publish records its head beside the manifest hash, so a tail cut before it shows, one after the last publish does not. `verify` check 8 (api 121) checks a zip's segment against the signed head. A run a crash cut off has no entry and is swept; an entry that fails to write is logged and leaves the run unprotected.
 
-- **"A pending requirement" has no store** (no Test phase): `RunLog::discard`'s `clean` test is where a requirement would hold a run. Not built.
+- **"A pending requirement" has no store.** `RunLog::discard` refuses an agent's token only for a published run (a study's, or its Test run's, 149) or a not-clean one (112); a clean study run of a Test run not yet published is not held, though retention keeps its captures (144). A Test run's `requirements` (144) are in its record, not a hold. Not built.
 
 ## Unverified, and moved elsewhere
 

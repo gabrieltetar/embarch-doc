@@ -1,6 +1,6 @@
 # 215 — `open.md` says what holds a Test run's study from a discard
 
-**State:** claimed by agent/core/215-open-says-what-holds-a-test-runs-study-from-a-discard, 2026-12-03 16:16
+**State:** done — open.md item and decision 112 sentence rewritten to say what holds a Test run study from an agent discard; doc-only
 **Source:** `embarch-core/open.md`: "**\"A pending requirement\" has no store** (no Test phase): `RunLog::discard`'s `clean` test is where a requirement would hold a run. Not built." Decision 111 (`decisions/run-log.md`) says the same: "a Test-phase notion milestone 1 does not have".
 **Scope:** core
 **Hardware:** none
