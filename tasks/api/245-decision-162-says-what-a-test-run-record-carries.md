@@ -1,6 +1,6 @@
 # 245 — decision 162 says what Core writes into a Test run's record
 
-**State:** claimed by agent/api/245-decision-162-says-what-a-test-run-record-carries, 2026-12-03 15:13
+**State:** done — read Core test_run_record.rs; 162 rewritten
 **Source:** `embarch-api/decisions/verify-report.md` decision 162 — "**[Assumed]** that Core writes `observed.statement` into a Test run's record: this unit did not read Core"; `embarch-core` decision 170 (`core/211`) found a Test run's signed record carries no `observed.statement` (`test_run_record.rs`).
 **Scope:** api
 **Hardware:** none
@@ -16,8 +16,8 @@ The log's handoff for `api/244` (2026-12-03 14:51) named this as the next `api` 
 
 ## Done when
 
-- [ ] Decision 162's Test-run sentence states what Core's Test-run record carries, citing core decision 170 and the Core source file you read, with no `[Assumed]` on a fact you confirmed.
-- [ ] No code change is expected. If reading Core shows `verify`'s Test-run path is wrong rather than its decision text, stop, say so in this file, and leave it `open` for a unit with a code worktree.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] Decision 162's Test-run sentence states what Core's Test-run record carries, citing core decision 170 and the Core source file you read, with no `[Assumed]` on a fact you confirmed.
+- [x] No code change is expected. If reading Core shows `verify`'s Test-run path is wrong rather than its decision text, stop, say so in this file, and leave it `open` for a unit with a code worktree.
+- [x] Gate green; `changelog.d/` fragment dropped.
 
 Reserve note: `embarch-api/decisions/verify-report.md` is 8,921 of 12,288 B, not in reserve. Near their per-decision limit in `api`: `verify-test-run#146` (94 B left), `lease#90` and `test-plans#134` (already over); leave them alone.
