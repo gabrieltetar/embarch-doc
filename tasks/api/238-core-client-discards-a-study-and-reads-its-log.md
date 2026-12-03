@@ -1,6 +1,6 @@
 # 238 — The Core client discards a study and reads its run log
 
-**State:** open
+**State:** claimed by agent/api/238-core-client-discards-a-study-and-reads-its-log, 2026-12-03 12:05
 **Source:** Linear EMB-664; `tasks/ui/142` (blocked on these two calls); `embarch-core` decision 112.
 **Issue:** EMB-664
 **Scope:** api
