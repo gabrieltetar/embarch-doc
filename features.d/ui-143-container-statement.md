@@ -1,0 +1,1 @@
+| Container statement: a header line on every tab and both Confirm cards says whether the engineer stated the agent runs in a container, and a card makes or clears it | Shipped — host-tested against a fake Core; not run in a browser or a real Core | unit | 115 |

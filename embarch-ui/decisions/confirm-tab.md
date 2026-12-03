@@ -25,3 +25,13 @@ The go starts a Test run on what Core will run (`embarch-core` decision 135), so
 - **The Go button is disabled while the card lists an unconfirmed input**, which it names with its kind and hash, and when Core issued no nonce. After any answer the card is read again: a refusal shows Core's words and the fresh nonce; a second click on a started run is Core's `409` (`422` `replayed` if the nonce was spent), shown, not prevented here.
 
 Measured: a stub Core takes one go with the person's token and the card's three values, refuses the second with `422 replayed`, and the route passes the status and words on. **Not measured:** the page in a browser, a real Core's card (shown by key from the documented shape), and what Core's card returns for an already started run. The prompt modal's kind and answer are 113.
+
+### 115 — Every tab's header line and both Confirm cards state whether the engineer has stated the agent runs in a container, and a statement card makes or clears it
+
+Whether the person's acts here are protected rests on the engineer's statement (`embarch-core` decision 165). **`snapshot::poll` adds `GET /statement` to its join** (`statement::read_line`, the person client of 103), and the page draws `snapshot.container_statement` under decision 112's line with `textContent`.
+
+- **The line**: `Agent in a container: stated by the engineer on <UTC date>`; `No container stated: the person's acts here are not protected`, as a warning, when none was made or the latest says no. A read that failed is `Container statement: not read (<why>)`, a warning, never the protected line.
+- **The confirmation list and the go card** each carry the line above their acts, read when they load (`GET /api/statement`).
+- **The statement card** (`GET /api/statement/card`, Core's `{statement, text, nonce}` plus the line): the exact text, a yes or no, **Submit** sending `PUT /api/statement {agent_in_container, nonce}` with the person's token. A refusal is Core's status and words; the card is read again for a fresh nonce, never retried. Every string is text, and the file-wide test of 110 covers `confirm.js`.
+
+Measured: a fake Core in both states; one statement accepted and the same nonce refused `403` with Core's words, the person's token on both. **Not measured:** the page in a browser, and a real Core's `date` as UTC milliseconds [assumed from `embarch-core` decision 165].

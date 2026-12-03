@@ -1,6 +1,6 @@
 # 140 — Every page and card shows the engineer's container statement, and a card makes or clears it
 
-**State:** claimed by agent/ui/140-cards-show-and-take-the-container-statement, 2026-12-03 02:46
+**State:** done — header line, both cards and a statement card shipped; host-tested against a fake Core
 **Source:** Linear EMB-460; `notes/hil/12-prevention.md` ("The root of trust", the boundary's last rule); `embarch-core/interfaces/hardware.md` and decision 165 for Core's `/statement` routes (`core/200`).
 **Issue:** EMB-460
 **Scope:** ui
@@ -22,11 +22,11 @@ Whether a person's act in the UI is protected depends on the engineer's statemen
 
 ## Done when
 
-- [ ] A driven fixture (the browser drive or the route tests the Confirm tab already uses) shows the header line in both states against a fake Core.
-- [ ] A driven fixture sets the statement once; a second post with the same nonce is refused by the fake Core, and the page shows the refusal.
-- [ ] The go and confirmation cards show the line.
-- [ ] A statement text holding markup shows as text.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A driven fixture (the browser drive or the route tests the Confirm tab already uses) shows the header line in both states against a fake Core.
+- [x] A driven fixture sets the statement once; a second post with the same nonce is refused by the fake Core, and the page shows the refusal.
+- [x] The go and confirmation cards show the line.
+- [x] A statement text holding markup shows as text.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 
