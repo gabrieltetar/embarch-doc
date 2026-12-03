@@ -1,6 +1,6 @@
 # 234 — `verify` reads `embarch/core-fingerprint`, and `status` names the container statement
 
-**State:** claimed by agent/api/234-verify-and-status-read-the-core-fingerprint-and-statement, 2026-12-03 02:46
+**State:** done — verify reads embarch/core-fingerprint (attested only in container mode); status names the container statement; decision 154
 **Source:** Linear EMB-459; `notes/hil/12-prevention.md` ("The root of trust"); decision 153 (`embarch-api/decisions/container-mode.md`) for container mode.
 **Issue:** EMB-459
 **Scope:** api
@@ -24,11 +24,11 @@ The atlas's study and test facts (EMB-462, waiting in Fleet Ready) run `verify` 
 
 ## Done when
 
-- [ ] A fixture zip with a matching file reads attested in container mode, and not attested, with the "not protected here" line, outside it.
-- [ ] An explicit flag wins over the file.
-- [ ] With no file and no flag, the result is today's.
-- [ ] `status` prints the statement or its absence against a fake Core.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A fixture zip with a matching file reads attested in container mode, and not attested, with the "not protected here" line, outside it.
+- [x] An explicit flag wins over the file.
+- [x] With no file and no flag, the result is today's.
+- [x] `status` prints the statement or its absence against a fake Core.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 

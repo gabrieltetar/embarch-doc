@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-11-22 (`tasks/api/170`, HIL M1.11, first half).
 
-Decisions 118 to 121, 129 and 140. Index: [../decisions.md](../decisions.md). Surface: [../interfaces/verify.md](../interfaces/verify.md). Source: `notes/hil/06-report-and-publish.md`, "Verify". Checks 4, 6 and 9 are `tasks/api/171`'s.
+Decisions 118 to 121, 129, 140 and 154. Index: [../decisions.md](../decisions.md). Surface: [../interfaces/verify.md](../interfaces/verify.md). Source: `notes/hil/06-report-and-publish.md`, "Verify". Checks 4, 6 and 9 are `tasks/api/171`'s.
 
 ### 118 - `verify` is a CLI-only subcommand that needs no config, no Core and a public key
 
@@ -27,3 +27,7 @@ The segment is `{entry, hash}` lines; each hash is the SHA-256 of the entry's `s
 ### 140 - Check 2 recomputes each Exchange step's outcome and each step number from the recorded reply
 
 Each `events.json` step is found in the signed `study.json` by its `list`, `index` and `inner_index`. An `Exchange` step's outcome is recomputed from the reply, `reply_truncated`, `until` and `refused_on` by Core's `judge` rule (`embarch-core/src/host_study.rs`): the refusal marker in the reply is `Fail`, else the marker is `Pass`, else an empty reply is `Fail`, else `TimedOut`. **That is a copy of `judge`, not an import** (Core exports no such function, and `verify` reads no Core crate); `tests/verify.rs` pins it on a fixture, and a change to `judge` must change both. A reply that cannot decide it is `partial` and named, never a match: a cut reply with a `refused_on` that is not in the kept part, a lost port, and a marker that sits in a reply under `match_after_echo` (the echo is not recorded). A step with a `parse` is re-parsed with `embarch_study_designer::host_study::parse_step_number`, the one Core calls, and its number and `incomplete` flags compared with the step's `parsed` and with the `measurements.json` row of that name, step and iteration. The names a study's `parse` and prompt `answer` declare count as declared measurements. An `Instrument` step's outcome (the ack) and a step missing from the study file by `list` and `index` (a zip from before `events.json` recorded them) stay `partial`, so a milestone-1 zip still passes.
+
+### 154 - With no flag, `verify` reads the repo's `embarch/core-fingerprint`, and only a container makes it attested
+
+`verify` with no `--attested-fingerprint` looks for `embarch/core-fingerprint` upward from the working directory (case and separators ignored) and compares it with the key's fingerprint. **In container mode** (`container::detect`, decision 153) a match reads attested, "fingerprint from `embarch/core-fingerprint`, read-only in this container". **Outside it** a match never does: the file's writer is the agent's own account, so the result stays "origin unattested" and says "fingerprint not protected here: the agent shares this account and could have rewritten the file". An explicit flag wins and the file is not read. No file, no change. `Report` gains `fingerprint_source`, the sentence printed and in `--json`. `status` prints "agent in a container: stated <date>" or "no container stated" from `/status`'s `statement` (`statement_line` in `--json` and the MCP tool). **Measured:** unit and mock-Core tests; **assumed:** container mode's mount is read-only to the agent.
