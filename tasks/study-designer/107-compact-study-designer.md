@@ -1,6 +1,6 @@
 # 107 — compact `embarch-study-designer/spec.md`
 
-**State:** open
+**State:** claimed by agent/study-designer/107-compact-study-designer, 2026-12-03 15:55
 **Scope:** study-designer
 **Hardware:** none
 **Owner:** no
