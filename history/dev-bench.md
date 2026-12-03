@@ -6,6 +6,9 @@
 
 ### Added
 - The dev bench log backend is host-tested through log_panic() (sink gets panic=true, no sink holds nothing, pre-panic backlog stays held); the wire half still needs a bench.
+
+### Changed
+- dev-bench: open.md compacted out of reserve, 4,041 to 3,841 B; no open item dropped
 ## 2026-11
 
 ### Added
