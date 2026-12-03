@@ -1,6 +1,6 @@
 # 108 — `plot_ticks` refuses a range whose tick step needs more than 19 digits
 
-**State:** claimed by agent/study-designer/108-plot-ticks-refuses-a-step-past-u64, 2026-12-03 11:25
+**State:** done — plot_ticks refuses a tick text past u64 as OutOfRange
 **Source:** Linear EMB-661; `embarch-study-designer/interfaces/hil-pdf.md` ("The plot helper's tick algorithm"); found while porting `plot_ticks` in `study-designer/106`.
 **Issue:** EMB-661
 **Scope:** study-designer
@@ -24,8 +24,8 @@ The shared copy is the one every consumer will call once `api/237` lands, and a 
 
 ## Done when
 
-- [ ] Unit tests call `plot_ticks(0.0, 1e21)` and `plot_ticks(0.0, 1e-25)` and get `Err(TickError::OutOfRange)`, with no panic in a debug build.
-- [ ] `hil-pdf.md`'s five fixtures still pass unchanged.
-- [ ] `hil-pdf.md`'s tick-algorithm section says what range is refused, if the refusal is worth a line there.
-- [ ] `cargo build`, `test` and `clippy --all-targets -- -D warnings` green under `pdf-text` and `--all-features`.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Unit tests call `plot_ticks(0.0, 1e21)` and `plot_ticks(0.0, 1e-25)` and get `Err(TickError::OutOfRange)`, with no panic in a debug build.
+- [x] `hil-pdf.md`'s five fixtures still pass unchanged.
+- [x] `hil-pdf.md`'s tick-algorithm section says what range is refused, if the refusal is worth a line there.
+- [x] `cargo build`, `test` and `clippy --all-targets -- -D warnings` green under `pdf-text` and `--all-features`.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
