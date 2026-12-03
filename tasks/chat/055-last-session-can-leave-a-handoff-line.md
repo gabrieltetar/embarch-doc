@@ -1,6 +1,6 @@
 # 055 — `last_session` can leave a Handoff line on the work item
 
-**State:** claimed by agent/chat/055-last-session-can-leave-a-handoff-line, 2026-12-03 01:47
+**State:** done — last_session handoff opt-in shipped; tested against a desk stub
 **Source:** Linear EMB-610, found reading `embarch-chat/open.md` against `src/lastSession.ts` for host-side work.
 **Issue:** EMB-610
 **Scope:** chat
@@ -25,12 +25,16 @@ A session resuming after a usage-limit death or a closed window, and the owner r
 
 ## Done when
 
-- [ ] Called with `handoff: true` against a desk stub, the tool posts one `handoff` line on the session's item and still prints the same reading.
-- [ ] Called without it, the tool posts nothing (a test with a desk stub counting calls).
-- [ ] A desk that is down or refuses the line leaves the reading intact and says the line was not written.
-- [ ] `spec/handoff.md` and `open.md` describe the option.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+- [x] Called with `handoff: true` against a desk stub, the tool posts one `handoff` line on the session's item and still prints the same reading.
+- [x] Called without it, the tool posts nothing (a test with a desk stub counting calls).
+- [x] A desk that is down or refuses the line leaves the reading intact and says the line was not written.
+- [x] `spec/handoff.md` and `open.md` describe the option.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
 
 ## Dispatch note
 
 No `embarch-chat` file is in size reserve. Near-limit decisions, if you edit one: `launcher#123` 36 B, `promptu#96` 204 B left. If your work pushes a file into reserve, file `tasks/chat/<NNN>-compact-chat.md` in the same commit.
+
+## Notes
+
+`npm run test:webview` had two timing/font failures (ghost-text 299 ms vs 300 ms pause, IBM Plex Sans computed font) on a webview this unit does not touch; `npm test` 461 pass, 0 fail, 3 skipped. Hardware-verification debt: none. Not run against a live desk, only a stub; the CLI posts only with `--handoff --session <id>`.

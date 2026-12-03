@@ -1,0 +1,1 @@
+| Opt-in Handoff line from `last_session` (`handoff: true`, CLI `--handoff --session`): last ask, last reply and pending work on the work item | Shipped — tested against a desk stub only | local | EMB-610 |

@@ -7,7 +7,7 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
 ## Not done
 
 - **The library has not been seeded** (decision 14): the plugin holds promptu's three pieces and `~/.claude/commands` is empty [measured 2026-10-23]. The `claude -p` grouping pass, then the owner's ✓/✕, fills it.
-- **`last_session` does not write a `Handoff` desk line** from what it reads; it only prints. "Pending" is a reading of the transcript (a background call with no finished notification) not a live process; tested on synthetic transcripts.
+- **`last_session` writes a `Handoff` desk line only on `handoff: true`** (`--handoff --session <id>` on the CLI), a digest of the last ask, last reply and pending work; the printout never changes. "Pending" is a reading of the transcript (a background call with no finished notification) not a live process; tested on synthetic transcripts and a desk stub, not against a live desk.
 
 ## Waiting on the owner
 
