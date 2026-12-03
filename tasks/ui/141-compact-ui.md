@@ -1,6 +1,6 @@
 # 141 — compact `embarch-ui/spec/tabs.md`
 
-**State:** claimed by agent/ui/141-compact-ui, 2026-12-03 15:55
+**State:** done — tabs.md compacted to 9,032 B, out of reserve
 **Scope:** ui
 **Hardware:** none
 **Owner:** no
@@ -17,5 +17,5 @@
 
 ## Done when
 
-- [ ] `tabs.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can `tabs.md` alone answer what someone needs to work on the tabs today?
+- [x] `tabs.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can `tabs.md` alone answer what someone needs to work on the tabs today?
