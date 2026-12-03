@@ -7,6 +7,9 @@
 ### Added
 - last_session takes handoff: true (CLI --handoff --session) to leave a short Handoff line on the work item; the printout is unchanged.
 
+### Changed
+- A container chat's `exec` now passes the file-checkpoint switch, and a rerun's two resume variables, as `-e` pairs, so rewind and the rerun after a reload can work there (embarch-chat decision 122).
+
 ### Fixed
 - The last_session tool is no longer annotated read-only, and its handoff line goes to the folder rule's desk, not always the default one ([handoff](../embarch-chat/spec/handoff.md)).
 - The webview font check accepts a computed family name with or without quotes, and still fails on any other family (chat/057, EMB-658).
