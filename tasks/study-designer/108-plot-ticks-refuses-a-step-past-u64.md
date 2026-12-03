@@ -1,6 +1,6 @@
 # 108 — `plot_ticks` refuses a range whose tick step needs more than 19 digits
 
-**State:** open
+**State:** claimed by agent/study-designer/108-plot-ticks-refuses-a-step-past-u64, 2026-12-03 11:25
 **Source:** Linear EMB-661; `embarch-study-designer/interfaces/hil-pdf.md` ("The plot helper's tick algorithm"); found while porting `plot_ticks` in `study-designer/106`.
 **Issue:** EMB-661
 **Scope:** study-designer
