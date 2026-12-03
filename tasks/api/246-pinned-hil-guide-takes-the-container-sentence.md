@@ -1,6 +1,6 @@
 # 246 — The pinned HIL guide takes the suite guide's container sentence
 
-**State:** claimed by agent/api/246-pinned-hil-guide-takes-the-container-sentence, 2026-12-03 15:25
+**State:** done — pinned guide copied; skeleton sentence fixed
 **Source:** `embarch-api/decisions/guide.md` — decision 108: "the edit lands in `suite/hil-guide.md` (an `embarch-doc` unit), then the same text is copied over `guide/hil-guide.md` in an `embarch-api` unit"; `doc/103` (2026-12-03) rewrote `suite/hil-guide.md`'s "What the engineer's container statement excludes is not settled yet" paragraph and no `embarch-api` unit followed.
 **Scope:** api
 **Hardware:** none
@@ -20,6 +20,10 @@ Found by a refill sweep on 2026-12-03: the drift test decision 108 relies on is 
 
 ## Done when
 
-- [ ] `guide/hil-guide.md` equals `suite/hil-guide.md`; `tests/guide_cli.rs` passes against the sibling `embarch-doc`.
-- [ ] `open/unmeasured-details.md` no longer calls the guide a skeleton.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] `guide/hil-guide.md` equals `suite/hil-guide.md`; `tests/guide_cli.rs` passes against the sibling `embarch-doc`.
+- [x] `open/unmeasured-details.md` no longer calls the guide a skeleton.
+- [x] Gate green; `changelog.d/` fragment dropped.
+
+## What shipped
+
+`guide/hil-guide.md` is now byte-equal to `suite/hil-guide.md`; `guide_cli` was red before the copy (confirmed on this machine against the sibling `embarch-doc`) and is green after. The container sentence's link (`agent-guide.md#12-in-the-agents-container`) is relative: it resolves in `embarch-doc`, not in `guide hil`'s printout, so a reader of the printout sees a dead link; the wording is an `embarch-doc` unit first (decision 108). `open/unmeasured-details.md` no longer calls the guide a skeleton.
