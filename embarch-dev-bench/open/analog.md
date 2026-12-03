@@ -13,3 +13,4 @@ Built and tested host-side only (EMB-470 to EMB-477); [spec/analog.md](../spec/a
 - **What a CDC ACM control port does with the 1 Mbaud setting Core still passes**, and whether an MCUboot image update over SMP works end to end (decisions 62, 63).
 - **A rate that is not a divisor of 16 MHz** runs near, not at, the request (decision 66); whether any study needs the exact one is open.
 
+- **The VDD reading and the data input after decision 70's fix** are read from source and built only: a session on an nRF52840 DK must show a header `vdd_mv` near the multimeter's figure (3.3 V on 2026-11-25) and samples from P0.03.

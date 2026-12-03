@@ -1,6 +1,6 @@
 # 056 — The nRF52 analog source reads VDD at session start
 
-**State:** claimed by agent/dev-bench/056-nrf52-analog-source-reads-vdd, 2026-12-03 13:47
+**State:** done — nRF52 SAADC inputs now named in nrfx generic enum; VDD reading and data pin fixed (decision 70); built for nrf52840dk, hardware debt open
 **Source:** Linear EMB-566; `embarch-dev-bench` `decisions/analog.md`, `open/analog.md`.
 **Issue:** EMB-566
 **Scope:** dev-bench
@@ -26,7 +26,13 @@ Every analog session on an nRF52840 DK dev bench starts with VDD unmeasured, whi
 
 ## Done when
 
-- [ ] The nRF52840 DK build of the changed app is green, and the VDD channel configuration is one the pinned nrfx's `nrfx_saadc_channel_config` accepts by its source.
-- [ ] The cause of the -22 and the fix are recorded in `decisions/analog.md` (or `open/analog.md`), marked as read from source.
-- [ ] Hardware-verification debt recorded: an analog session on an nRF52840 DK dev bench whose start header carries VDD, compared against the front end's VDD measured with a multimeter (3.3 V on 2026-11-25).
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] The nRF52840 DK build of the changed app is green, and the VDD channel configuration is one the pinned nrfx's `nrfx_saadc_channel_config` accepts by its source.
+- [x] The cause of the -22 and the fix are recorded in `decisions/analog.md` (or `open/analog.md`), marked as read from source.
+- [x] Hardware-verification debt recorded: an analog session on an nRF52840 DK dev bench whose start header carries VDD, compared against the front end's VDD measured with a multimeter (3.3 V on 2026-11-25).
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Result
+
+Cause read from nrfx source: the channel macro's pin is an `nrfx_analog_input_t` index, and `NRF_SAADC_INPUT_VDD` (PSEL 9) is out of the nRF52840's 8-entry external table, so -EINVAL (decision 70). The data channel was shifted one input (AIN2 for `saadc-input = <1>`) by the same mix-up; fixed too. Build: `west build -p always -b nrf52840dk/nrf52840 -d /tmp/056-build <worktree>/app` from `workspaces/nordic`, exit 0.
+
+**Hardware-verification debt:** an analog session on an nRF52840 DK dev bench: header `vdd_mv` against a multimeter reading of the front end's VDD (3.3 V on 2026-11-25), and samples from P0.03.
