@@ -1,6 +1,6 @@
 # 103 — The agent guide says what an agent in its container has
 
-**State:** open
+**State:** claimed by agent/doc/103-agent-guide-says-what-an-agent-in-its-container-has, 2026-12-03 14:29
 **Source:** Linear EMB-463; `embarch-umbrella` decisions 62, 63, 64 (`decisions/agent-container.md`), 66 (`decisions/agent-clone.md`) and 67 (`decisions/agent-runtime.md`); `suite/hil-guide.md` ("What the engineer's container statement excludes is not settled yet").
 **Issue:** EMB-463
 **Scope:** doc
