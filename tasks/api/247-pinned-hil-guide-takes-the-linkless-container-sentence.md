@@ -1,6 +1,6 @@
 # 247 — The pinned HIL guide takes `doc/106`'s container sentence
 
-**State:** claimed by agent/api/247-pinned-hil-guide-takes-the-linkless-container-sentence, 2026-12-03 15:55
+**State:** done — guide/hil-guide.md copied byte for byte from suite/hil-guide.md; guide_cli red before, green after
 **Source:** `embarch-api/decisions/guide.md` — decision 108: "the edit lands in `suite/hil-guide.md` (an `embarch-doc` unit), then the same text is copied over `guide/hil-guide.md` in an `embarch-api` unit"; `tasks/doc/106` rewrites that guide's container sentence without its relative link.
 **Scope:** api
 **Hardware:** none
@@ -16,5 +16,5 @@ Decision 108's copy step; without it every `api` unit's gate fails on a file it 
 
 ## Done when
 
-- [ ] `guide/hil-guide.md` equals `suite/hil-guide.md`; `tests/guide_cli.rs` passes against the sibling `embarch-doc`.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] `guide/hil-guide.md` equals `suite/hil-guide.md`; `tests/guide_cli.rs` passes against the sibling `embarch-doc`.
+- [x] Gate green; `changelog.d/` fragment dropped.
