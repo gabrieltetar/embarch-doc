@@ -1,6 +1,6 @@
 # 140 — Every page and card shows the engineer's container statement, and a card makes or clears it
 
-**State:** open
+**State:** claimed by agent/ui/140-cards-show-and-take-the-container-statement, 2026-12-03 02:46
 **Source:** Linear EMB-460; `notes/hil/12-prevention.md` ("The root of trust", the boundary's last rule); `embarch-core/interfaces/hardware.md` and decision 165 for Core's `/statement` routes (`core/200`).
 **Issue:** EMB-460
 **Scope:** ui
