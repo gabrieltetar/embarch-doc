@@ -1,6 +1,6 @@
 # 238 — The Core client discards a study and reads its run log
 
-**State:** claimed by agent/api/238-core-client-discards-a-study-and-reads-its-log, 2026-12-03 12:05
+**State:** done — discard_study and study_log on CoreClient, stub-Core tests, decision 157
 **Source:** Linear EMB-664; `tasks/ui/142` (blocked on these two calls); `embarch-core` decision 112.
 **Issue:** EMB-664
 **Scope:** api
@@ -32,7 +32,7 @@ Both keep the client's `base_url = "auto"` and token discovery as every other me
 
 ## Done when
 
-- [ ] `CoreClient::discard_study` and `CoreClient::study_log` exist, with tests against a stub Core showing the bearer each sends and a refusal's text (`403` and `409` for the discard).
-- [ ] No MCP tool or CLI verb calls either method.
-- [ ] `embarch-api`'s docs name both methods and say the discard is the person's surface until EMB-605.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] `CoreClient::discard_study` and `CoreClient::study_log` exist, with tests against a stub Core showing the bearer each sends and a refusal's text (`403` and `409` for the discard).
+- [x] No MCP tool or CLI verb calls either method.
+- [x] `embarch-api`'s docs name both methods and say the discard is the person's surface until EMB-605.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
