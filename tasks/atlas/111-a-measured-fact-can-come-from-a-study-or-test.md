@@ -1,6 +1,6 @@
 # 111 — a measured fact can come from a published Study or Test, verified each time it is used
 
-**State:** open
+**State:** claimed by agent/atlas/111-a-measured-fact-can-come-from-a-study-or-test, 2026-12-03 03:37
 **Source:** Linear EMB-462; `notes/hil/05-live.md` ("Writing a finding back"); `embarch-atlas/DESIGN.md` ("Live"); `embarch-atlas/design.md`.
 **Issue:** EMB-462
 **Scope:** atlas
