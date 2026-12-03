@@ -40,6 +40,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | ESP-IDF bootloader flashing fallback | Todo — explicitly out of v1 scope | n/a | 18 |
 | Per-caller identity beyond one shared token | Declined — single-engineer scope forbids a permission model; revisit only if Core ever needs to tell *which* caller, not just authorized or not | n/a | `embarch-token.md` §5 |
 | `503` naming the holder on `hw_lock` contention (500 ms wait, then refuse) | Shipped | unit | 14 |
+| Dev-bench study with the probe unplugged, on a native-USB control link | Shipped — host-tested with injected gate inputs; never run on a real native-USB bench | host | 169 |
 | `GET /study/{id}/stream/{name}/load` — an outpost capture's per-subject load shares and coverage line, agent-reachable | Shipped — unit-tested against real firmware bytes, **no live study has hit this route yet** | unit | 62 |
 | A study's declared outpost trace mode is read off the DUT's own header frame before step 1 and refused as a `412` if it does not match | Shipped, **validated on hardware** 2026-09-19: a satisfiable declaration ran, an unsatisfiable one was refused naming both bytes before any step, and the header arrived in **~200 ms with no reset** on all three reads | hw | 74 |
 | `POST /bootload` — a signed image into the DUT's MCUboot serial-recovery bootloader over USB CDC ACM, and `/bootload/ports` to declare its two identities | Shipped — **no real bootloader has answered it**: tested end to end against `embarch-smp`'s simulator only, and every timeout is a placeholder | unit | 77 |
@@ -282,6 +283,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | `src/agent.rs`: `render_containerfile` and `west_mounts` for the agent's image — **no image was ever built; SDK URL, package list and `west list` format are from memory** | Built, unused | no | 64 |
 | `src/agent.rs`: `render_entrypoint_agent`, the container entrypoint half that clones the repo, links `embarch/` and registers the MCP server — **no container started; git and claude behaviour from memory** | Built, unused | no | 66 |
 | `embarch agent up`, `down`, `status`, `shell` — start, stop, check and enter the agent's container over Docker or Podman — **tested only against a fake runtime; no container was ever started** | Built | no | 67 |
+| `install-core` writes every `core-fingerprint` copy (repos, container definition folders, WSL repos) and `embarch fingerprints --refresh` rewrites them — **tested as text and on a fake host; never run elevated** | Built | no | 74 |
 
 ## embarch-ui
 

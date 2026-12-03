@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- The elevated install writes every `core-fingerprint` copy and `embarch fingerprints --refresh` rewrites them ([decision 74](../embarch-umbrella/decisions/install-core.md)).
 - umbrella: `embarch doctor` check 19 prints the last ten lines of Core's log over `/logs/recent`; informational, never fails the run.
 
 ### Changed
