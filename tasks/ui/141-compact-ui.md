@@ -1,6 +1,6 @@
 # 141 — compact `embarch-ui/spec/tabs.md`
 
-**State:** open
+**State:** claimed by agent/ui/141-compact-ui, 2026-12-03 15:55
 **Scope:** ui
 **Hardware:** none
 **Owner:** no
