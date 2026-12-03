@@ -1,8 +1,7 @@
 # 142 — A finished study's card discards its captures, and the study view shows a discard
 
-**State:** blocked — embarch-core-client has no discard_study or study_log method and its base_url/dispatch are pub(crate), so the UI cannot call either route; mis-filed across embarch-api
-
-**Unparks when:** EMB-664 lands CoreClient::discard_study and study_log in embarch-api
+**State:** blocked — embarch-core-client has no discard_study or study_log method and its base_url/dispatch are pub(crate), so the UI cannot call either route; split without checking the client, which is the supervisor's miss
+**Unparks when:** the `api` task split from EMB-664 lands `CoreClient::discard_study` and `study_log` in `embarch-core-client`
 **Source:** Linear EMB-635; `embarch-core/open.md` ("`embarch-ui` alone sends the person's token ... and does not call the discard yet"); `embarch-core` decision 112.
 **Issue:** EMB-635
 **Scope:** ui
