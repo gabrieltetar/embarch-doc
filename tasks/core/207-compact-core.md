@@ -1,6 +1,6 @@
 # 207 — compact `embarch-core/decisions/test-run-publish.md`
 
-**State:** claimed by agent/core/207-compact-core, 2026-12-03 14:57
+**State:** done — decision 149 resumed-pair and Measured trimmed; 11,060 to 10,538 B, out of reserve
 **Scope:** core
 **Hardware:** none
 **Owner:** no
@@ -15,5 +15,5 @@
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can 149's Measured block shrink to a pointer at the tests?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can 149's Measured block shrink to a pointer at the tests?
