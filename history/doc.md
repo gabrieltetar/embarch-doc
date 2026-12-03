@@ -2,6 +2,10 @@
 
 **Status:** active, 2026-09-02. Assembled from `changelog.d/` fragments by `scripts/build_changelog.py`; newest window first. Capped at 20 KB: over that, whole windows roll off the end, oldest first — never the newest, so a single over-cap window stays and says so — into [archive/](archive/).
 
+## 2026-12
+
+### Changed
+- The agent guide gains §1.2, what an LLM agent in its container has and never has; the HIL guide stops telling it to assume the engineer's file reach there (doc/103).
 ## 2026-11
 
 ### Added
