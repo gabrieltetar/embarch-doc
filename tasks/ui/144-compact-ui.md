@@ -1,6 +1,6 @@
 # 144 — compact `embarch-ui/decisions/live-study.md`
 
-**State:** claimed by agent/ui/144-compact-ui, 2026-12-03 12:58
+**State:** done — live-study.md 11994 -> under reserve; 33 and 60 measured passages now point at tests
 **Scope:** ui
 **Hardware:** none
 **Owner:** no
@@ -15,5 +15,5 @@
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can 33's and 60's measured passages shrink to a pointer at the tests?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can 33's and 60's measured passages shrink to a pointer at the tests?
