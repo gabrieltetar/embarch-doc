@@ -1,6 +1,6 @@
 # 058 — `last_session`'s handoff line goes to the folder's desk, and the tool stops claiming to be read-only
 
-**State:** claimed by agent/chat/058-handoff-line-uses-the-folders-desk, 2026-12-03 03:36
+**State:** done — handoff client follows the folder rule (folderDeskEndpoint; CLI via --settings); last_session drops readOnlyHint
 **Source:** Linear EMB-659; the reviewer's two non-findings on `chat/055` (`supervisor-log.md`, 2026-12-03 02:39).
 **Issue:** EMB-659
 **Scope:** chat
@@ -18,10 +18,10 @@ Route the handoff client through the same folder rule as the panel's other desk 
 
 ## Done when
 
-- [ ] With a folder rule naming a second desk, a test shows the handoff line posted to that desk, not the default one.
-- [ ] `LAST_SESSION_TOOL` no longer claims to be read-only, or a decision in `embarch-chat/decisions/` says why it still does.
-- [ ] `embarch-chat/spec/handoff.md` (and `interfaces.md` if the tool's annotations are listed there) say which desk the line goes to.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] With a folder rule naming a second desk, a test shows the handoff line posted to that desk, not the default one.
+- [x] `LAST_SESSION_TOOL` no longer claims to be read-only, or a decision in `embarch-chat/decisions/` says why it still does.
+- [x] `embarch-chat/spec/handoff.md` (and `interfaces.md` if the tool's annotations are listed there) say which desk the line goes to.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 
