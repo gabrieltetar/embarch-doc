@@ -1,6 +1,6 @@
 # 216 — compact `embarch-core/open.md`
 
-**State:** claimed by agent/core/216-compact-core, 2026-12-03 16:29
+**State:** done — open.md 4,093 to under 3,919 B by wording cuts
 **Scope:** core
 **Hardware:** none
 **Owner:** no
@@ -19,5 +19,5 @@ Out of reserve means 3,919 B or less. Wording first: shorten items whose work is
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`).
-- [ ] The human question is answered in the commit message: can a reader tell what is built from what is open after the pass?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`).
+- [x] The human question is answered in the commit message: can a reader tell what is built from what is open after the pass?
