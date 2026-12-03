@@ -35,7 +35,7 @@ The first flash of any dev bench that carries MCUboot is two hand calls today, a
 
 ## Hardware-verification debt
 
-Not run, no board touched. Needs: a real first flash of an nRF52840 DK dev bench with MCUboot from a sysbuild build (`build-dev-bench` then `flash-dev-bench`, no `--firmware-path`), confirming `domains.yaml` lists MCUboot before the app and that the board boots; then an SMP update. Decision 161 records the order and the unsigned-domain choice as assumed.
+Not run, no board touched. Needs: a real first flash of an nRF52840 DK dev bench with MCUboot from a sysbuild build (`build-dev-bench` then `flash-dev-bench`, no `--firmware-path`), confirming MCUboot is flashed first (from `flash_order`; the `domains` list puts the app first in a real build, corrected by the leg at landing) and that the board boots; then an SMP update. Decision 161 records the order and the unsigned-domain choice as assumed.
 
 ## Notes
 
