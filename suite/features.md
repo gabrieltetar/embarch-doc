@@ -78,6 +78,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | Core refuses every gated call but a study's cancel while it cannot write its call log, starts no new host-study step, and keeps a reserved tail for the safe-off | Built — **unit tests with a failing-store seam only; the Windows free-space call compiled on no Linux build; a device study is not stopped** | unit | 158 |
 | The call log has a quota in bytes (default 1 GiB, kept in the store): at 90 % the agent's gated calls are refused `503`, at 100 % the person's too, a cancel and the safe-off never; `PUT /call-log/quota` is the person's | Built — **unit tests only; the 1 GiB and the 90 % and 100 % marks are chosen by the owner, not measured; no client sends the route yet** | unit | 161 |
 | Core holds each enrolled board's debug probe while a lease or study is live, and the signed record lists them | Built — **a Core call and a vendor tool close and reopen the probe, so those windows are not covered; fake-opener tests only, no real probe** | unit | 159 |
+| The engineer's statement that the agent runs in a container, kept by Core as a dated run-log entry (`GET /statement`, person-only card and `PUT`, in `/status`) | Built — **unit tests only; whether the report may lean on it is the label's, not built here, and no passkey touch yet** | unit | 165 |
 
 ## embarch-api
 
