@@ -1,6 +1,6 @@
 # 202 — A run's signed record names the container statement in force
 
-**State:** open
+**State:** claimed by agent/core/202-a-runs-signed-record-names-the-container-statement, 2026-12-03 01:47
 **Source:** Linear EMB-452; `notes/hil/12-prevention.md` (the report "says what Core saw, not where the agent ran", the label carrying "the engineer's statement ... shown with its date"); `notes/hil/06-report-and-publish.md` ("Publish": `report-data.json` is written from Core's run log and signed records).
 **Issue:** EMB-452
 **Scope:** core
