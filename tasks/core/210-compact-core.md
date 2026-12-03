@@ -1,6 +1,6 @@
 # 210 — compact `embarch-core/spec.md`
 
-**State:** claimed by agent/core/210-compact-core, 2026-12-03 15:55
+**State:** done — spec.md 9203 -> 9027 B, out of reserve
 **Scope:** core
 **Hardware:** none
 **Owner:** no
@@ -17,5 +17,5 @@
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: which of the spec's mission paragraphs now only repeat their decisions file and can become a pointer?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: which of the spec's mission paragraphs now only repeat their decisions file and can become a pointer?

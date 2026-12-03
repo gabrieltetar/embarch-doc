@@ -18,7 +18,7 @@ embarch-api --HTTP+Bearer--> embarch-core --probe-rs/serialport--> DUT hardware
                      embarch-core CLI (same machine)
 ```
 
-Reached two ways — over HTTP by `embarch-api`, and by its own CLI (`run`/`install`/`uninstall`/`start`/`stop`/`update`/`detect-dev-bench`/`chip-list`/`flash-backend`/`logs`/`dev-bench-logs`). Both converge on the same modules and the same `hw_lock`; there is no separate "CLI mode" code path.
+Reached over HTTP by `embarch-api` and by its own CLI (`run`/`install`/`uninstall`/`start`/`stop`/`update`/`detect-dev-bench`/`chip-list`/`flash-backend`/`logs`/`dev-bench-logs`). Both converge on the same modules and the same `hw_lock`; there is no separate CLI code path.
 
 ## 2. Invariants
 
@@ -34,8 +34,8 @@ Reached two ways — over HTTP by `embarch-api`, and by its own CLI (`run`/`inst
 - **Raw bytes are written before any decode is attempted.** A failed decode costs a rendering, never a capture.
 - **A refusal renders nothing rather than guessing.** A manifest that does not verify costs the *names* in a trace, not the trace; an unverifiable time join stamps nothing.
 - **Core keeps a persisted record of what it flashed, not of what the chip holds** (`flashed-images.jsonl` beside the run log, re-read at start so `last_images` survives a restart, decision 93). It is history: an old entry is what Core flashed, and a readback answers what the chip holds, so it is not the write-ahead state this suite forbids. A manifest binding still lives only as long as the study that made it.
-- **`GET /status` says which build answered.** `core_version` is compiled in from `CARGO_PKG_VERSION`, so a caller learns the deployed binary's version **over HTTP** without running it. Consumers **warn** on a skew, never refuse (decision 13). There is no hand-bumped `contract_version` beside it.
-- **Errors are plain text on every non-2xx except `POST /validate`**, so outside that one route an error's *kind* is only its HTTP status. `/validate` renders a `TopologyMismatch` as JSON with a `kind` field on both its `409` and its `503` (decision 59); details: [interfaces.md](interfaces.md). The designed `{code, message, cause}` body for every route is deferred as cross-repo work (decision 12).
+- **`GET /status` says which build answered.** `core_version` is compiled in from `CARGO_PKG_VERSION`, so a caller learns the deployed binary's version **over HTTP** without running it. Consumers **warn** on a skew, never refuse (decision 13).
+- **Errors are plain text on every non-2xx except `POST /validate`**, so outside that one route an error's *kind* is only its HTTP status. `/validate` renders a `TopologyMismatch` as JSON with a `kind` field on both its `409` and its `503` (decision 59); details: [interfaces.md](interfaces.md). The `{code, message, cause}` body is deferred (decision 12).
 - **Default bind is `127.0.0.1`.** Widening is `embarch-umbrella setup`'s job, per detected topology.
 
 ## 3. Deployment
@@ -58,4 +58,4 @@ Board identity, enrollment, hardware-ID readback and dev-bench port detection ar
 
 ## 5. Constants and knobs
 
-[interfaces/constants.md](interfaces/constants.md): every value with its `[measured]`/`[assumed]` tag and provenance, and the on-disk path convention (`%ProgramData%\embarch\` on Windows, `/var/lib/embarch/` elsewhere). Split out of this file on 2026-09-09 (`tasks/core/030`).
+[interfaces/constants.md](interfaces/constants.md): every value with its `[measured]`/`[assumed]` tag and provenance, and the on-disk path convention (`%ProgramData%\embarch\` on Windows, `/var/lib/embarch/` elsewhere).
