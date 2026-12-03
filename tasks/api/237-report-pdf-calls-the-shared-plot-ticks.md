@@ -1,6 +1,6 @@
 # 237 — `report_pdf` calls the shared crate's `plot_ticks` and deletes its copy
 
-**State:** open — `embarch-study-designer` exports `plot_ticks` under `pdf-text` since `study-designer/106` landed; `embarch-api`'s `pdf` feature already turns `pdf-text` on.
+**State:** claimed by agent/api/237-report-pdf-calls-the-shared-plot-ticks, 2026-12-03 11:25
 **Source:** Linear EMB-627; `embarch-study-designer/interfaces/hil-pdf.md` ("One implementation"); `embarch-api/open/unmeasured-details.md` ("`plot_ticks` still lives here").
 **Issue:** EMB-627
 **Scope:** api
