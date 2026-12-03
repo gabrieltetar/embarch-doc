@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- A test restores a swept resumed pair through the later run's id and republishes it as revision 2; no defect found (decision 168).
 - Publish labels a person's acts "agent in a container" when the engineer's statement held all run; adds attestation.statement ([170](../embarch-core/decisions/publish.md)).
 - A resumed Test run publishes with the run it resumes as one zip: latest verdict per test, both records, a published entry for each run ([149](../embarch-core/decisions/test-run-publish.md)).
 - PUT /test-runs/{id}/restore/{name} hands a swept Test run's files back, digest-checked, to republish it ([decision 168](../embarch-core/decisions/test-run-restore.md)).
