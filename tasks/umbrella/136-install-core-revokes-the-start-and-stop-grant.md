@@ -1,6 +1,6 @@
 # 136 — `install-core` can revoke the start-and-stop grant it installed
 
-**State:** open
+**State:** claimed by agent/umbrella/136-install-core-revokes-the-start-and-stop-grant, 2026-12-03 14:29
 **Source:** Linear EMB-668; `embarch-umbrella` decisions 72 (`decisions/install-core-platforms.md`), 75 and 76 (`decisions/container-statement.md`).
 **Issue:** EMB-668
 **Scope:** umbrella
