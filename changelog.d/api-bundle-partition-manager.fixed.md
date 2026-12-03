@@ -1,0 +1,1 @@
+- `bundle` reads a Partition Manager build's MCUboot and application ranges from `partitions.yml`, falling back to `zephyr.dts`.

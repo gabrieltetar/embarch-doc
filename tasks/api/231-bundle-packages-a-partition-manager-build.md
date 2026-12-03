@@ -1,6 +1,6 @@
 # 231 — `bundle` packages a Partition Manager build
 
-**State:** claimed by agent/api/231-bundle-packages-a-partition-manager-build, 2026-12-03 00:32
+**State:** done — bundle reads partitions.yml for Partition Manager builds, devicetree otherwise; serde_yaml added to the root crate
 **Source:** Linear EMB-564, filed from an audit while packaging a debug build for an engineer to flash with their own probe.
 **Issue:** EMB-564
 **Scope:** api
@@ -19,11 +19,11 @@ Every sysbuild image for a Partition Manager board is refused today, so a bench 
 
 ## Done when
 
-- [ ] `bundle` packages a Partition Manager build, checking its MCUboot and application ranges from `partitions.yml`.
-- [ ] A test covers a build directory with `partitions.yml` and no devicetree partition labels.
-- [ ] The refusal, when neither source names the partitions, says which files it looked in.
-- [ ] `embarch-api`'s docs that describe `bundle`'s partition check say where it reads the ranges from; edit in place.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+- [x] `bundle` packages a Partition Manager build, checking its MCUboot and application ranges from `partitions.yml`.
+- [x] A test covers a build directory with `partitions.yml` and no devicetree partition labels.
+- [x] The refusal, when neither source names the partitions, says which files it looked in.
+- [x] `embarch-api`'s docs that describe `bundle`'s partition check say where it reads the ranges from; edit in place.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
 
 ## Dispatch note
 
