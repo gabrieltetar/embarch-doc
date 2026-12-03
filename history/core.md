@@ -14,6 +14,7 @@
 - Core keeps the person's statement of where the agent runs: GET /statement, person-only card and PUT, in the run log and /status (decision 165).
 
 ### Changed
+- Core's spec.md is compacted: CLI wording, a history note and two restated sentences cut; no behaviour change.
 - Compacted embarch-core/decisions/publish.md out of reserve: 116's file lists now point at interfaces/publish.md.
 - Dev-bench studies and /dev-bench/hello start with the probe unplugged when the control link is native USB; a probe-carried link is refused naming why (core decision 169).
 - Compacted core interfaces/hardware.md: the /status row keeps the field set and test pointer, field rationale left to decisions 13, 67, 68, 93, 129, 162, 165.
