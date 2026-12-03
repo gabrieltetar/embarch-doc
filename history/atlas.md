@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Added
+- - `embarch-atlas live write-back --via study|test --zip` writes a fact from a published zip, verified with `embarch-api verify` each time it is shown; atlas `DESIGN.md` "Live".
+
 ### Fixed
 - Atlas live reads name the core's halt from Core's `found` field, not the removed `halted`; an answer with neither says the halt state is unknown (EMB-312).
 ## 2026-11
