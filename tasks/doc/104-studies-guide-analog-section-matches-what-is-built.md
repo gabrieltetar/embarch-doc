@@ -1,6 +1,6 @@
 # 104 — The studies guide's analog section matches what is built and what was measured
 
-**State:** claimed by agent/doc/104-studies-guide-analog-section-matches-what-is-built, 2026-12-03 14:57
+**State:** done — status.d fragment carries the §5 replacement; supervisor applies at the fold
 **Source:** Linear EMB-569; `suite/studies-guide.md` §5 "Recording an audio-rate analog signal"; `embarch-dev-bench` decisions 66 and 70 (`decisions/analog.md`) and `open/analog.md`.
 **Issue:** EMB-569
 **Scope:** doc
@@ -28,5 +28,5 @@ When this is done, §5 says what is built now and what has been measured, each f
 
 ## Done when
 
-- [ ] The fragment's §5 matches what is built and what the first session measured, each claim citing the decision or issue it comes from.
-- [ ] `scripts/check-docs.py` green on the branch, `changelog.d/doc-*` fragment dropped, task closed.
+- [x] The fragment's §5 matches what is built and what the first session measured, each claim citing the decision or issue it comes from.
+- [x] `scripts/check-docs.py` green on the branch, `changelog.d/doc-*` fragment dropped, task closed.
