@@ -37,55 +37,7 @@ Each has four capped docs: `spec.md` for what is true now, `decisions.md` for wh
 
 ## 4. Architecture sketch
 
-```
-Claude Code                    human, direct:                  human, in a browser:
-(embarch-chat library)         `embarch-api <subcommand> ...`  http://127.0.0.1:4890
-      |                                   |                             |
-      | MCP (stdio)                       |                             |
-      v                                   v                             v
-                  embarch-api                                    embarch-ui
-                        \                                           /
-                         \___ embarch-core-client (HTTP+Bearer) ___/
-                                          |
-                                          v
-                              embarch-core --probe-rs/serialport--> hardware
-                                          |
-                                          | serial (COBS-framed postcard)
-                                          v
-                                 embarch-dev-bench firmware
-                          (BLE central/peripheral; power sampling deferred)
-
-                                         the one signal that skips the bench:
-   DUT firmware (embarch-outpost compiled in) --UART, TX-only--> USB bridge --> embarch-core
-                                          "dev-bench bypass" — a declared route, not a workaround
-
-setup and verification, off to the side and out of the runtime path entirely:
-
-`embarch setup|init|doctor|status|up|deploy-core`  ->  writes embarch-api's config, installs
-   (embarch-umbrella)                                  Core's OS service, registers the MCP
-                                                       server, diagnoses the whole chain
-```
-
-**`embarch-api` and `embarch-ui` are peers, not layers**: the UI is Core's second HTTP+Bearer client, not a front end on the API. It enrols probes, declares signals and posts studies directly ([embarch-ui/spec.md](embarch-ui/spec.md)), with no `embarch-api` in the path and, deliberately, no `probe-rs` or `serialport` in its tree. Both reach Core through one crate, **`embarch-core-client`**, so that path has one implementation rather than two that drift; it lives *inside* the `embarch-api` repo, a packaging fact and not a dependency on the API binary.
-
-**Umbrella is not a runtime hop, by design**: it sets the stack up and diagnoses it, then gets out of the way — **a working machine keeps working if the `embarch` binary is deleted.** It is *not* the process an MCP client spawns. Its `doctor` calls Core through `embarch-core-client`, but only to diagnose one; nothing hardware-facing runs through it.
-
-**`embarch-chat` is not a separate hop either** — its panel runs Claude Code itself, and its library is skills and commands an agent loads directly.
-
-**Edges the sketch leaves out**, checked against the code (EMB-304). Only the atlas's is on the path to hardware, through Core:
-
-| From → to | How | Hard or soft |
-|---|---|---|
-| api → desk | HTTP: the session's desk as default project | soft: reads the desk's `desks.json` |
-| ui → desk | the Desk tab's `/api/desk/*` proxy | soft: that tab only |
-| atlas → api CLI | a subprocess: live register reads, Core's state | hard for the live tools |
-| chat → desk | HTTP with the desk's token | soft: sent once the desk is back |
-| chat → ui | its launcher runs `systemctl --user` on `embarch-ui.service` | soft: the launcher only |
-| desk → promptu | runs `promptu` for the Promptu panel | soft: a 503 naming it |
-
-**Two crates touch hardware, and their split is the invariant — not one process, and not the API.** [`embarch-topology`](embarch-topology/spec.md)'s `hardware` feature decides *which* device: it enumerates probes and ports and checks a board's recorded identity, opening a probe only to read it and never a port. `embarch-core` opens the rest, every probe session (through topology's `attach`) and every serial port, once topology has matched it ([decision 8](embarch-topology/decisions.md)); `embarch-smp` opens nothing. The topology CLI links the same feature standalone, so a human sees exactly Core's validation, and refuses enrol and validate while a Core is reachable or registered (decision 28). Umbrella's `doctor` reads `/sys/bus/usb/devices`, opening nothing.
-
-**This replaced "topology is the only code that touches `probe-rs` or a port"**, which Core's own opens falsified. One validation, one opener per kind of access, many callers.
+Moved to [suite/architecture.md](suite/architecture.md) on 2026-12-03, verbatim: the component sketch, why `embarch-api` and `embarch-ui` are peers and umbrella and `embarch-chat` are not runtime hops, the edges the sketch leaves out, and the two crates that touch hardware.
 
 ## 5. Principles carried across the suite
 
@@ -120,6 +72,7 @@ setup and verification, off to the side and out of the runtime path entirely:
 | [suite/agent-guide.md](suite/agent-guide.md) | Driving EmbArch from Claude Code, and which of its MCP tools should ask you first |
 | [suite/studies-guide.md](suite/studies-guide.md) | Studies, the dev bench, and [DUT traces](suite/trace-guide.md) |
 | [suite/hil-guide.md](suite/hil-guide.md) | The HIL guide, for the agent first: the trust claim, choosing a mode, and a Study from question to verified zip |
+| [suite/architecture.md](suite/architecture.md) | The architecture sketch: who links whom, and which crates touch hardware |
 | [suite/features.md](suite/features.md) | Every feature and **how far it is actually verified** |
 | [suite/roadmap.md](suite/roadmap.md) | What shipped, what is in flight, what is deferred |
 | [embarch-decision-reversals.md](embarch-decision-reversals.md) | **Assumptions reality has already overturned** — the best predictor of which remaining ones to distrust |
