@@ -2,7 +2,7 @@
 
 **State:** blocked — publish is still moving: the verify pair api/244 lands with core/211
 
-**Unparks when:** api/244 and core/211 are landed and no further publish unit is queued
+**Unparks when:** api/244 is landed and no further publish unit is queued
 **Scope:** core
 **Hardware:** none
 **Owner:** no
