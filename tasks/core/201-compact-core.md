@@ -1,6 +1,6 @@
 # 201 — compact `embarch-core/interfaces/hardware.md`
 
-**State:** open
+**State:** claimed by agent/core/201-compact-core, 2026-12-03 12:31
 **Scope:** core
 **Hardware:** none
 **Owner:** no
