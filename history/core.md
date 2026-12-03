@@ -7,6 +7,9 @@
 ### Changed
 - Core asserts at compile time that its exchange write cap equals topology's safe-off line cap; changing either alone fails the build.
 
+### Fixed
+- GET /studies lists a session study waiting at its Start prompt as running, before it has a results directory (decision 127).
+
 ### Removed
 - `/live/mem-read` no longer answers the deprecated `halted`; `found`, `left` and `halt_count` say what the read did ([decision 97](../embarch-core/decisions/live-read.md)).
 ## 2026-11
