@@ -1,6 +1,6 @@
 # 105 — The guides say a J-Link must be on WinUSB before probe-rs can enroll it
 
-**State:** open
+**State:** claimed by agent/doc/105-guides-say-a-j-link-needs-winusb-for-probe-rs, 2026-12-03 15:03
 **Source:** Linear EMB-560; `embarch-core` decision 36 (`decisions/flash-backend.md`, a backend per chip family); `suite/user-guide.md`'s bench setup; `suite/studies-guide.md`'s dev-bench section.
 **Issue:** EMB-560
 **Scope:** doc
