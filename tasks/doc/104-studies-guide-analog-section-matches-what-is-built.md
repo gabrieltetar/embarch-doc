@@ -1,6 +1,6 @@
 # 104 — The studies guide's analog section matches what is built and what was measured
 
-**State:** open
+**State:** claimed by agent/doc/104-studies-guide-analog-section-matches-what-is-built, 2026-12-03 14:57
 **Source:** Linear EMB-569; `suite/studies-guide.md` §5 "Recording an audio-rate analog signal"; `embarch-dev-bench` decisions 66 and 70 (`decisions/analog.md`) and `open/analog.md`.
 **Issue:** EMB-569
 **Scope:** doc
