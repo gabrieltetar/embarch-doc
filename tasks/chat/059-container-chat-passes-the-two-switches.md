@@ -1,6 +1,6 @@
 # 059 — a container chat passes the file-checkpoint and rerun switches
 
-**State:** claimed by agent/chat/059-container-chat-passes-the-two-switches, 2026-12-03 10:31
+**State:** done — containerExecArgs passes the three switches as -e pairs; golden tests; decision 122 and open.md updated, open.md compacted out of reserve
 **Source:** Linear EMB-606; decision 122 (`embarch-chat/decisions/logins.md`); `embarch-chat/open.md` ("A container login (122)").
 **Issue:** EMB-606
 **Scope:** chat
@@ -16,11 +16,11 @@ Decision 122 starts a container login's `claude` with `<runtime> exec -i -u agen
 
 ## Done when
 
-- [ ] A container chat's spawn arguments carry `-e CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true`, and a rerun's carry the two resume variables too, checked by a golden test in `test/container.test.mjs`.
-- [ ] A test sets a host token and a desk variable in the spawn environment and finds neither in the `exec` arguments nor in the client's environment.
-- [ ] A host (non-container) chat's spawn is unchanged.
-- [ ] Decision 122 and `embarch-chat/open.md` say the switches are passed and that their behaviour in a real container is still unverified.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A container chat's spawn arguments carry `-e CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true`, and a rerun's carry the two resume variables too, checked by a golden test in `test/container.test.mjs`.
+- [x] A test sets a host token and a desk variable in the spawn environment and finds neither in the `exec` arguments nor in the client's environment.
+- [x] A host (non-container) chat's spawn is unchanged.
+- [x] Decision 122 and `embarch-chat/open.md` say the switches are passed and that their behaviour in a real container is still unverified.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 
