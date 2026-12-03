@@ -1,6 +1,6 @@
 # 057 — The webview font check passes whichever way the browser serializes the family name
 
-**State:** claimed by agent/chat/057-webview-font-check-accepts-either-serialization, 2026-12-03 02:46
+**State:** done — font check accepts either quote serialization
 **Source:** Linear EMB-658; found gating `chat/055` on its merge result.
 **Issue:** EMB-658
 **Scope:** chat
@@ -19,10 +19,14 @@ The gate runs `test:webview` on every chat unit; a check red on `main` teaches w
 
 ## Done when
 
-- [ ] `npm run test:webview` passes the font check on `main` in the gate's headless Firefox.
-- [ ] The check still fails when the page's text is not set in IBM Plex Sans (show it once, for example by pointing the assertion at another family locally, and say so in the task file).
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+- [x] `npm run test:webview` passes the font check on `main` in the gate's headless Firefox.
+- [x] The check still fails when the page's text is not set in IBM Plex Sans (show it once, for example by pointing the assertion at another family locally, and say so in the task file).
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
 
 ## Dispatch note
 
 `embarch-chat/open.md` is in reserve (4,058 of 5,120 B) and parked under `tasks/chat/056-compact-chat.md` (`In flux: yes`): leave it alone. Near-limit decisions, if you edit one: `launcher#123` 36 B, `promptu#96` 204 B left. If your work pushes a file into reserve, file `tasks/chat/<NNN>-compact-chat.md` in the same commit.
+
+## Result
+
+Assertion is now `/^"?IBM Plex Sans"?, sans-serif$/`. The page was set in IBM Plex Sans; only the serialization differed. Negative shown locally: pointing it at `Inter` failed the check (1 FAILED), then reverted. `npm run test:webview` all checks passed; `npm test` 461 pass, 0 fail, 3 skipped.
