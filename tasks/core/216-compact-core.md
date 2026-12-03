@@ -1,6 +1,6 @@
 # 216 — compact `embarch-core/open.md`
 
-**State:** open
+**State:** claimed by agent/core/216-compact-core, 2026-12-03 16:29
 **Scope:** core
 **Hardware:** none
 **Owner:** no
