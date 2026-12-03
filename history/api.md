@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- Core client gains discard_study and study_log (the person's surface until EMB-605); decision 157.
 - person mirror fills the person's embarch/ from Core's definitions, results, call log and the agent's outbox ([decision 155](../embarch-api/decisions/person-mirror-command.md)).
 - Added `embarch-api person statement [--container yes|no]`: the person states or clears where the agent runs, from a terminal ([tools-person](../embarch-api/interfaces/tools-person.md)).
 - embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
