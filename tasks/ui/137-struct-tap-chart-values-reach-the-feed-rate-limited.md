@@ -1,6 +1,6 @@
 # 137 — A struct tap's chart values reach the Live Study feed rate-limited
 
-**State:** claimed by agent/ui/137-struct-tap-chart-values-reach-the-feed-rate-limited, 2026-12-03 00:32
+**State:** done — struct tap chart values reach the feed one row per second of the tap clock via take_feed_counts
 **Source:** Linear EMB-655, filed by a worker while fixing the same per-event feed flood for analog `SampleBatch` frames (EMB-653).
 **Issue:** EMB-655
 **Scope:** ui
@@ -19,10 +19,10 @@ The feed ring is what a reopened tab reads, so at a fast notify rate a struct ta
 
 ## Done when
 
-- [ ] A unit test feeds 3 s of `StructChartValue` events at 100 per second and the session's feed holds at most 4 rows from that tap.
-- [ ] Every one of those events still produces a `samples` frame that carries its point (asserted in the same or a sibling test).
-- [ ] `embarch-ui`'s docs that describe the feed's rate limit (spec or the decision the `SampleBatch` fix amended) name struct taps too; edit in place, no new decision unless the behaviour differs from the `SampleBatch` rule.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+- [x] A unit test feeds 3 s of `StructChartValue` events at 100 per second and the session's feed holds at most 4 rows from that tap.
+- [x] Every one of those events still produces a `samples` frame that carries its point (asserted in the same or a sibling test).
+- [x] `embarch-ui`'s docs that describe the feed's rate limit (spec or the decision the `SampleBatch` fix amended) name struct taps too; edit in place, no new decision unless the behaviour differs from the `SampleBatch` rule.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
 
 ## Dispatch note
 
