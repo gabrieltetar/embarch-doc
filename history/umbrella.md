@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Added
+- umbrella: `embarch doctor` check 19 prints the last ten lines of Core's log over `/logs/recent`; informational, never fails the run.
+
 ### Changed
 - doctor reads ProjectConfig from embarch-firmware-build; the hand copy and its shadow drift test are gone (mirrors 20).
 
