@@ -1,6 +1,6 @@
 # 209 — A dev-bench study on a native-USB control link starts with the bench's probe unplugged
 
-**State:** open
+**State:** claimed by agent/core/209-a-native-usb-dev-bench-study-starts-without-its-probe, 2026-12-03 12:58
 **Source:** Linear EMB-568; `embarch-dev-bench` decisions 62 and 63 (`embarch-dev-bench/decisions/analog.md`).
 **Issue:** EMB-568
 **Scope:** core
