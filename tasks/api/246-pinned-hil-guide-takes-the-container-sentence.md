@@ -1,6 +1,6 @@
 # 246 — The pinned HIL guide takes the suite guide's container sentence
 
-**State:** open
+**State:** claimed by agent/api/246-pinned-hil-guide-takes-the-container-sentence, 2026-12-03 15:25
 **Source:** `embarch-api/decisions/guide.md` — decision 108: "the edit lands in `suite/hil-guide.md` (an `embarch-doc` unit), then the same text is copied over `guide/hil-guide.md` in an `embarch-api` unit"; `doc/103` (2026-12-03) rewrote `suite/hil-guide.md`'s "What the engineer's container statement excludes is not settled yet" paragraph and no `embarch-api` unit followed.
 **Scope:** api
 **Hardware:** none
