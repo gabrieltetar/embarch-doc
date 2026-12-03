@@ -1,6 +1,6 @@
 # 241 — compact `embarch-api/interfaces/studies.md`
 
-**State:** claimed by agent/api/241-compact-api, 2026-12-03 14:57
+**State:** done — studies.md out of reserve; two cold clauses cut
 **Scope:** api
 **Hardware:** none
 **Owner:** no
@@ -15,5 +15,5 @@
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: is any route described here that no decision or tool table also states?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: is any route described here that no decision or tool table also states?
