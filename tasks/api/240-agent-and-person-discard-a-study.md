@@ -1,6 +1,6 @@
 # 240 — An agent and the person can discard a study's captures
 
-**State:** open
+**State:** claimed by agent/api/240-agent-and-person-discard-a-study, 2026-12-03 12:58
 **Source:** Linear EMB-605; `embarch-core` decision 112 (`embarch-core/decisions/run-log.md`); `embarch-api` decision 157 (`decisions/study-discard-and-log.md`); `embarch-core/open.md`.
 **Issue:** EMB-605
 **Scope:** api
