@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Changed
+- Guides say a J-Link reached through probe-rs on Windows needs the WinUSB driver before enroll-probe, with the error it prevents (user and studies guides).
 - The studies guide's analog section says what is built and what the first nRF52840 DK session measured, with the data-channel fix that followed it (doc/104, EMB-569).
 - The agent guide gains §1.2, what an LLM agent in its container has and never has; the HIL guide stops telling it to assume the engineer's file reach there (doc/103).
 ## 2026-11
