@@ -1,6 +1,6 @@
 # 066 — `embarch.md` is in reserve
 
-**State:** open
+**State:** claimed by agent/suite/066-compact-suite, 2026-12-03 01:39 — window ts 1796283092.303539 closed 01:01, silent
 **Source:** EmbArchOS's rows in §3 and §6, the proposal's §6 row replaced when it folded into `embarch-os/` (2026-12-01): 23,027 B before, 23,427 B after; the reserve starts at 23,040 B (cap 25,600 B).
 **Scope:** suite
 **Hardware:** none
