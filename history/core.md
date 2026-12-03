@@ -19,6 +19,7 @@
 - Core asserts at compile time that its exchange write cap equals topology's safe-off line cap; changing either alone fails the build.
 
 ### Fixed
+- The open list no longer names the restart reconcile as unbuilt: Core seals a run a restart left started as interrupted at start (decision 153).
 - A device study now stops with StudyStop when Core cannot write its call log; the job reason and a session's ended_by (call_log) say so. Decision 158.
 - A resumed pair's earlier run can no longer be published alone: Core answers 409 naming the later run (core decision 149).
 - GET /studies lists a session study waiting at its Start prompt as running, before it has a results directory (decision 127).
