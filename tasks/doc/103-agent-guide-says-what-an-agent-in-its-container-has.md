@@ -1,6 +1,6 @@
 # 103 — The agent guide says what an agent in its container has
 
-**State:** claimed by agent/doc/103-agent-guide-says-what-an-agent-in-its-container-has, 2026-12-03 14:29
+**State:** done — status.d fragments carry agent-guide §1.2 and the hil-guide replacement
 **Source:** Linear EMB-463; `embarch-umbrella` decisions 62, 63, 64 (`decisions/agent-container.md`), 66 (`decisions/agent-clone.md`) and 67 (`decisions/agent-runtime.md`); `suite/hil-guide.md` ("What the engineer's container statement excludes is not settled yet").
 **Issue:** EMB-463
 **Scope:** doc
@@ -29,7 +29,7 @@ When this is done, the agent guide has a **§1.2 "In the agent's container"**, a
 
 ## Done when
 
-- [ ] The fragment's §1.2 names every mount `embarch-umbrella/decisions/agent-container.md` lists, and nothing else.
-- [ ] It says the person's token is never in the container, in those words.
-- [ ] The fragment carries the `hil-guide.md` sentence's replacement.
-- [ ] `scripts/check-docs.py` green on the branch, `changelog.d/doc-*` fragment dropped, task closed.
+- [x] The fragment's §1.2 names every mount `embarch-umbrella/decisions/agent-container.md` lists, and nothing else.
+- [x] It says the person's token is never in the container, in those words.
+- [x] The fragment carries the `hil-guide.md` sentence's replacement.
+- [x] `scripts/check-docs.py` green on the branch, `changelog.d/doc-*` fragment dropped, task closed.
