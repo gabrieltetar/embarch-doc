@@ -1,6 +1,6 @@
 # 133 — The elevated install writes every `core-fingerprint` copy, and a refresh rewrites them
 
-**State:** open
+**State:** claimed by agent/umbrella/133-install-writes-every-fingerprint-copy, 2026-12-03 12:58
 **Source:** Linear EMB-449; `notes/hil/12-prevention.md` ("The root of trust"); `notes/hil/14-implementation-plan.md`; `embarch-umbrella` decisions 69, 70 and 72.
 **Issue:** EMB-449
 **Scope:** umbrella
