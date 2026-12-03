@@ -1,6 +1,6 @@
 # 242 — Switching the dev bench's board builds without a hand step
 
-**State:** claimed by agent/api/242-dev-bench-builds-a-folder-per-board, 2026-12-03 13:25
+**State:** done — bench builds into build/<board>/ and reads artifact_path inside it; decision 160
 **Source:** Linear EMB-561; `embarch-api` decision 32 (`decisions/dev-bench.md`); `embarch-api/interfaces/dev-bench-config.md`.
 **Issue:** EMB-561
 **Scope:** api
@@ -27,7 +27,7 @@ Found bringing up an nRF52840 DK as the dev bench; the bench is generic across b
 
 ## Done when
 
-- [ ] A test resolves the bench build for two boards in one workspace and shows each builds without a refusal from a folder made for the other (no real `west` needed: assert on the command and the folder).
-- [ ] The artifact path the bench flashes from is the one the build wrote, for each board.
-- [ ] `embarch-api`'s spec, `interfaces/dev-bench-config.md` and the CLI and tool descriptions say where the bench builds; the choice is a decision.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A test resolves the bench build for two boards in one workspace and shows each builds without a refusal from a folder made for the other (no real `west` needed: assert on the command and the folder).
+- [x] The artifact path the bench flashes from is the one the build wrote, for each board.
+- [x] `embarch-api`'s spec, `interfaces/dev-bench-config.md` and the CLI and tool descriptions say where the bench builds; the choice is a decision.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
