@@ -1,6 +1,6 @@
 # 236 — a Test-run publish restores a swept run's files before it republishes
 
-**State:** open
+**State:** claimed by agent/api/236-test-run-publish-restores-a-swept-run, 2026-12-03 10:31
 **Source:** Linear EMB-660; `embarch-core` decision 168 (`embarch-core/decisions/test-run-restore.md`); `embarch-api` decision 126 (`embarch-api/decisions/publish-revisions.md`).
 **Issue:** EMB-660
 **Scope:** api
