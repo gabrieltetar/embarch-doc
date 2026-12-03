@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- Test-run `verify` checks a resumed pair's earlier runs, and publish shows Core's refusal for a pair's earlier run without a restore.
 - Core client gains discard_study and study_log (the person's surface until EMB-605); decision 157.
 - person mirror fills the person's embarch/ from Core's definitions, results, call log and the agent's outbox ([decision 155](../embarch-api/decisions/person-mirror-command.md)).
 - Added `embarch-api person statement [--container yes|no]`: the person states or clears where the agent runs, from a terminal ([tools-person](../embarch-api/interfaces/tools-person.md)).
@@ -150,18 +151,3 @@
 - `study-status --follow` and `study_watch` now end on an unknown study id (error naming it) or an `interrupted` study (own outcome, CLI exit 1) instead of waiting forever.
 - An older Core's exchange and flash replies no longer show fabricated written/bytes_read/port_lost/erased values: absent stays absent ([decision 58](../embarch-api/decisions/client-crate.md)).
 - `list_targets` accepts the shortened `<board>.dts` of a single-SoC board and errors with a per-board reason when every board is dropped, not `targets: []`. Decision 86.
-## 2026-09
-
-### Added
-- A follow renders `StreamText` chunks: one line each on the CLI, counted per tap as `text_chunks` in `study_watch`.
-- The shared client mirrors `OutpostRows` and the new event stamps, as `#[serde(default)]` so an older Core still decodes.
-- `CoreClient::list_studies()` reads Core's new `GET /studies` — a past study is reachable without its id.
-- `bootload`, `build_and_bootload` and three bootload-port tools, each with a CLI twin; `[projects.bootload]` config; sysbuild-aware signed-image lookup. Decisions 80, 81.
-- `set-role-board` (CLI and MCP) declares which board type is in a role, over Core's new no-attach route.
-- `unenroll-probe` (CLI and MCP) retracts a role; `enroll-probe` gains `--name` for the board it is enrolling.
-
-### Changed
-- `config`/`zephyr`/`resolve`/`build`/`json_out` move to a shared `embarch-firmware-build` crate `embarch-ui` can reach too (decision 78).
-
-### Fixed
-- Snippet lists keep the order west applies them in; sorting made two different images share one build directory (decision 21).
