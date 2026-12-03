@@ -1,6 +1,6 @@
 # 202 — A run's signed record names the container statement in force
 
-**State:** claimed by agent/core/202-a-runs-signed-record-names-the-container-statement, 2026-12-03 01:47
+**State:** done — observed.statement and changed_during_run sealed into the run record (decision 166); hardware none; native Windows build debt for the owner
 **Source:** Linear EMB-452; `notes/hil/12-prevention.md` (the report "says what Core saw, not where the agent ran", the label carrying "the engineer's statement ... shown with its date"); `notes/hil/06-report-and-publish.md` ("Publish": `report-data.json` is written from Core's run log and signed records).
 **Issue:** EMB-452
 **Scope:** core
@@ -22,12 +22,16 @@ The container-statement chain is being built issue by issue; Core's statement la
 
 ## Done when
 
-- [ ] A fixture run with a statement made before it seals `observed.statement` with that entry's seq and date.
-- [ ] A fixture run with a statement entry appended mid-run names its seq in `changed_during_run`.
-- [ ] A run with no statement seals `null`, and a record sealed before this change still verifies.
-- [ ] `embarch-doc/embarch-core/interfaces/signing.md` gives the field; the decision that records it is named in `spec.md` where signing is described.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A fixture run with a statement made before it seals `observed.statement` with that entry's seq and date.
+- [x] A fixture run with a statement entry appended mid-run names its seq in `changed_during_run`.
+- [x] A run with no statement seals `null`, and a record sealed before this change still verifies.
+- [x] `embarch-doc/embarch-core/interfaces/signing.md` gives the field; the decision that records it is named in `spec.md` where signing is described.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 
 In reserve for `embarch-core`: `interfaces/hardware.md`, 1176 B left (filed as `tasks/core/201`; leave it alone). **Decision 110 (`decisions/signing.md`) is 2615 B over its per-decision limit**: do not grow it. Record the new field in a new numbered decision in `decisions/signing.md` that cites 110 and 165, unless that file has no room, in which case say so in the task file. Also over: `host-study#95` (799 B), `analog-capture#127`, `definitions#133`, `lease#93`, `stopping-a-study#128`; near: `run-log#111` 120 B left. If your work pushes a file into reserve, file `tasks/core/<NNN>-compact-core.md` in the same commit.
+
+## Debts
+
+- Native Windows build of embarch-core not run (unrunnable from a worktree); the owner runs it from the main checkout.

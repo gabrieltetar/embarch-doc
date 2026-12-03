@@ -32,6 +32,8 @@ The Statement: `_type` `https://in-toto.io/Statement/v1`; `subject` `[{name, dig
 | `observed.mode` | `service` or `development`: the mode Core ran in (decision 129) |
 | `observed.release` | always present: `null` when `installed-release.json` is absent or does not list this binary, else `{suite_version, manifest_sha256}` from it; its presence marks the record's attestation shape ([publish](publish.md); `tasks/core/193`) |
 | `observed.behaviours` | `measurements.json`'s `behaviours`, `{}` until it exists |
+| `observed.statement` | the engineer's container statement in force when the run began, `{seq, agent_in_container, date}` (a run-log `statement` entry, decision 165), or `null` when none was made; absent on a record sealed before `tasks/core/202`, which reads as none stated (decision 166; no `schema` bump) |
+| `observed.changed_during_run` | the `seq` of every statement entry made between the run beginning and its seal, `[]` when none; absent on a record sealed before `tasks/core/202` |
 | `observed.call_log` | `{prev, head, length, first_seq, last_seq}`: the call log ([call-log.md](call-log.md)) as the run began and ended. `prev` is the head when the run began (the entry before the range; 64 zeros for an empty log), `head` the head when it ended (a pending fold is written first), `length` the log's length then. The range is the entries with `seq` `first_seq` to `last_seq`; both are null when no call was made, and `prev` equals `head`. Absent when the run was sealed with no call log to read, as one recorded before the call log existed (`tasks/core/145`; no `schema` bump) |
 | `claimed.build` | `{commit, dirty, toolchain}` as embarch-api told Core, each null when not sent; `claimed.build` is null when none were |
 
