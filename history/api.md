@@ -13,6 +13,7 @@
 - embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
 
 ### Changed
+- flash-dev-bench flashes each image of a sysbuild build in domains.yaml's flash_order (MCUboot, then the signed app); see embarch-api decision 161.
 - `build-dev-bench` and `build_dev_bench` build each board into `build/<board>/`, so changing `[dev_bench] board` needs no hand step: [decision 160](../embarch-api/decisions/dev-bench.md).
 - One implementation: report_pdf re-exports the shared crate's plot_ticks and drops its own copy; the Typst-equality test runs against it (decision 110).
 - A swept Test run is restored from the earlier zip through Core's restore route and republished as revision 2 (embarch-api decision 156).
