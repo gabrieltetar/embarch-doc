@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Added
+- embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
+
 ### Fixed
 - - `bundle` reads a Partition Manager build's MCUboot and application ranges from `partitions.yml`, falling back to `zephyr.dts`.
 - A build variant added to embarch.toml during an MCP session builds without a restart; an unknown-variant refusal names the config file it read ([config](../embarch-api/interfaces/config.md)).
