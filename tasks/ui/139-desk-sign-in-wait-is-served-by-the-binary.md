@@ -1,6 +1,6 @@
 # 139 — The desk's Linear sign-in wait is served by the binary, not a browser timer
 
-**State:** open
+**State:** claimed by agent/ui/139-desk-sign-in-wait-is-served-by-the-binary, 2026-12-03 01:47
 **Source:** Linear EMB-644; `embarch-ui/decisions/wiring.md` decision 6 ("SSE everywhere, not the mixed SSE/polling split").
 **Issue:** EMB-644
 **Scope:** ui
