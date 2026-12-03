@@ -1,6 +1,6 @@
 # 106 — The HIL guide's container sentence reads without a link an adopter cannot follow
 
-**State:** open
+**State:** claimed by agent/doc/106-hil-guide-container-sentence-reads-without-a-link, 2026-12-03 15:39
 **Source:** `api/246` (2026-12-03), from its worker and its reviewer: `doc/103` gave `suite/hil-guide.md` its only markdown link, to `suite/agent-guide.md` §1.2 by a relative path, and `embarch-api` decision 108 ships the guide in the binary as a byte-identical copy, so `embarch-api guide hil` prints a relative link an adopter's agent, which has no `embarch-doc`, cannot open.
 **Scope:** doc
 **Hardware:** none
