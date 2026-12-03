@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- Added `embarch-api person statement [--container yes|no]`: the person states or clears where the agent runs, from a terminal ([tools-person](../embarch-api/interfaces/tools-person.md)).
 - embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
 
 ### Fixed
