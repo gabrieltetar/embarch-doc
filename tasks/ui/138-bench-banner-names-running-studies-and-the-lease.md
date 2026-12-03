@@ -1,6 +1,6 @@
 # 138 — The desk's bench banner names a running study and the lease holder
 
-**State:** open
+**State:** claimed by agent/ui/138-bench-banner-names-running-studies-and-the-lease, 2026-12-03 01:03
 **Source:** Linear EMB-608, found reading `embarch-desk/open.md` ("Is the bench busy?" sees studies only) and finding the UI no longer checks studies either.
 **Issue:** EMB-608
 **Scope:** ui
