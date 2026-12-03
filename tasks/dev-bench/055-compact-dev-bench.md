@@ -1,6 +1,6 @@
 # 055 — compact `embarch-dev-bench/open.md`
 
-**State:** open
+**State:** claimed by agent/dev-bench/055-compact-dev-bench, 2026-12-03 13:25
 **Scope:** dev-bench
 **Hardware:** none
 **Owner:** no
