@@ -285,6 +285,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | `src/agent.rs`: `render_entrypoint_agent`, the container entrypoint half that clones the repo, links `embarch/` and registers the MCP server — **no container started; git and claude behaviour from memory** | Built, unused | no | 66 |
 | `embarch agent up`, `down`, `status`, `shell` — start, stop, check and enter the agent's container over Docker or Podman — **tested only against a fake runtime; no container was ever started** | Built | no | 67 |
 | `install-core` writes every `core-fingerprint` copy (repos, container definition folders, WSL repos) and `embarch fingerprints --refresh` rewrites them — **tested as text and on a fake host; never run elevated** | Built | no | 74 |
+| `init --container` and `install-core --agent-in-container` record the engineer's container statement in Core; `doctor` check 20 compares it with the grant and `down` stops unelevated only with it — **tested against a stub `embarch-api`; never run against a real Core** | Built | no | 75 |
 
 ## embarch-ui
 
