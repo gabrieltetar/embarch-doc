@@ -1,7 +1,7 @@
 # 109 — compact `embarch-study-designer/interfaces/hil-pdf.md`
 
-**State:** blocked — the footer rule is still design and `verify` (M1.11) has not yet called the shared tick algorithm
-**Unparks when:** `tasks/api/237` has landed and the footer rule is built, or a leg that edits hil-pdf.md finds both settled
+**State:** blocked — the footer rule is still design
+**Unparks when:** the footer rule is built, or a leg that edits hil-pdf.md finds it settled
 **Scope:** study-designer
 **Hardware:** none
 **Owner:** no
