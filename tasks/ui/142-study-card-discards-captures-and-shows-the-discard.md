@@ -1,6 +1,6 @@
 # 142 — A finished study's card discards its captures, and the study view shows a discard
 
-**State:** open — unparked by `api/238`, which landed `CoreClient::discard_study` and `study_log` (`embarch-api` `95158af`, decision 157)
+**State:** claimed by agent/ui/142-study-card-discards-captures-and-shows-the-discard, 2026-12-03 12:31 — resumed after api/238
 **Source:** Linear EMB-635; `embarch-core/open.md` ("`embarch-ui` alone sends the person's token ... and does not call the discard yet"); `embarch-core` decision 112.
 **Issue:** EMB-635
 **Scope:** ui
