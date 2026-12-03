@@ -21,6 +21,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [The study record, and reading it back](decisions/study-record.md) | 24, 41, 43, 69, 71, 86 | 8.9 KB |
 | [The handshake: version gate and bench identity](decisions/handshake.md) | 31, 35, 47, 56, 108 | 10.5 KB |
 | [The outpost mode pre-flight](decisions/outpost-preflight.md) | 74 | 4.6 KB |
+| [When a study needs the dev bench's probe](decisions/dev-bench-probe.md) | 169 | 2.6 KB |
 | [Streams, manifests, and rendering](decisions/streams.md) | 30, 38, 39, 88, 125 | 10.4 KB |
 | [The dev bench's analog capture](decisions/analog-capture.md) | 126, 127 | 8.9 KB |
 | [Stopping a device study](decisions/stopping-a-study.md) | 128 | 4.5 KB |

@@ -1,6 +1,6 @@
 # 209 — A dev-bench study on a native-USB control link starts with the bench's probe unplugged
 
-**State:** claimed by agent/core/209-a-native-usb-dev-bench-study-starts-without-its-probe, 2026-12-03 12:58
+**State:** done — native-USB dev-bench studies start without the probe; probe-carried links refused with the reason (decision 169)
 **Source:** Linear EMB-568; `embarch-dev-bench` decisions 62 and 63 (`embarch-dev-bench/decisions/analog.md`).
 **Issue:** EMB-568
 **Scope:** core
@@ -27,8 +27,17 @@ The first analog session on an nRF52840 DK dev bench was refused this way when t
 
 ## Done when
 
-- [ ] A test with a dev bench enrolled on a native-USB control link and its probe absent shows the study starting, and the identity check still refusing a board whose self-reported ID differs from the recorded one.
-- [ ] A study that needs the probe is refused with the reason it needs it, tested.
-- [ ] A decision in `embarch-core` says which studies need the bench's probe and why.
-- [ ] A hardware-verification debt is left: a real native-USB dev bench (nRF52840 DK) runs a study with its probe unplugged.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A test with a dev bench enrolled on a native-USB control link and its probe absent shows the study starting, and the identity check still refusing a board whose self-reported ID differs from the recorded one.
+- [x] A study that needs the probe is refused with the reason it needs it, tested.
+- [x] A decision in `embarch-core` says which studies need the bench's probe and why.
+- [x] A hardware-verification debt is left: a real native-USB dev bench (nRF52840 DK) runs a study with its probe unplugged.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Hardware-verification debts
+
+- Run a study on a real native-USB dev bench (nRF52840 DK, control port recorded by enrollment, VID not 0x1366) with its debug probe unplugged: it should start, and `GET /dev-bench/hello` should report `link_identity` from the handshake. Owner, on the bench.
+- `embarch-core`'s native Windows build (`gate.md`): not run here; the owner runs it.
+
+## Notes
+
+Decision 169 (`embarch-core/decisions/dev-bench-probe.md`). `GET /dev-bench/hello` shares the gate and gets the same behaviour. The refusal-for-a-needed-probe is tested on the gate with injected inputs; the handshake mismatch itself is tested as the topology comparison on the gate's returned recorded ID, since `open_and_handshake` needs a real link.

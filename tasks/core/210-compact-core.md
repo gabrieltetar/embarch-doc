@@ -1,0 +1,21 @@
+# 210 — compact `embarch-core/spec.md`
+
+**State:** blocked — core spec still moving
+
+**Unparks when:** no core unit has edited embarch-core/spec.md for a full leg
+**Scope:** core
+**Hardware:** none
+**Owner:** no
+**Compacts:** embarch-core/spec.md
+**Size debt due:** 2026-12-18
+**In flux:** yes
+**Must not delete:** the one-`hw_lock` and `study_lock` bullet, the "Identity fails closed" bullet with its native-USB exception (decision 169), and the chip-aware identity gate sentence (decision 89).
+
+## What
+
+`spec.md` is at 9,203 of 10,240 B (reserve starts inside the last 1,229 B) after `core/209` added the native-USB exception to the identity bullet. Core's spec is still moving: study, test-run and bench-lease units all edit it.
+
+## Done when
+
+- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [ ] The human question is answered in the commit message: which of the spec's mission paragraphs now only repeat their decisions file and can become a pointer?
