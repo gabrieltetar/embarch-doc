@@ -1,6 +1,6 @@
 # 105 — The guides say a J-Link must be on WinUSB before probe-rs can enroll it
 
-**State:** claimed by agent/doc/105-guides-say-a-j-link-needs-winusb-for-probe-rs, 2026-12-03 15:03
+**State:** done — two status.d fragments put the WinUSB driver step before enrollment in both guides
 **Source:** Linear EMB-560; `embarch-core` decision 36 (`decisions/flash-backend.md`, a backend per chip family); `suite/user-guide.md`'s bench setup; `suite/studies-guide.md`'s dev-bench section.
 **Issue:** EMB-560
 **Scope:** doc
@@ -26,5 +26,5 @@ When this is done, the user guide's bench setup and the studies guide's dev-benc
 
 ## Done when
 
-- [ ] The fragment puts the driver step before enrollment in both guides, with the error it prevents and the boards it does not apply to.
-- [ ] `scripts/check-docs.py` green on the branch, `changelog.d/doc-*` fragment dropped, task closed.
+- [x] The fragment puts the driver step before enrollment in both guides, with the error it prevents and the boards it does not apply to.
+- [x] `scripts/check-docs.py` green on the branch, `changelog.d/doc-*` fragment dropped, task closed.
