@@ -1,6 +1,6 @@
 # 032 — Two decisions count three toolchain-free test legs, not two
 
-**State:** open
+**State:** claimed by agent/outpost/032-two-decisions-count-three-host-only-test-legs, 2026-12-03 12:06
 **Source:** Linear EMB-643 (a reviewer's note on `outpost/030`); `embarch-outpost/open.md` already says three.
 **Issue:** EMB-643
 **Scope:** outpost
