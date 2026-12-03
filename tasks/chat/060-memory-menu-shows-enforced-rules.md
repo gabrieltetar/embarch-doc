@@ -1,6 +1,6 @@
 # 060 — The Memory menu shows the rules a hook enforces
 
-**State:** open — `promptu/026` landed the `hooks` scope and `enforced_by` (`embarch-promptu` decision 48, code `0dd044b`)
+**State:** claimed by agent/chat/060-memory-menu-shows-enforced-rules, 2026-12-03 13:47
 **Source:** Linear EMB-602; `embarch-chat` decision 98 (`decisions/promptu.md`).
 **Issue:** EMB-602
 **Scope:** chat
