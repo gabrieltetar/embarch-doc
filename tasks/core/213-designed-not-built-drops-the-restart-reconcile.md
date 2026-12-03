@@ -1,6 +1,6 @@
 # 213 — `open/designed-not-built.md` drops the restart reconcile Core built
 
-**State:** open
+**State:** claimed by agent/core/213-designed-not-built-drops-the-restart-reconcile, 2026-12-03 15:18
 **Source:** `embarch-core/open/designed-not-built.md` — "The Test run executor's gaps (decisions 136, 137): a reconcile of a run a restart left `started`"; `embarch-core/decisions/test-run-record.md` — "A run Core's restart left (`<id>.started.json`, no record) is sealed at the next start as `interrupted`" (decision 153).
 **Scope:** core
 **Hardware:** none
