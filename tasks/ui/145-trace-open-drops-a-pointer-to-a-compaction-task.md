@@ -1,6 +1,6 @@
 # 145 — `open/trace.md` drops a pointer to a compaction task
 
-**State:** open
+**State:** claimed by agent/ui/145-trace-open-drops-a-pointer-to-a-compaction-task, 2026-12-03 16:29
 **Source:** `embarch-ui/open/trace.md`, the "live Time chart has never been driven by a trace" item: "**Trigger:** the outpost bridge attached and the signal re-declared against it. Unparks `tasks/core/093`." `tasks/core/093` was filed on 2026-09-18 as `compact-core-streams-decisions`, a verbatim split of `embarch-core/decisions/streams.md`, and folded on 2026-09-28 (`fc08de8f`). No task under that number ever carried a traced live-chart run.
 **Scope:** ui
 **Hardware:** none
