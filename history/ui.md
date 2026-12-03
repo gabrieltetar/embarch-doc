@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Changed
+- The Desk's Linear sign-in wait is an SSE stream served by the binary, no browser timer; wiring.md decision 6.
 - Desk bench banner names a running study and the bench lease holder before the bench goes on the canvas; new /api/lease proxy (embarch-ui decision 57).
 - A struct tap's chart values reach the Live Study feed as one row per second of the tap's clock, like analog sample blocks; every value still plots.
 - The no-polling invariant now states what the page scripts do: debounces allowed, the desk sign-in poll named as a known gap (EMB-644).
