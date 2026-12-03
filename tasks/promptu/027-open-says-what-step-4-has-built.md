@@ -1,6 +1,6 @@
 # 027 — `open.md` says what step 4 has built
 
-**State:** claimed by agent/promptu/027-open-says-what-step-4-has-built, 2026-12-03 15:13
+**State:** done — open.md now matches main: decision 30 bullet deleted, step 4 bullet says what is built
 **Source:** `embarch-promptu/open.md` — "**The weekly sheet without the Desk** (decision 30) is decided, not built: build step 4."; `embarch-promptu/decisions/learning.md` decision 30 — "`week mark` and `week apply` built (EMB-279, 2026-11-23) … a plugin skill, typed `/embarch-promptu:review` … built, promptu/023".
 **Scope:** promptu
 **Hardware:** none
@@ -16,6 +16,6 @@ Found by a refill sweep on 2026-12-03: an open list that names built work as unb
 
 ## Done when
 
-- [ ] Every `open.md` bullet about step 4 and decision 30 matches the `embarch-promptu` repo's `main`; nothing still unmeasured is dropped.
-- [ ] Doc-only: no change to the `embarch-promptu` repo. If the code disagrees with a decision rather than with `open.md`, say so in this file and leave the decision alone.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] Every `open.md` bullet about step 4 and decision 30 matches the `embarch-promptu` repo's `main`; nothing still unmeasured is dropped.
+- [x] Doc-only: no change to the `embarch-promptu` repo. If the code disagrees with a decision rather than with `open.md`, say so in this file and leave the decision alone.
+- [x] Gate green; `changelog.d/` fragment dropped.
