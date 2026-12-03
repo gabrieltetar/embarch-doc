@@ -1,6 +1,6 @@
 # 243 — One flash-dev-bench call flashes every image of a sysbuild build
 
-**State:** claimed by agent/api/243-flash-dev-bench-flashes-each-sysbuild-image, 2026-12-03 13:47
+**State:** done — one flash-dev-bench call flashes each sysbuild image in domains.yaml order; decision 161; hardware debt recorded
 **Source:** Linear EMB-562; `embarch-api` decisions 81 (`decisions/bootload.md`) and 160 (`decisions/dev-bench.md`).
 **Issue:** EMB-562
 **Scope:** api
@@ -28,7 +28,15 @@ The first flash of any dev bench that carries MCUboot is two hand calls today, a
 
 ## Done when
 
-- [ ] Against a mock Core and a fixture sysbuild build folder, one `flash-dev-bench` call flashes MCUboot and then the signed app, in `domains.yaml`'s order; a non-sysbuild build still flashes its one artifact; a `domains.yaml` naming an image that does not exist is refused, naming the missing file.
-- [ ] A decision in `embarch-api` records the order, what happens when one image fails (whether the next is attempted), and what was assumed rather than measured.
-- [ ] Hardware-verification debt recorded: a real first flash of an nRF52840 DK dev bench with MCUboot from a sysbuild build, then an SMP update.
+- [x] Against a mock Core and a fixture sysbuild build folder, one `flash-dev-bench` call flashes MCUboot and then the signed app, in `domains.yaml`'s order; a non-sysbuild build still flashes its one artifact; a `domains.yaml` naming an image that does not exist is refused, naming the missing file.
+- [x] A decision in `embarch-api` records the order, what happens when one image fails (whether the next is attempted), and what was assumed rather than measured.
+- [x] Hardware-verification debt recorded: a real first flash of an nRF52840 DK dev bench with MCUboot from a sysbuild build, then an SMP update.
 - [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Hardware-verification debt
+
+Not run, no board touched. Needs: a real first flash of an nRF52840 DK dev bench with MCUboot from a sysbuild build (`build-dev-bench` then `flash-dev-bench`, no `--firmware-path`), confirming `domains.yaml` lists MCUboot before the app and that the board boots; then an SMP update. Decision 161 records the order and the unsigned-domain choice as assumed.
+
+## Notes
+
+`build_and_flash_dev_bench` shares the flash step and flashes every domain too (decision 161). Project flashes untouched. No `embarch-core` change needed: one `/flash` request per image.
