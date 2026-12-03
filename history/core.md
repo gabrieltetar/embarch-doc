@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- Core lists the definitions it keeps (`GET /definitions`) and keeps a dev-bench or host study by its hash like one (`POST /definitions`); a study that ran is listed with its run ids (decision 167).
 - Core's signed run record names the engineer's container statement in force and any change during the run (decision 166, tasks/core/202).
 - Core keeps the person's statement of where the agent runs: GET /statement, person-only card and PUT, in the run log and /status (decision 165).
 
