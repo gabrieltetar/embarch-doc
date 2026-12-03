@@ -1,6 +1,6 @@
 # 203 — Core lists the definitions it keeps, and keeps a study by its hash before it runs
 
-**State:** open
+**State:** claimed by agent/core/203-core-lists-what-it-keeps-and-keeps-studies, 2026-12-03 02:46
 **Source:** Linear EMB-453; `notes/hil/12-prevention.md` ("The repo is the boundary's one door"); decision 133 (`embarch-core/decisions/definitions.md`) and `interfaces/definitions.md`.
 **Issue:** EMB-453
 **Scope:** core
