@@ -1,6 +1,6 @@
 # 199 — A session study waiting for its Start is in Core's study list
 
-**State:** open
+**State:** claimed by agent/core/199-a-session-waiting-for-start-is-listed, 2026-12-03 00:32
 **Source:** Linear EMB-567, found during the first analog session on a dev bench started from `embarch-api`.
 **Issue:** EMB-567
 **Scope:** core
