@@ -22,22 +22,22 @@ What is unresolved, and what would close it. Current truth: [spec.md](spec.md). 
 ## Unmeasured
 
 - **What a loud study costs is unmeasured.** Verbosity is per-run (decision 39); nobody has measured what a `Debug` run costs a study's own timing on a wire the protocol shares — including whether the log buffer's overrun (spec §5) matters to it.
-- **Clock-resync accuracy is not validated.** No timestamp this firmware produces is UTC-corrected — arrival stamps come off device uptime with no host-clock offset tracking.
+- **Clock-resync accuracy is not validated.** No timestamp here is UTC-corrected: arrival stamps come off device uptime, with no host-clock offset tracking.
 
 ## Deferred, with the reason
 
-- **GPIO/analog stimulus.** Real future scope; needs a new `Action` variant upstream first, not just firmware.
-- **Power-sampling hardware and the DUT connector**, at the repo owner's call. Decision 24's PPK2 pick is provisional, unordered.
+- **GPIO/analog stimulus.** Needs a new `Action` variant upstream first.
+- **Power-sampling hardware and the DUT connector**, at the owner's call; decision 24's PPK2 pick is provisional, unordered.
 - **A local hardware watchdog** (decision 14) — deferred, not rejected; revisit on real hangs.
-- **On-board status indication** — revisit if polling proves insufficient for debugging.
-- **An independent host-side BLE scan confirming advertising**, not just the bench's self-report.
-- **Cross-vendor Zephyr-revision reconciliation** (decision 3) — could two vendor families share one workspace? The per-family layout works; nothing forces it.
-- **[Boreas](https://github.com/intercreate/boreas) as a future ESP-IDF path.** Rejected for standing the ESP32-C5 up (decision 26); worth separate consideration.
+- **On-board status indication**, if polling proves insufficient.
+- **An independent host-side BLE scan** confirming advertising.
+- **Cross-vendor Zephyr-revision reconciliation** (decision 3): could two vendor families share one workspace? Nothing forces it.
+- **[Boreas](https://github.com/intercreate/boreas) as a future ESP-IDF path.** Rejected for the ESP32-C5 bring-up (decision 26).
 
 ## Carried, not upstream
 
 - **pd-bench's six USB-C patches are carried, not upstream** (decision 58). Closes when a release holds all six.
-- **Which copy of a patch leads, and how a fix reaches the other, waits on the owner.** The workspace they came from is on v4.5.0 now, and its copies differ.
+- **Which copy of a patch leads, and how a fix reaches the other, waits on the owner.** The source workspace is on v4.5.0 and its copies differ.
 
 ## Structural
 

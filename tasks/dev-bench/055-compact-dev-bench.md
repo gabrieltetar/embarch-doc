@@ -1,6 +1,6 @@
 # 055 — compact `embarch-dev-bench/open.md`
 
-**State:** claimed by agent/dev-bench/055-compact-dev-bench, 2026-12-03 13:25
+**State:** done — open.md 4,041 to 3,841 B, out of reserve; Must-not-delete items intact
 **Scope:** dev-bench
 **Hardware:** none
 **Owner:** no
@@ -15,5 +15,5 @@
 
 ## Done when
 
-- [ ] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can `open.md` alone answer what is still unknown or unfixed about the dev bench today?
+- [x] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can `open.md` alone answer what is still unknown or unfixed about the dev bench today?
