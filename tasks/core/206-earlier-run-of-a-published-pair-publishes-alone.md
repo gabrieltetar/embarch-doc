@@ -1,6 +1,6 @@
 # 206 — The earlier run of a published resumed pair, published alone, does not supersede the pair
 
-**State:** claimed by agent/core/206-earlier-run-of-a-published-pair-publishes-alone, 2026-12-03 11:25
+**State:** done — earlier run of a published pair is refused 409 naming the later run; decision 149, test
 **Source:** Linear EMB-663; `embarch-core/decisions/test-run-publish.md` 149, the pair paragraph; found reviewing `core/205`.
 **Issue:** EMB-663
 **Scope:** core
@@ -28,7 +28,7 @@ A revision that supersedes a manifest of a different run breaks the chain a read
 
 ## Done when
 
-- [ ] A unit test seals an interrupted run, resumes it, ends the resume, publishes the later run, then publishes the earlier run alone, and gets the behaviour 149 states (its revision number and the manifest it names, or the `409` and its text).
-- [ ] Decision 149 says what happens when the earlier run of a published pair is published alone.
-- [ ] `cargo build`, `test`, `clippy --all-targets -- -D warnings` green.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A unit test seals an interrupted run, resumes it, ends the resume, publishes the later run, then publishes the earlier run alone, and gets the behaviour 149 states (its revision number and the manifest it names, or the `409` and its text).
+- [x] Decision 149 says what happens when the earlier run of a published pair is published alone.
+- [x] `cargo build`, `test`, `clippy --all-targets -- -D warnings` green.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
