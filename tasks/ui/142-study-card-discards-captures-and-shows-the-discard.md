@@ -1,6 +1,6 @@
 # 142 — A finished study's card discards its captures, and the study view shows a discard
 
-**State:** claimed by agent/ui/142-study-card-discards-captures-and-shows-the-discard, 2026-12-03 12:31 — resumed after api/238
+**State:** done — person-token Discard on the Live Study card, discard shown from GET /study/{id}/log; decision 116, host-tested against a stub Core
 **Source:** Linear EMB-635; `embarch-core/open.md` ("`embarch-ui` alone sends the person's token ... and does not call the discard yet"); `embarch-core` decision 112.
 **Issue:** EMB-635
 **Scope:** ui
@@ -30,11 +30,11 @@ The person cleaning up a research session's scans has no way to discard from the
 
 ## Done when
 
-- [ ] Against a stub Core, the Discard action sends `POST /study/<id>/discard` with the person's token only after a confirm, and shows a `403` or `409` body unchanged.
-- [ ] A study whose `GET /study/<id>/log` carries a discard shows "captures discarded", its scope and its time, and offers no stream view.
-- [ ] A study with no discard reads as today.
-- [ ] `embarch-ui`'s spec or decisions describe the action.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `features.d/` row if it adds a feature, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a stub Core, the Discard action sends `POST /study/<id>/discard` with the person's token only after a confirm, and shows a `403` or `409` body unchanged.
+- [x] A study whose `GET /study/<id>/log` carries a discard shows "captures discarded", its scope and its time, and offers no stream view.
+- [x] A study with no discard reads as today.
+- [x] `embarch-ui`'s spec or decisions describe the action.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `features.d/` row if it adds a feature, `status.d/` fragment for anything suite-level it made false.
 
 ## Unblocked
 

@@ -1,0 +1,1 @@
+| Discard a run's captures from the Live Study card with the person's token (confirm first), and a discarded run reads "captures discarded" with its scope and time | Shipped — host-tested against a stub Core; not run in a browser or a real Core | unit | 116 |
