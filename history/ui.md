@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- Live Study's finished-study card discards its captures with the person's token and a discarded run reads "captures discarded"; embarch-ui decision 116.
 - Topology tab Signals form takes a direct signal's `baud` and the list shows it ([decision 10](../embarch-ui/decisions/topology-tab.md)).
 - Every UI tab shows whether the engineer stated the agent runs in a container; the Confirm tab has a statement card to make or clear it (ui decision 115).
 

@@ -12,7 +12,7 @@ What is unresolved and what closes it. Truth: [spec.md](spec.md). Why: [decision
 
 ## Scope is carried, and enforced on one route
 
-- **Decision 109's scope is enforced by the discard alone** (112), recorded in the signed run record (110) and the run log's publish and discard entries. The lease holder, `hw_holder` and the logs carry none; `measurements.json` (113) and `report-data.json` (117, 119) do. The person token file's Windows `icacls` lockdown is unrun; `embarch-ui` alone sends the person's token (its decision 103) and does not call the discard yet.
+- **Decision 109's scope is enforced by the discard alone** (112), recorded in the signed run record (110) and the run log's publish and discard entries. The lease holder, `hw_holder` and the logs carry none; `measurements.json` (113) and `report-data.json` (117, 119) do. The person token file's Windows `icacls` lockdown is unrun; `embarch-ui` alone sends the person's token (its decision 103) and calls the discard from a finished study's card (its 116); no agent-side verb calls it yet (EMB-605).
 
 - **Decision 110's declarations ledger is in memory,** so a declaration from before this Core started is not in a run's record (`witnessed_since_utc_ms`). **Windows ACL debt, owner-run:** `icacls` on `signing-key` and `run-log.jsonl` ([open/scope-and-ledger.md](open/scope-and-ledger.md)); a worktree cannot build it.
 

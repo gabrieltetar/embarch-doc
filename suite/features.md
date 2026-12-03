@@ -321,6 +321,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | Core identity line: every tab names the Core as service or development with its fingerprint and a match verdict, a mismatch drawn as a warning | Shipped — host-tested on fixture attestations; not run in a browser or against a live Core; mode is derived from the match | unit | 112 |
 | Prompt modal for a Test run: shows a prompt's kind, the outputs Core switched on and an observation's choices or number, and sends the person's value | Shipped — host-tested; not run in a browser or against a real Core's Test run | unit | 113 |
 | Container statement: a header line on every tab and both Confirm cards says whether the engineer stated the agent runs in a container, and a card makes or clears it | Shipped — host-tested against a fake Core; not run in a browser or a real Core | unit | 115 |
+| Discard a run's captures from the Live Study card with the person's token (confirm first), and a discarded run reads "captures discarded" with its scope and time | Shipped — host-tested against a stub Core; not run in a browser or a real Core | unit | 116 |
 
 ## embarch-desk
 
