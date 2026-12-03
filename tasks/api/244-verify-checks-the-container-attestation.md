@@ -1,6 +1,6 @@
 # 244 — `verify` and the report check the container attestation label
 
-**State:** claimed by agent/api/244-verify-checks-the-container-attestation, 2026-12-03 14:29 — pair with core/211, landed together
+**State:** done — verify recomputes the container attestation; decision 162; both copies land with core/211
 **Source:** Linear EMB-454; `embarch-api` decision 124 (`decisions/verify-report.md`); `notes/hil/06-report-and-publish.md`, "The audit appendix" and "Verify"; `embarch-core/interfaces/signing.md`'s `observed.statement` and `observed.changed_during_run`.
 **Issue:** EMB-454
 **Scope:** api
@@ -37,9 +37,16 @@ When this is done, `verify` checks 5 and 6 recompute the label and the new `atte
 
 ## Done when
 
-- [ ] One fixture publish per label and per "not protected" reason (a development Core, no container stated, changed during the run, changed before the publish), each passing checks 5 and 6.
-- [ ] The same zip with `attestation.statement.date` altered in `report-data.json` fails check 6, naming `attestation.statement`.
-- [ ] A milestone-1 fixture zip and an EMB-332-shape zip whose record has no `statement` key still pass.
-- [ ] The report's first page and the appendix print the statement with its date, and `verify` holds the first page's attestation line, statement included, to the recomputed one (the issue names check 5; decision 124 already holds the PDF's label in check 6, so keep it in one check and say which).
-- [ ] A new decision records the rule and amends 124 by pointer; `interfaces/verify.md` rows 5 and 6 match.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] One fixture publish per label and per "not protected" reason (a development Core, no container stated, changed during the run, changed before the publish), each passing checks 5 and 6.
+- [x] The same zip with `attestation.statement.date` altered in `report-data.json` fails check 6, naming `attestation.statement`.
+- [x] A milestone-1 fixture zip and an EMB-332-shape zip whose record has no `statement` key still pass.
+- [x] The report's first page and the appendix print the statement with its date, and `verify` holds the first page's attestation line, statement included, to the recomputed one (the issue names check 5; decision 124 already holds the PDF's label in check 6, so keep it in one check and say which).
+- [x] A new decision records the rule and amends 124 by pointer; `interfaces/verify.md` rows 5 and 6 match.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Notes
+
+- The PDF is held in check 6 (the label and statement row anywhere, the whole line on page 1 of a generated report), not check 5; check 5 recomputes the label only (decision 162).
+- A Study's own `report.typ` has no embarch first page, so only its appendix prints the statement.
+- A Test run follows the rule through the shared helpers when its record carries `observed.statement`; whether Core writes it there was not checked (`[Assumed]`), and the Test-run path is tested only with the key absent.
+- Debt: none for hardware; pair with core/211 must agree on the first-page line shape only in what each prints, not in what verify checks.

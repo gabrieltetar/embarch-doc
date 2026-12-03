@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-11-22 (`tasks/api/171`, HIL M1.11, second half).
 
-Decisions 122 to 125. Index: [../decisions.md](../decisions.md). Surface: [../interfaces/verify.md](../interfaces/verify.md). Source: `notes/hil/06-report-and-publish.md`, "Verify" checks 4, 6 and 9. The first half: [verify.md](verify.md).
+Decisions 122 to 125, and 162. Index: [../decisions.md](../decisions.md). Surface: [../interfaces/verify.md](../interfaces/verify.md). Source: `notes/hil/06-report-and-publish.md`, "Verify" checks 4, 6 and 9. The first half: [verify.md](verify.md).
 
 ### 122 - Check 9 is a whitelist over the parsed tree, and `publish` refuses by the same one
 
@@ -19,3 +19,17 @@ Every field is rebuilt from the signed record, `events.json`, the run log's segm
 ### 125 - Carried packages are hashed against this build's list, and missing ones fail
 
 Every `typst-packages/` file in the zip is hashed against `vendored_files()`, the embedded copy of this checkout's packages (06: the installed release's list, or a source build's checkout). A file off the list, or differing, fails; so does a list file missing from a zip that carries any or whose `report.typ` imports the helper, since the PDF could not be rebuilt. A `report.typ` that is `publish`'s generated data section carries no packages and imports none.
+
+### 162 - The container attestation: check 6 recomputes the label and `attestation.statement` from the record and the segment
+
+Amends [124](#124---check-6-recomputes-report-datajson-independently-and-cores-builder-does-not-move) for a record whose `observed` has a `release` key; one without it keeps decision 124's two labels. `core/211` implements the same rule (`embarch-core` `decisions/publish.md`); the two copies can drift, and a published zip failing check 6 is how that shows.
+
+`attestation.statement` is present exactly when the record's `observed` has a `statement` key: `{agent_in_container, date}` from `observed.statement` (its `seq` dropped), or `null` when that is `null`. No `schema` bump. A zip whose record carries the key and whose `report-data.json` lacks it (published between `core/202` and this pair) fails check 6 naming `attestation.statement`, the cost decision 124 accepted for `observed.call_log`.
+
+The label, when a person acted (`person_acted` as before): `person-scoped token, agent in a container (the engineer's statement)` if `observed.mode` is `service`, `observed.statement` is not `null` with `agent_in_container` true, `observed.changed_during_run` is `[]` (absent reads as `[]`), and the last `statement` entry in the run log's segment, which holds every line before the publish's own entry, has the `seq` `observed.statement.seq` names. Otherwise `person's acts not protected`; with no person act, `agent-scoped only`. `passkey` stays unreachable. `reason` stays Core's and is not compared: the order Core names it in (a development Core; no container stated; changed during the run; changed before the publish) is not recomputed.
+
+The helpers are `attestation_label` and `attestation_claim` in `src/verify_report.rs`, shared by a Study's checks 5 and 6 and a Test run's. A Test run follows the rule through the same helpers: it takes `observed.statement` and `observed.changed_during_run` from its signed record when the key is there, and keeps today's shape and label when it is not. **[Assumed]** that Core writes `observed.statement` into a Test run's record: this unit did not read Core and tested a Test run only through the shared helpers' absent-key path.
+
+**Where the first page is held.** Check 6 holds the PDF, not check 5 (check 5 recomputes the label only). `publish` prints `Attestation: <label>. Container statement: <agent in a container|no container|none stated> as stated <date>.` as a paragraph of the first page of a generated report (a Study with no `report.typ`; every Test report), and a `Container statement` row in the appendix's attestation table whenever the key is present. Check 6 holds the whole PDF to print the label and that row, and, when the report is generated, page 1 to print the whole line, all from the recomputed `attestation`. A Study's own `report.typ` has no embarch first page, so only the appendix prints the statement there.
+
+**Measured:** `tests/verify.rs` publishes one fixture per label and per not-protected reason, each passing checks 5 and 6, and fails check 6 on an altered `attestation.statement.date` or a dropped `statement`.
