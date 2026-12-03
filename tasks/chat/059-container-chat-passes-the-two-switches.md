@@ -1,6 +1,6 @@
 # 059 — a container chat passes the file-checkpoint and rerun switches
 
-**State:** open
+**State:** claimed by agent/chat/059-container-chat-passes-the-two-switches, 2026-12-03 10:31
 **Source:** Linear EMB-606; decision 122 (`embarch-chat/decisions/logins.md`); `embarch-chat/open.md` ("A container login (122)").
 **Issue:** EMB-606
 **Scope:** chat
