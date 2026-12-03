@@ -1,0 +1,1 @@
+| `install-core` writes every `core-fingerprint` copy (repos, container definition folders, WSL repos) and `embarch fingerprints --refresh` rewrites them — **tested as text and on a fake host; never run elevated** | Built | no | 74 |

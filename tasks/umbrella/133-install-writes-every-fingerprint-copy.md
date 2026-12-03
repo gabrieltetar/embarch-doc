@@ -1,6 +1,6 @@
 # 133 — The elevated install writes every `core-fingerprint` copy, and a refresh rewrites them
 
-**State:** claimed by agent/umbrella/133-install-writes-every-fingerprint-copy, 2026-12-03 12:58
+**State:** done — install-core writes every core-fingerprint copy; fingerprints --refresh rewrites them (decision 74); hardware debt recorded
 **Source:** Linear EMB-449; `notes/hil/12-prevention.md` ("The root of trust"); `notes/hil/14-implementation-plan.md`; `embarch-umbrella` decisions 69, 70 and 72.
 **Issue:** EMB-449
 **Scope:** umbrella
@@ -33,9 +33,13 @@ When this is done:
 
 ## Done when
 
-- [ ] The generated scripts are golden-tested with two registered repos, one of them inside WSL, and one container folder, each copy written once.
-- [ ] `fingerprints --refresh` run unelevated refuses and prints the line; with a fake elevation it rewrites each copy.
-- [ ] A missing folder is skipped and named, and the script still succeeds.
-- [ ] Windows-gated code type-checks for `x86_64-pc-windows-msvc`.
-- [ ] A hardware-verification debt is left for the owner's first container-topology run: each copy present with the stated owner and mode on Windows, in WSL and on Linux.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] The generated scripts are golden-tested with two registered repos, one of them inside WSL, and one container folder, each copy written once.
+- [x] `fingerprints --refresh` run unelevated refuses and prints the line; with a fake elevation it rewrites each copy.
+- [x] A missing folder is skipped and named, and the script still succeeds.
+- [x] Windows-gated code type-checks for `x86_64-pc-windows-msvc` (in a throwaway crate: `aws-lc-sys` blocks the whole crate from Linux; `install_core.rs`'s own `windows_half` edit is the one part not type-checked).
+- [x] A hardware-verification debt is left for the owner's first container-topology run: each copy present with the stated owner and mode on Windows, in WSL and on Linux.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+
+## Hardware-verification debt
+
+Owner's first container-topology run: `install-core`, then `embarch fingerprints --refresh`; each of `<repo>/embarch/core-fingerprint` and the container definition folder's copy exists and equals the host file, with Administrators and SYSTEM full and Users read on Windows, `root` `0644` in a WSL repo (`ls -l`) and on Linux; unelevated on Linux `--refresh` refuses and prints its line. Recorded in `embarch-umbrella/open.md`.
