@@ -1,6 +1,8 @@
 # 142 — A finished study's card discards its captures, and the study view shows a discard
 
-**State:** claimed by agent/ui/142-study-card-discards-captures-and-shows-the-discard, 2026-12-03 11:25
+**State:** blocked — embarch-core-client has no discard_study or study_log method and its base_url/dispatch are pub(crate), so the UI cannot call either route; mis-filed across embarch-api
+
+**Unparks when:** EMB-664 lands CoreClient::discard_study and study_log in embarch-api
 **Source:** Linear EMB-635; `embarch-core/open.md` ("`embarch-ui` alone sends the person's token ... and does not call the discard yet"); `embarch-core` decision 112.
 **Issue:** EMB-635
 **Scope:** ui
@@ -35,3 +37,7 @@ The person cleaning up a research session's scans has no way to discard from the
 - [ ] A study with no discard reads as today.
 - [ ] `embarch-ui`'s spec or decisions describe the action.
 - [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `features.d/` row if it adds a feature, `status.d/` fragment for anything suite-level it made false.
+
+## Blocked
+
+The unit needs `embarch-api`'s `embarch-core-client`, which has no call for `POST /study/{id}/discard` or `GET /study/{id}/log`, and keeps `base_url` and `dispatch` `pub(crate)`. Filed as EMB-664 (Fleet Ready, scope api). Once its two methods land, this unit is the route, the card's Discard action with its confirm, and the study view's "captures discarded" line. Nothing was changed in `embarch-ui`. The `embarch-core/open.md` line is untouched.
