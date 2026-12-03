@@ -1,7 +1,6 @@
 # 247 — The pinned HIL guide takes `doc/106`'s container sentence
 
-**State:** blocked
-**Unparks when:** `tasks/doc/106` lands on `main`.
+**State:** open
 **Source:** `embarch-api/decisions/guide.md` — decision 108: "the edit lands in `suite/hil-guide.md` (an `embarch-doc` unit), then the same text is copied over `guide/hil-guide.md` in an `embarch-api` unit"; `tasks/doc/106` rewrites that guide's container sentence without its relative link.
 **Scope:** api
 **Hardware:** none
