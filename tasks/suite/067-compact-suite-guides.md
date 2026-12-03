@@ -9,6 +9,7 @@
 **Compacts:** suite/user-guide.md, suite/studies-guide.md
 **Size debt due:** 2026-12-18
 **In flux:** no
+**Announced:** `#embarch-fleet` `ts` `1796335974.772949`, 2026-12-03 15:12, by the leg that filed `api/245`, `core/213` and `promptu/027`. Plan: `suite/studies-guide.md` §5 moved byte-identical to `suite/analog-guide.md`, `suite/user-guide.md` §8 to `suite/troubleshooting.md`, each heading kept with a one-line pointer, inbound references re-pointed, two `embarch.md` §6 rows. The window closes at 15:42 with no objection; until then the task stays `open` and parked. A leg that finds this line with the window closed and no reply in that thread may run it without re-announcing.
 **Must not delete:** in both guides, the WinUSB step's quoted probe-rs error, its source (EMB-560, a session on 2026-11-25), the two ways to switch, and both "this guide has not checked" sentences (nRF54L and nRF54H, and SEGGER's own tools), which are what keep the step from claiming more than the issue measured; in the studies guide's §5, the split between the one measured fact (2487 blocks at 32 kHz, all verified, no gap) and everything marked built and not run, and that the session predates `embarch-dev-bench` decision 70.
 
 ## What
