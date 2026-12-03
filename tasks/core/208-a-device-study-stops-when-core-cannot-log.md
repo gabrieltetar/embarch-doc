@@ -1,6 +1,6 @@
 # 208 — A device study stops when Core cannot write its call log
 
-**State:** open
+**State:** claimed by agent/core/208-a-device-study-stops-when-core-cannot-log, 2026-12-03 12:06
 **Source:** Linear EMB-604; `embarch-core/open.md` ("A device study is not stopped on a full log (158)"); `embarch-core` decision 158.
 **Issue:** EMB-604
 **Scope:** core
