@@ -1,6 +1,6 @@
 # 210 — compact `embarch-core/spec.md`
 
-**State:** open
+**State:** claimed by agent/core/210-compact-core, 2026-12-03 15:55
 **Scope:** core
 **Hardware:** none
 **Owner:** no
