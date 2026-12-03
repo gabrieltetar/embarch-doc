@@ -7,7 +7,7 @@
 **Compacts:** embarch-ui/spec/tabs.md
 **Size debt due:** 2026-12-10
 **In flux:** yes
-**Unparks when:** the container-statement chain (core 200 and 202, api 233, ui 140) has landed its last unit and the Confirm tab's row has stopped changing.
+**Unparks when:** the Confirm tab's row has stopped changing.
 **Must not delete:** the decision numbers in every tab row (56, 69, 99, 110, 111, 115 and the rest), and the Confirm row's account of the nonce, the person's token and the refusal reloading the card.
 
 ## What

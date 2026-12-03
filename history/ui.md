@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+### Added
+- Every UI tab shows whether the engineer stated the agent runs in a container; the Confirm tab has a statement card to make or clear it (ui decision 115).
+
 ### Changed
 - The Desk's Linear sign-in wait is an SSE stream served by the binary, no browser timer; wiring.md decision 6.
 - Desk bench banner names a running study and the bench lease holder before the bench goes on the canvas; new /api/lease proxy (embarch-ui decision 57).
