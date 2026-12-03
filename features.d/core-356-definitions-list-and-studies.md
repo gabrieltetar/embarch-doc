@@ -1,0 +1,1 @@
+| Core lists what it keeps — `GET /definitions` — and keeps a dev-bench or host study by hash, one entry per hash with each run id | Built — **host-side only; nothing reads the list yet (the person's mirror, EMB-458)** | unit | 167 |

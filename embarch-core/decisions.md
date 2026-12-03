@@ -40,7 +40,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [A host step's declared number](decisions/host-parse.md) | 131 | 4.3 KB |
 | [Operator prompts in a host study](decisions/host-prompt.md) | 105, 107, 138, 151 | 9.6 KB |
 | [Signing a study run's record](decisions/signing.md) | 110, 166 | 8.3 KB |
-| [Definitions, premade suites and confirmations](decisions/definitions.md) | 133 | 4.9 KB |
+| [Definitions, premade suites and confirmations](decisions/definitions.md) | 133, 167 | 6.1 KB |
 | [A prepared Test run and its go card](decisions/test-runs.md) | 134 | 3.7 KB |
 | [The go that starts a Test run and the lease it takes](decisions/test-run-go.md) | 135 | 4.4 KB |
 | [The executor of a started Test run](decisions/test-run-executor.md) | 136, 137 | 5.5 KB |
