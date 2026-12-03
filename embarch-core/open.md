@@ -20,8 +20,6 @@ What is unresolved and what closes it. Truth: [spec.md](spec.md). Why: [decision
 
 - **"A pending requirement" has no store** (no Test phase): `RunLog::discard`'s `clean` test is where a requirement would hold a run. Not built.
 
-- **A device study is not stopped on a full log** (158).
-
 ## Unverified, and moved elsewhere
 
 - **Whether probe-rs writes killed the nRF54L15** (36); **the stale bytes a signal port's open cannot discard** (30, `embarch-ui` 19): [open/unverified-and-moved.md](open/unverified-and-moved.md).

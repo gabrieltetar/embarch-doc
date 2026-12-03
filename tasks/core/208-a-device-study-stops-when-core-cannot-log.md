@@ -1,6 +1,6 @@
 # 208 — A device study stops when Core cannot write its call log
 
-**State:** claimed by agent/core/208-a-device-study-stops-when-core-cannot-log, 2026-12-03 12:06
+**State:** done — a device study stops with StudyStop Cancel when the call log cannot be written; reason and ended_by call_log record it
 **Source:** Linear EMB-604; `embarch-core/open.md` ("A device study is not stopped on a full log (158)"); `embarch-core` decision 158.
 **Issue:** EMB-604
 **Scope:** core
@@ -30,8 +30,8 @@ Decision 158 guarantees nothing acts on the bench while Core cannot log it; a de
 
 ## Done when
 
-- [ ] A unit test over the fake bench link (beside `cancel_sends_studystop_cancel_for_a_session_and_for_a_plain_device_study`) puts the call log in the cannot-log state mid-study and sees exactly one `StudyStop` sent, the job ended, and its reason naming the call log.
-- [ ] A study whose call log stays writable sends no extra `StudyStop`; the existing cancel, Done and cap tests pass unchanged.
-- [ ] The job's reason, and a session's `ended_by`, tell a call-log stop apart from a person's cancel.
-- [ ] Decision 158's "not covered" sentence and the `open.md` bullet no longer say a device study is not stopped.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A unit test over the fake bench link (beside `cancel_sends_studystop_cancel_for_a_session_and_for_a_plain_device_study`) puts the call log in the cannot-log state mid-study and sees exactly one `StudyStop` sent, the job ended, and its reason naming the call log.
+- [x] A study whose call log stays writable sends no extra `StudyStop`; the existing cancel, Done and cap tests pass unchanged.
+- [x] The job's reason, and a session's `ended_by`, tell a call-log stop apart from a person's cancel.
+- [x] Decision 158's "not covered" sentence and the `open.md` bullet no longer say a device study is not stopped.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
