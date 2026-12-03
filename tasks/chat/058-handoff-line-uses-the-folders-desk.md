@@ -1,6 +1,6 @@
 # 058 — `last_session`'s handoff line goes to the folder's desk, and the tool stops claiming to be read-only
 
-**State:** open
+**State:** claimed by agent/chat/058-handoff-line-uses-the-folders-desk, 2026-12-03 03:36
 **Source:** Linear EMB-659; the reviewer's two non-findings on `chat/055` (`supervisor-log.md`, 2026-12-03 02:39).
 **Issue:** EMB-659
 **Scope:** chat
