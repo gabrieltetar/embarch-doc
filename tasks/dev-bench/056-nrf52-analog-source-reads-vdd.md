@@ -1,6 +1,6 @@
 # 056 — The nRF52 analog source reads VDD at session start
 
-**State:** open
+**State:** claimed by agent/dev-bench/056-nrf52-analog-source-reads-vdd, 2026-12-03 13:47
 **Source:** Linear EMB-566; `embarch-dev-bench` `decisions/analog.md`, `open/analog.md`.
 **Issue:** EMB-566
 **Scope:** dev-bench
