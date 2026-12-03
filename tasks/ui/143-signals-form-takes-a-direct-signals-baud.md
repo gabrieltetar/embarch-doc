@@ -1,6 +1,6 @@
 # 143 — The Topology tab's Signals form takes a direct signal's baud
 
-**State:** open
+**State:** claimed by agent/ui/143-signals-form-takes-a-direct-signals-baud, 2026-12-03 12:06
 **Source:** Linear EMB-396; `suite/studies-guide.md` §4 step 1 ("the form has no `baud` field yet"); `embarch-topology` decision 37.
 **Issue:** EMB-396
 **Scope:** ui
