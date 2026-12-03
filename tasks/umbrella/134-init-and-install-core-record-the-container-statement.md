@@ -1,6 +1,6 @@
 # 134 — init and install-core record the container statement; doctor and core stop read it
 
-**State:** open
+**State:** claimed by agent/umbrella/134-init-and-install-core-record-the-container-statement, 2026-12-03 13:25
 **Source:** Linear EMB-450; `embarch-umbrella` decision 72 (`decisions/install-core-platforms.md`); `notes/hil/12-prevention.md` ("The root of trust", and the boundary's last rule).
 **Issue:** EMB-450
 **Scope:** umbrella
