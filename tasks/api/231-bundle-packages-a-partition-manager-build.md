@@ -1,6 +1,6 @@
 # 231 — `bundle` packages a Partition Manager build
 
-**State:** open
+**State:** claimed by agent/api/231-bundle-packages-a-partition-manager-build, 2026-12-03 00:32
 **Source:** Linear EMB-564, filed from an audit while packaging a debug build for an engineer to flash with their own probe.
 **Issue:** EMB-564
 **Scope:** api
