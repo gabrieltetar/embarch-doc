@@ -10,6 +10,7 @@
 **Size debt due:** 2026-12-15
 **In flux:** no
 **Must not delete:** any §6 row, since an index is useful only while exhaustive ([DOC-PROTOCOL.md](../../DOC-PROTOCOL.md) §5); §3's status column for every sub-project.
+**Announced:** `#embarch-fleet` `ts` `1796283092.303539`, 2026-12-03 00:31, by the leg that split EMB-655, EMB-622, EMB-564 and EMB-567. Plan: §4 Architecture sketch moved byte-identical to `suite/architecture.md`, a pointer left in its place. The window closes at 01:01 with no objection; until then the task stays `open` and parked. A leg that finds this line with the window closed and no reply in that thread may run it without re-announcing.
 
 ## What
 
