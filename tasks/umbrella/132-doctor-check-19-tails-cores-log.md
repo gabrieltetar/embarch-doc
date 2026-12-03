@@ -1,6 +1,6 @@
 # 132 — `doctor`'s check 19 prints the tail of Core's log
 
-**State:** open
+**State:** claimed by agent/umbrella/132-doctor-check-19-tails-cores-log, 2026-12-03 00:32
 **Source:** Linear EMB-622; `embarch-umbrella/interfaces/doctor-chain.md` row 19 ("design-only") and `embarch-umbrella/spec.md` ("A nineteenth is designed and unbuilt").
 **Issue:** EMB-622
 **Scope:** umbrella
