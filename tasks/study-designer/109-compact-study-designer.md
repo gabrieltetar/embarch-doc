@@ -1,6 +1,6 @@
 # 109 — compact `embarch-study-designer/interfaces/hil-pdf.md`
 
-**State:** claimed by agent/study-designer/109-compact-study-designer, 2026-12-03 16:16
+**State:** done — hil-pdf.md 11,190 to 10,964 B, out of reserve; footer rule confirmed built in embarch-api
 **Scope:** study-designer
 **Hardware:** none
 **Owner:** no
@@ -17,5 +17,5 @@
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can a reader tell what is built from what is design after the pass?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can a reader tell what is built from what is design after the pass?
