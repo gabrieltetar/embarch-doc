@@ -1,6 +1,6 @@
 # 236 — a Test-run publish restores a swept run's files before it republishes
 
-**State:** claimed by agent/api/236-test-run-publish-restores-a-swept-run, 2026-12-03 10:31
+**State:** done — Test-run publish restores a swept run from the earlier zip through core 168 route; mock Core only
 **Source:** Linear EMB-660; `embarch-core` decision 168 (`embarch-core/decisions/test-run-restore.md`); `embarch-api` decision 126 (`embarch-api/decisions/publish-revisions.md`).
 **Issue:** EMB-660
 **Scope:** api
@@ -19,10 +19,10 @@
 
 ## Done when
 
-- [ ] Against a fake Core that answers the swept-run `409`, publishing with the earlier zip restores its manifest and files and republishes as revision 2 naming revision 1.
-- [ ] A zip whose manifest Core refuses is reported with Core's words, and nothing is retried.
-- [ ] The Test-run publish row in `embarch-doc/embarch-api/interfaces/` describes the step and cites `embarch-core` decision 168.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a fake Core that answers the swept-run `409`, publishing with the earlier zip restores its manifest and files and republishes as revision 2 naming revision 1.
+- [x] A zip whose manifest Core refuses is reported with Core's words, and nothing is retried.
+- [x] The Test-run publish row in `embarch-doc/embarch-api/interfaces/` describes the step and cites `embarch-core` decision 168.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 
