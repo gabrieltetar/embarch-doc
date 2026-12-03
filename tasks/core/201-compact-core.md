@@ -1,6 +1,6 @@
 # 201 — compact `embarch-core/interfaces/hardware.md`
 
-**State:** claimed by agent/core/201-compact-core, 2026-12-03 12:31
+**State:** done — hardware.md 11112 -> 10733 B, out of reserve; /status row keeps field set and test pointer
 **Scope:** core
 **Hardware:** none
 **Owner:** no
@@ -15,5 +15,5 @@
 
 ## Done when
 
-- [ ] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
-- [ ] The human question is answered in the commit message: can the `/status` row's per-field rationale move wholly to its decisions?
+- [x] The file is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives.
+- [x] The human question is answered in the commit message: can the `/status` row's per-field rationale move wholly to its decisions?
