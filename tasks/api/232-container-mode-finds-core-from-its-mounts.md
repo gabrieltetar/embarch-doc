@@ -1,6 +1,6 @@
 # 232 — embarch-api in the agent's container finds Core from its mounts
 
-**State:** open
+**State:** claimed by agent/api/232-container-mode-finds-core-from-its-mounts, 2026-12-03 01:03
 **Source:** Linear EMB-455, found while planning the HIL standalone container pass from `notes/hil/14-implementation-plan.md` and reading the client's WSL2 detection.
 **Issue:** EMB-455
 **Scope:** api
