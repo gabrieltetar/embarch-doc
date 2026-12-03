@@ -1,6 +1,6 @@
 # 111 — a measured fact can come from a published Study or Test, verified each time it is used
 
-**State:** claimed by agent/atlas/111-a-measured-fact-can-come-from-a-study-or-test, 2026-12-03 03:37
+**State:** done — via study|test write-back from a zip, verified on use with embarch-api verify; core_public_key setting added
 **Source:** Linear EMB-462; `notes/hil/05-live.md` ("Writing a finding back"); `embarch-atlas/DESIGN.md` ("Live"); `embarch-atlas/design.md`.
 **Issue:** EMB-462
 **Scope:** atlas
@@ -18,11 +18,11 @@
 
 ## Done when
 
-- [ ] A fixture zip and a measurement it holds write a `via: study` fact; a name the zip lacks is refused, nothing written.
-- [ ] With a stub `embarch-api`, a passing verify shows "verified, attested" in container mode and "fingerprint not protected here" outside it.
-- [ ] A missing zip and a failing verify each show "unverified" with the reason.
-- [ ] `DESIGN.md` no longer says `study` and `test` wait.
-- [ ] Gate green (`../../embarch-fleet/gate.md`, the Python bullet), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] A fixture zip and a measurement it holds write a `via: study` fact; a name the zip lacks is refused, nothing written.
+- [x] With a stub `embarch-api`, a passing verify shows "verified, attested" in container mode and "fingerprint not protected here" outside it.
+- [x] A missing zip and a failing verify each show "unverified" with the reason.
+- [x] `DESIGN.md` no longer says `study` and `test` wait.
+- [x] Gate green (`../../embarch-fleet/gate.md`, the Python bullet), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 

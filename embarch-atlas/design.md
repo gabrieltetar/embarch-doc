@@ -64,6 +64,8 @@ Each live call that reached Core also appends one decoded line to the live log e
 
 **A live finding is written back** (`live write-back`, MCP `write_back`, EMB-267): `measured` fact, `via: live`, receipt read from Core's call-log entries (`embarch-api call-log`) and never the caller's; an entry Core lacks is refused, another build is written and flagged. Appended to `measured.jsonl`. `DESIGN.md`, "Live".
 
+**A measured fact can come from a published Study or Test zip** (EMB-462): `live write-back --via study|test --zip <path> --measurement <name>` records the zip's SHA-256, run id, the measurement (its value is the zip's, a name it lacks is refused) and the run-log entry holding the manifest's hash; no verify result is stored. On every use `embarch-api verify` runs on the zip and the fact shows "verified, attested" (container mode), "verified, fingerprint not protected here", or "unverified" with the reason. `[live] core_public_key` supplies the key `verify` needs. `DESIGN.md`, "Live".
+
 **A measured fact is read back beside its claim** (EMB-268): `register`, `find_fact` and `part_card` show a `via: live` measurement next to the record it bears on (value, `via`, receipt time and image, the different-build flag, the words "development evidence"), and the mismatch report's check "measured values vs the datasheet" raises a `measured-vs-datasheet` finding, severity `check`, where the value disagrees with a register `reset` or a `min`/`max` range. Agreement raises none and is still shown; a claim that is not a comparable number is shown and folded. Entity measurements bear on no record and show nowhere. `DESIGN.md`, "Live".
 
 ## A cite of another document rests no frozen unit

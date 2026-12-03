@@ -1,0 +1,1 @@
+- `embarch-atlas live write-back --via study|test --zip` writes a fact from a published zip, verified with `embarch-api verify` each time it is shown; atlas `DESIGN.md` "Live".
