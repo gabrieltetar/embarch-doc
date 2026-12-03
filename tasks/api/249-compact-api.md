@@ -1,6 +1,6 @@
 # 249 — compact `embarch-api/open.md`
 
-**State:** claimed by agent/api/249-compact-api, 2026-12-03 16:21
+**State:** done — open.md compacted 3,976 to 3,873 B, out of reserve
 **Scope:** api
 **Hardware:** none
 **Owner:** no
@@ -16,5 +16,5 @@
 
 ## Done when
 
-- [ ] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`).
-- [ ] The human question is answered in the commit message: can `open.md` alone say what is still unfinished in the api?
+- [x] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`).
+- [x] The human question is answered in the commit message: can `open.md` alone say what is still unfinished in the api?
