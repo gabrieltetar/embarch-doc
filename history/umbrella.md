@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- `embarch revoke-grant` removes the `--agent-in-container` grant and clears its record; `doctor` check 20 names it: embarch-umbrella decision 77
 - `init --container` and `install-core --agent-in-container` record the container statement; `doctor` check 20 compares it with the grant and `down` stops unelevated only with it (decision 75).
 - The elevated install writes every `core-fingerprint` copy and `embarch fingerprints --refresh` rewrites them ([decision 74](../embarch-umbrella/decisions/install-core.md)).
 - umbrella: `embarch doctor` check 19 prints the last ten lines of Core's log over `/logs/recent`; informational, never fails the run.
