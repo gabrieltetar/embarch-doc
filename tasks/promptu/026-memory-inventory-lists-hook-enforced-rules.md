@@ -1,6 +1,6 @@
 # 026 — `promptu memory` lists the rules a hook enforces
 
-**State:** claimed by agent/promptu/026-memory-inventory-lists-hook-enforced-rules, 2026-12-03 13:25
+**State:** done — hooks scope and enforced_by in promptu memory; hook_rules_dir config; decision 48
 **Source:** Linear EMB-602; `embarch-promptu` decision 8 (`decisions/memory.md`); `embarch-chat` decision 98 (`decisions/promptu.md`).
 **Issue:** EMB-602
 **Scope:** promptu
@@ -30,8 +30,8 @@ The owner moved two standing rules from memory into an enforcing hook and wants 
 
 ## Done when
 
-- [ ] Against fixtures, `promptu memory --json` lists every enabled rule from a configured rules folder and from the folder's `.claude/hookify.*.local.md`, each with name, action, match and scope, and leaves out a disabled one.
-- [ ] A memory entry with an `Enforced by` line carries `enforced_by` with the rule file's path.
-- [ ] With the rules folder unset, only the repo's hookify rules are listed, and nothing fails.
-- [ ] `embarch-promptu`'s spec, interfaces and a decision describe the scope, the field and where the folder comes from.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against fixtures, `promptu memory --json` lists every enabled rule from a configured rules folder and from the folder's `.claude/hookify.*.local.md`, each with name, action, match and scope, and leaves out a disabled one.
+- [x] A memory entry with an `Enforced by` line carries `enforced_by` with the rule file's path.
+- [x] With the rules folder unset, only the repo's hookify rules are listed, and nothing fails.
+- [x] `embarch-promptu`'s spec, interfaces and a decision describe the scope, the field and where the folder comes from.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.

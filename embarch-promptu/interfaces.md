@@ -27,7 +27,7 @@ An index. **The reference is the repo's [docs/contract.md](../../embarch-promptu
 | Command | What | Contract |
 |---|---|---|
 | `promptu patterns [--json]` | The task patterns, name order: name, version, summary, description, `signals.desk`; for the chat's Promptu card | §7.9 |
-| `promptu memory [--json] [--no-used]` | Now with each entry's `used` (the footers of the last 30 days, in prompts the owner sent, that filled a question from it — decision 33) and `used_claude_md`; `--no-used` skips reading the transcripts | §5 |
+| `promptu memory [--json] [--no-used]` | Now with a `hooks` scope and top-level `hooks` list of the enabled hook rules, each auto entry's `enforced_by` (decision 48), and each entry's `used` (the footers of the last 30 days, in prompts the owner sent, that filled a question from it — decision 33) and `used_claude_md`; `--no-used` skips reading the transcripts | §5 |
 | `promptu calls <session> [--subagent <id>] [--class <name>] [--json]` | Calls and result characters per thread (main, each subagent with its `meta.json` description) and per class; `--class` lists that class's calls with sizes; `<session>` is a `.jsonl` path or a session id; exit 2 for an unknown session or subagent | §12 |
 | `promptu prior <prompt-file> [--projects <dir>] [--json]` | Read-only: the `AskUserQuestion` questions, options and answers of each earlier session whose first user turn is the prompt (text match; a near-match is counted, not listed); exit 2 for an unreadable file or folder | §13 |
 | `promptu prep --start` | A desk Start work run: never a `signals.desk: never` pattern, the `default` one when there is no pick; output `start` and `pattern.start_default` | §7.8 |
@@ -62,7 +62,7 @@ An index. **The reference is the repo's [docs/contract.md](../../embarch-promptu
 - **Registered** by the plugin's `hooks/hooks.json` on PreToolUse and PostToolUse, matcher `Write|Edit|MultiEdit`, command `promptu hook` found on `PATH`, timeout 5 s (contract §3.1).
 - **Answers:** nothing, or exit 0 with `{"hookSpecificOutput":{"hookEventName":…,"additionalContext":…}}`, or, in block mode on an error, exit 2 with the reason on stderr. Never a `permissionDecision`, never a `systemMessage` (§3.5).
 - **Checks** T1–T7 (topic file), I1–I5 (index), O1 (orphans, PostToolUse); ids are permanent (§3.4).
-- **Configuration:** `memory_hook = "warn" | "block" | "off"` in `~/.config/embarch-promptu/config.toml`; `PROMPTU_MEMORY_HOOK` overrides; `PROMPTU_CONFIG_DIR` moves the folder (§3.7). `PROMPTU_TODAY` pins the date for tests (§0).
+- **Configuration:** `memory_hook = "warn" | "block" | "off"` in `~/.config/embarch-promptu/config.toml`; `PROMPTU_MEMORY_HOOK` overrides; `hook_rules_dir = "<folder>"` names the user-level hook-rules folder, absent by default (§5); `PROMPTU_CONFIG_DIR` moves the folder (§3.7). `PROMPTU_TODAY` pins the date for tests (§0).
 
 ## Shared with later steps
 
@@ -86,7 +86,7 @@ What a later step may change, and what it may not: contract §11.
 
 | Path | What |
 |---|---|
-| `~/.config/embarch-promptu/config.toml` | The machine's settings: `memory_hook`; `pass_effort`, `pass_model`, `pass_timeout_s`; `rewrite`, `rewrite_model`, `rewrite_effort`, `rewrite_timeout_s` (decision 42); `week_schedule`, `week_model`, `week_effort`, `week_timeout_s`, `week_checkout`, `week_public_check` (the weekly pass, contract §14.2); `voice_skill`, `memory_claude_md_sections`, and `[embarch]` `desk` / `embarch-api` = `auto` · `on` · `off` (contract §7.6) |
+| `~/.config/embarch-promptu/config.toml` | The machine's settings: `memory_hook`, `hook_rules_dir` (decision 48); `pass_effort`, `pass_model`, `pass_timeout_s`; `rewrite`, `rewrite_model`, `rewrite_effort`, `rewrite_timeout_s` (decision 42); `week_schedule`, `week_model`, `week_effort`, `week_timeout_s`, `week_checkout`, `week_public_check` (the weekly pass, contract §14.2); `voice_skill`, `memory_claude_md_sections`, and `[embarch]` `desk` / `embarch-api` = `auto` · `on` · `off` (contract §7.6) |
 | `~/.local/state/embarch-promptu/` | Runs between `prep` and `render`, each project's last answers, drafts, `log/` (one entry per rendered run, never pruned) and `week/` (one folder per week: pack, run record, sheet, proposed files; contract §7.5, §14.1) |
 | `<memory base>/projects/<folder>/memory/` | Claude Code's auto-memory folder, located as contract §1.2 says |
 | `plugin/` in the repo | The `embarch-promptu` plugin: `.claude-plugin/plugin.json`, `hooks/hooks.json`, `skills/promptu/SKILL.md`, `skills/review/SKILL.md` (the weekly sheet in the terminal) |

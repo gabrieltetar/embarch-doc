@@ -11,7 +11,7 @@ The entries live in one file per mission:
 | Group | Decisions | What it settles |
 |---|---|---|
 | [decisions/what.md](decisions/what.md) | 1, 29, 2, 3, 20 | What Promptu is and owns, what it stands beside, and how it ships. |
-| [decisions/memory.md](decisions/memory.md) | 4, 5, 6, 18, 21, 7, 8 | The labels, the hook and its checks, the inventory the memory menu draws. |
+| [decisions/memory.md](decisions/memory.md) | 4, 5, 6, 18, 21, 7, 8, 48 | The labels, the hook and its checks, the inventory the memory menu draws, the hook rules it lists. |
 | [decisions/patterns.md](decisions/patterns.md) | 9, 10, 11, 24, 31, 12, 13, 41, 42 | The pass, the guard, the patterns, paging, the footer, planning for high-context work, the rewrite and its rollback. |
 | [decisions/questions.md](decisions/questions.md) | 22, 23, 25, 26, 27, 28 | The pass's effort, the PR-comment reply, and the answers to step 2's forks S1, S2, S4 to S7. |
 | [decisions/learning.md](decisions/learning.md) | 14, 30, 15, 43–47 | The weekly sheet and what it learns from. |
