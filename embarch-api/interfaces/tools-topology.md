@@ -25,4 +25,4 @@ The ten identity acts are `enroll_probe`, `unenroll_probe`, `set_role_board`, `d
 | Unattested | Makes the act | Makes it in `embarch-ui`'s Topology tab, or on the CLI with `--as-person` |
 | Attested | Refused with a person-scope `403`; the tool's text names the act, `embarch-api <command> --as-person ...` and the Topology tab, and says not to retry | The same two surfaces |
 
-`--as-person` is a global flag on those ten subcommands and refused for every other. It sends the person's token (config `person_token`, `EMBARCH_PERSON_TOKEN`, the `person-token` file) after showing the act and reading a typed `yes`; the MCP server has no way to send that token.
+`--as-person` is a global flag on those ten subcommands and `discard-study` ([decision 159](../decisions/study-discard-and-log.md)), and refused for every other. It sends the person's token (config `person_token`, `EMBARCH_PERSON_TOKEN`, the `person-token` file) after showing the act and reading a typed `yes`; the MCP server has no way to send that token.

@@ -151,8 +151,9 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | `resume_test` / `resume-test` — prepare a new Test run of an interrupted run's pending tests through Core's resume route and show its card (never the go) | Built; mock Core only | unit | 148 |
 | `embarch-api` in the agent's container — finds Core, the agent token and the fingerprint copy from the container's mounts, sends firmware as bytes, refuses a person scope | Built; mock Core only | unit | 153 |
 | `embarch-api person mirror` — fill the person's `embarch/` from Core's definitions, run log and call log and the agent's outbox, diffs and a typed `yes` for conflicts; CLI only | Built; mock Core only | unit | 155 |
-| `CoreClient::discard_study` / `study_log` — discard a run's captures and read its run log; the UI's surface, no tool or verb | Built; mock Core only | unit | 157 |
+| `CoreClient::discard_study` / `study_log` — discard a run's captures and read its run log; the UI's surface; `study_log` has no tool or verb | Built; mock Core only | unit | 157 |
 | `embarch-api verify` of a resumed pair's zip — each earlier run's record, `result.json`, `resumed_runs` hashes and every test's `judged_by_run` checked; `publish` shows the earlier run's 409 without a restore | Built — **a signed fixture pair and a mock Core only; the earlier run's verdicts are not recomputed; never run on a real pair zip** | unit | 158 |
+| `embarch-api discard-study` / `discard_study` — drop a finished run's captures with the agent's token (a clean, unpublished run); `--as-person` for the rest, after a typed `yes` | Built; mock Core only | unit | 159 |
 
 ## embarch-dev-bench
 

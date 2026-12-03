@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- `embarch-api discard-study` and the `discard_study` tool delete a finished study's captures; `--as-person discard-study` is the person's act for a run Core refuses the agent (decision 159).
 - Test-run `verify` checks a resumed pair's earlier runs, and publish shows Core's refusal for a pair's earlier run without a restore.
 - Core client gains discard_study and study_log (the person's surface until EMB-605); decision 157.
 - person mirror fills the person's embarch/ from Core's definitions, results, call log and the agent's outbox ([decision 155](../embarch-api/decisions/person-mirror-command.md)).
