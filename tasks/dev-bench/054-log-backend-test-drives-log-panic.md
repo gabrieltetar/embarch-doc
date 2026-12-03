@@ -1,6 +1,6 @@
 # 054 — A host test drives the dev bench's log backend through `log_panic()`
 
-**State:** claimed by agent/dev-bench/054-log-backend-test-drives-log-panic, 2026-12-03 12:31
+**State:** done — three log_panic() scenarios host-tested; wire half is a hardware debt
 **Source:** Linear EMB-607; `embarch-dev-bench/open.md` ("Never exercised": the fatal-error path is designed and untested).
 **Issue:** EMB-607
 **Scope:** dev-bench
@@ -32,7 +32,15 @@ The bench diagnosis for the mid-transmission resets (`open.md`, "Root-caused, no
 
 ## Done when
 
-- [ ] `west twister -p native_sim -T app/tests/dev_bench_log` passes with at least one test that calls `log_panic()` and asserts a line reached the sink with `panic` true.
-- [ ] A test asserts a line logged after the panic with no sink installed is not held in the backlog.
-- [ ] `embarch-dev-bench/open.md` says the logging half is host-tested and the wire half needs a bench; a hardware-verification debt names the bench run that provokes a real panic.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+- [x] `west twister -p native_sim -T app/tests/dev_bench_log` passes with at least one test that calls `log_panic()` and asserts a line reached the sink with `panic` true.
+- [x] A test asserts a line logged after the panic with no sink installed is not held in the backlog.
+- [x] `embarch-dev-bench/open.md` says the logging half is host-tested and the wire half needs a bench; a hardware-verification debt names the bench run that provokes a real panic.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+
+## Hardware-verification debt
+
+Bench run that provokes a real `k_panic()` on a dev bench board (for example a debug-only command or fault injection in a build), with Core attached: confirm the Zephyr fatal dump arrives as `LogLine`s through `log_backend_sink`'s `panic` path (no `link_tx_mutex`). The host test covers only the logging layer; the UART/wire half is unverified.
+
+## Built
+
+Three twister scenarios in `app/tests/dev_bench_log/testcase.yaml` (selected by `-DPANIC_CASE=`, since `log_panic()` is irreversible per process): `panic_with_sink`, `panic_without_sink`, `panic_over_backlog` (pre-panic held lines stay held and flush unflagged to a later sink).

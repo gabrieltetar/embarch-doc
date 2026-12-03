@@ -15,7 +15,7 @@ What is unresolved, and what would close it. Current truth: [spec.md](spec.md). 
 ## Never exercised
 
 - **Bond clearing has never been observed firing on real hardware.** Decision 11's clearing step is reasoned, not observed — an attempt to verify it stopped before connecting; the owner accepted the risk instead. **Still not an observation.**
-- **The fatal-error path is designed and untested.** No fault has been induced to watch a Zephyr fatal dump reach Core through the synchronous fatal-path sink (spec §4).
+- **The fatal-error path's wire half is untested.** The logging half is host-tested (`app/tests/dev_bench_log`, three `log_panic()` scenarios). No fault has been induced to watch a Zephyr fatal dump reach Core through the synchronous fatal-path sink (spec §4); that needs a bench run that provokes a real `k_panic()`.
 - **Nothing has been validated against a DUT with no input/output capability.** Against such a peer, Just Works is forced, L4 unreachable, and the security step should `Fail` reporting the level reached (decisions 34, 37) — untested, because the bench's real DUT requires and supplies L4.
 - **pd-bench's USB-C stack never runs off-hardware**: Zephyr v4.4.2 has no TCPC emulator, so only `pd_logic.c` is tested (decision 59).
 
