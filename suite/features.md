@@ -365,6 +365,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | A login of kind `container` runs a chat's `claude` inside the agent container (`<runtime> exec -i -u agent -w /work/<repo> <name> claude`), reads its transcripts from the exchange folder, hands off into a container chat, declares no host hook | Built, not installed — **tested against a stand-in runtime only; no container started** | unit | 122 |
 | Every rail entry that opens a card (Usage, Memory, Promptu, Limits, settings) opens it on a click and keeps it whatever the pointer does; the same name again, another name, the 📚 or 💬, a click on the chat or Esc closes it; the names unfold over an open card | Built, not installed — **seen only in the webview harness (headless Firefox)** | browser | 94 |
 | A login whose sign-in has expired shows a card on its chats with Sign in again (a terminal running `claude auth login` on that login), clears itself once signed in and sends the stopped message again; the settings menu's Login section offers the same at any time | Built, installed; **seen on the owner's machine** 2026-11-29 (card, terminal, card gone once signed in); the resend after a failed turn tested against a fake CLI only | unit, owner | 125 |
+| Opt-in Handoff line from `last_session` (`handoff: true`, CLI `--handoff --session`): last ask, last reply and pending work on the work item | Shipped — tested against a desk stub only | local | EMB-610 |
 
 ## Not yet a sub-project
 
