@@ -148,6 +148,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | `embarch-api person` — the engineer's confirmation, Test run go, observation answer and unit/name declarations and the call log's quota from a terminal, with the person's token and a typed `yes`; CLI only | Built; mock Core only | unit | 141 |
 | `resume_test` / `resume-test` — prepare a new Test run of an interrupted run's pending tests through Core's resume route and show its card (never the go) | Built; mock Core only | unit | 148 |
 | `embarch-api` in the agent's container — finds Core, the agent token and the fingerprint copy from the container's mounts, sends firmware as bytes, refuses a person scope | Built; mock Core only | unit | 153 |
+| `embarch-api person mirror` — fill the person's `embarch/` from Core's definitions, run log and call log and the agent's outbox, diffs and a typed `yes` for conflicts; CLI only | Built; mock Core only | unit | 155 |
 
 ## embarch-dev-bench
 
