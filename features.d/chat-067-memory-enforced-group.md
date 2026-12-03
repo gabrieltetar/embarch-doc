@@ -1,0 +1,1 @@
+| Memory menu Enforced group: each hook rule `promptu memory` lists, and an "enforced by" mark on a promoted entry, each opening its rule file | Shipped — tested against a stub `promptu` only | local | 126 |

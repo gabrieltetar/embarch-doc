@@ -1,6 +1,6 @@
 # 060 — The Memory menu shows the rules a hook enforces
 
-**State:** claimed by agent/chat/060-memory-menu-shows-enforced-rules, 2026-12-03 13:47
+**State:** done — Enforced group and enforced-by mark in the Memory menu; decision 126
 **Source:** Linear EMB-602; `embarch-chat` decision 98 (`decisions/promptu.md`).
 **Issue:** EMB-602
 **Scope:** chat
@@ -25,7 +25,7 @@ The owner wants to see which of his rules are enforced and which rely on the age
 
 ## Done when
 
-- [ ] Against a stub `promptu` printing a fixture with a `hooks` scope, the Memory menu draws an Enforced group with each rule's name, action, match and scope.
-- [ ] A memory entry with `enforced_by` shows the mark, and a click opens the rule file the stub named.
-- [ ] `embarch-chat`'s spec and a decision describe the group.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a stub `promptu` printing a fixture with a `hooks` scope, the Memory menu draws an Enforced group with each rule's name, action, match and scope.
+- [x] A memory entry with `enforced_by` shows the mark, and a click opens the rule file the stub named.
+- [x] `embarch-chat`'s spec and a decision describe the group.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
