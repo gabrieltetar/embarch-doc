@@ -1,6 +1,6 @@
 # 233 — `embarch-api person statement` makes or clears the container statement
 
-**State:** open
+**State:** claimed by agent/api/233-person-statement-makes-or-clears-the-container-statement, 2026-12-03 01:47
 **Source:** Linear EMB-456; `notes/hil/12-prevention.md` ("the CLI covers every act the UI does"; the statement is recorded "with the person's token, at `embarch init` or later on the card").
 **Issue:** EMB-456
 **Scope:** api
