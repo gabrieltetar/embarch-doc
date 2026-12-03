@@ -1,6 +1,6 @@
 # 211 — Publish labels a person's acts by Core's mode and the container statement
 
-**State:** open
+**State:** claimed by agent/core/211-publish-labels-the-container-attestation, 2026-12-03 14:29 — pair with api/244, landed together
 **Source:** Linear EMB-454; `embarch-core` decisions/publish.md (the attestation paragraph and its `[Assumed]` line); `notes/hil/06-report-and-publish.md`, "The audit appendix"; `embarch-core/interfaces/signing.md`'s `observed.statement` and `observed.changed_during_run`.
 **Issue:** EMB-454
 **Scope:** core
