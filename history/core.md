@@ -14,6 +14,7 @@
 - Core keeps the person's statement of where the agent runs: GET /statement, person-only card and PUT, in the run log and /status (decision 165).
 
 ### Changed
+- Core open.md and decision 112 now say what holds a Test run's study from an agent's discard, and that nothing stores a pending requirement.
 - Core's spec.md is compacted: CLI wording, a history note and two restated sentences cut; no behaviour change.
 - Compacted embarch-core/decisions/publish.md out of reserve: 116's file lists now point at interfaces/publish.md.
 - Dev-bench studies and /dev-bench/hello start with the probe unplugged when the control link is native USB; a probe-carried link is refused naming why (core decision 169).
