@@ -1,6 +1,6 @@
 # 235 — `embarch-api person mirror` fills the person's `embarch/` from Core's copies and the agent's outbox
 
-**State:** open
+**State:** claimed by agent/api/235-person-mirror-fills-embarch-from-cores-copies, 2026-12-03 03:37
 **Source:** Linear EMB-458; `notes/hil/12-prevention.md` ("The repo is the boundary's one door"); decision 132 (`embarch-api/decisions/person-mirror.md`); `embarch-core` decision 167 (`GET /definitions`).
 **Issue:** EMB-458
 **Scope:** api
