@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- The Memory menu has an Enforced group, one row per hook rule, and marks an entry with its rule; both open the rule file (embarch-chat decision 126).
 - last_session takes handoff: true (CLI --handoff --session) to leave a short Handoff line on the work item; the printout is unchanged.
 
 ### Changed
