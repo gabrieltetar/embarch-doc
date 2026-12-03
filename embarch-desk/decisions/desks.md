@@ -21,7 +21,7 @@ The first is the repo every tab opens. The rest only say which sessions are the 
 **Its time, notes, Linear scope and default build are its own desk's**, whatever the UI shows. The SessionStart question offering to switch the open desk (`desk_open` on a yes) went with the one open desk (77).
 
 ### 37 — Who selects the UI's desk, and the bench
-**Only the user, in the UI**: its desk list, a desk saved new, or no desk; no agent, CLI or session moves it (77), and a repo picked by hand keeps it. **Selecting touches no hardware**: the UI proposes the desk's saved bench and loads it on a click, naming a running study first (`embarch-ui` decision 57). **Core serves one bench, by design**: a bench takes most of the machine's ports.
+**Only the user, in the UI**: its desk list, a desk saved new, or no desk; no agent, CLI or session moves it (77), and a repo picked by hand keeps it. **Selecting touches no hardware**: the UI proposes the desk's saved bench and loads it on a click, naming a running study and the bench lease's holder first (`embarch-ui` decision 57). **Core serves one bench, by design**: a bench takes most of the machine's ports.
 
 ### 39 — A standalone item names its desk when it is made
 Once any desk exists, a work item with no issue needs one (or `none`) — the tab's picker defaults to the UI's desk, and an agent tool without one gets an error listing the desks to ask about. An issue's item takes the desk holding its Linear scope. **The first desk ever made adopts every item that had none**, the cards from before desks existed.
