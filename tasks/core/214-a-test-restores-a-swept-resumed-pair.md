@@ -1,6 +1,6 @@
 # 214 — A test restores a swept resumed pair through the later run's id
 
-**State:** open
+**State:** claimed by agent/core/214-a-test-restores-a-swept-resumed-pair, 2026-12-03 15:25
 **Source:** `embarch-core/decisions/test-run-restore.md` — decision 168: "A resumed pair restores through the later run's id, since the earlier run's files are subjects of its manifest; no test restores one."; `embarch-core/open.md` — "A swept one is restored with `PUT /test-runs/{later}/restore/{name}` (168), which `embarch-api` sends from the earlier zip; no test restores a pair." and "open is embarch-api sending them (`tasks/api/172`)".
 **Scope:** core
 **Hardware:** none
