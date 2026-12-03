@@ -1,6 +1,6 @@
 # 240 — An agent and the person can discard a study's captures
 
-**State:** claimed by agent/api/240-agent-and-person-discard-a-study, 2026-12-03 12:58
+**State:** done — discard-study verb and discard_study tool, --as-person act, guard narrowed, decision 159; mock Core only
 **Source:** Linear EMB-605; `embarch-core` decision 112 (`embarch-core/decisions/run-log.md`); `embarch-api` decision 157 (`decisions/study-discard-and-log.md`); `embarch-core/open.md`.
 **Issue:** EMB-605
 **Scope:** api
@@ -31,8 +31,8 @@ Decision 157 and `embarch-core/open.md` both record that no agent-side verb reac
 
 ## Done when
 
-- [ ] Against a mock Core, `embarch-api discard-study <id>` and the `discard_study` tool send `POST /study/<id>/discard` with the agent's token and print Core's entry on success.
-- [ ] A mock `403` reaches the caller with Core's text unchanged and a non-zero exit; `404` and `409` likewise.
-- [ ] `embarch-api --as-person discard-study <id>` shows the act, sends nothing without a typed `yes`, and sends with the person's token after one.
-- [ ] `embarch-api`'s spec and interfaces list the verb and the tool; the person act is a decision; decision 157's guard sentence matches the code.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a mock Core, `embarch-api discard-study <id>` and the `discard_study` tool send `POST /study/<id>/discard` with the agent's token and print Core's entry on success.
+- [x] A mock `403` reaches the caller with Core's text unchanged and a non-zero exit; `404` and `409` likewise.
+- [x] `embarch-api --as-person discard-study <id>` shows the act, sends nothing without a typed `yes`, and sends with the person's token after one.
+- [x] `embarch-api`'s spec and interfaces list the verb and the tool; the person act is a decision; decision 157's guard sentence matches the code.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.

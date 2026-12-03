@@ -1,0 +1,1 @@
+| `embarch-api discard-study` / `discard_study` — drop a finished run's captures with the agent's token (a clean, unpublished run); `--as-person` for the rest, after a typed `yes` | Built; mock Core only | unit | 159 |
