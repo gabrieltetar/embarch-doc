@@ -18,7 +18,7 @@ This still preserves the invariant `embarch-topology` decision 14 established wh
 
 ### 6 — SSE everywhere, not the mixed SSE/polling split the two source UIs have
 
-`embarch-topology`'s UI already pushed alerts live over a broadcast-backed SSE endpoint; `embarch-study-designer`'s polled a JSON status endpoint once a second. Every section here updates by push — the Dashboard's study and alert cards, Topology's board list, the run log, and the Debug tab's live tail — with **no client-side interval polling anywhere.**
+`embarch-topology`'s UI already pushed alerts live over a broadcast-backed SSE endpoint; `embarch-study-designer`'s polled a JSON status endpoint once a second. Every section here updates by push — the Dashboard's study and alert cards, Topology's board list, the run log, and the Debug tab's live tail — with **no client-side interval polling anywhere.** The Desk tab's Linear sign-in wait follows the same rule: `desk.rs` `signin_events` holds the wait on the desk's status route (every 2 s, server-side) and ends the stream on the first answer that is not `waiting`, the desk's 404, or the desk being unreachable; `desk.js` opens one `EventSource` and no timer. Chosen over naming it an exception because the desk's own route needed no change and the proxy already polls this way for the view (EMB-644).
 
 ### 24 — A static id guard over `index.html` and `app.js`, not another rendered check
 

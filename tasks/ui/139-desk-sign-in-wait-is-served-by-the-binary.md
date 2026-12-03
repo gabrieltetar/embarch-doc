@@ -1,6 +1,6 @@
 # 139 — The desk's Linear sign-in wait is served by the binary, not a browser timer
 
-**State:** claimed by agent/ui/139-desk-sign-in-wait-is-served-by-the-binary, 2026-12-03 01:47
+**State:** done — sign-in wait is SSE from desk.rs signin_events; tests added; spec and decision 6 updated
 **Source:** Linear EMB-644; `embarch-ui/decisions/wiring.md` decision 6 ("SSE everywhere, not the mixed SSE/polling split").
 **Issue:** EMB-644
 **Scope:** ui
@@ -25,10 +25,10 @@ A worker found it; it is the one place the SSE invariant in `embarch-ui/spec.md`
 
 ## Done when
 
-- [ ] The sign-in wait is delivered by SSE or a held request served by `embarch-ui`, with no client timer loop fetching; or a decision records it as the single named exception.
-- [ ] A test covers the binary's wait: a fake desk answering `waiting` then `ok` yields one `ok` event; a 404 yields the not-connected result.
-- [ ] `embarch-ui/spec.md`'s Invariants bullet on SSE matches the result, and decision 6 is either still true or names the exception.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
+- [x] The sign-in wait is delivered by SSE or a held request served by `embarch-ui`, with no client timer loop fetching; or a decision records it as the single named exception.
+- [x] A test covers the binary's wait: a fake desk answering `waiting` then `ok` yields one `ok` event; a 404 yields the not-connected result.
+- [x] `embarch-ui/spec.md`'s Invariants bullet on SSE matches the result, and decision 6 is either still true or names the exception.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped.
 
 ## Dispatch note
 
