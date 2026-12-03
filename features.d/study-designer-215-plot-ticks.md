@@ -1,0 +1,1 @@
+| The shared crate derives a plot axis's ticks (`plot_ticks`, 1-2-5 steps, integer-written texts), so the report's plot helper and `verify` can share one algorithm | Built, five hand-computed fixtures; behind feature `pdf-text`; `embarch-api` still calls its own copy until `tasks/api/237` | host | 110 |

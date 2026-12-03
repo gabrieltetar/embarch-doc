@@ -1,6 +1,6 @@
 # 106 — `plot_ticks` lives in the shared crate's `pdf-text` half
 
-**State:** claimed by agent/study-designer/106-plot-ticks-lives-in-the-shared-crate, 2026-12-03 10:31
+**State:** done — plot_ticks, Ticks, TickError, TICK_TARGET ported into the shared crate under pdf-text; fixtures and refusals tested; hil-pdf.md updated
 **Source:** Linear EMB-627; `embarch-study-designer/interfaces/hil-pdf.md` ("One implementation"; "The plot helper's tick algorithm"); `embarch-api` decision 110.
 **Issue:** EMB-627
 **Scope:** study-designer
@@ -19,10 +19,10 @@ This unit changes only `embarch-study-designer`. Deleting `embarch-api`'s copy i
 
 ## Done when
 
-- [ ] `cargo test --features pdf-text` exports `plot_ticks` and reproduces `hil-pdf.md`'s five fixtures, and refuses `lo > hi`, NaN and infinity.
-- [ ] The crate builds and tests with and without `pdf-text`, and its other feature sets are unchanged.
-- [ ] `hil-pdf.md` says where `plot_ticks` lives now.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] `cargo test --features pdf-text` exports `plot_ticks` and reproduces `hil-pdf.md`'s five fixtures, and refuses `lo > hi`, NaN and infinity.
+- [x] The crate builds and tests with and without `pdf-text`, and its other feature sets are unchanged.
+- [x] `hil-pdf.md` says where `plot_ticks` lives now.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
 
 ## Dispatch note
 
