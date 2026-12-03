@@ -13,6 +13,7 @@
 - study-designer README's module table now lists all 37 modules in src/, with feature gates and decisions.
 
 ### Fixed
+- The shared plot_ticks refuses a range whose tick texts would overflow u64 (OutOfRange) instead of panicking or wrapping; see hil-pdf.md.
 - Study-designer seals decision 17 and versioning decision 12 now say the FFI surface was retired 2026-11-10.
 ## 2026-11
 
