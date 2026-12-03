@@ -1,6 +1,6 @@
 # 206 — The earlier run of a published resumed pair, published alone, does not supersede the pair
 
-**State:** open
+**State:** claimed by agent/core/206-earlier-run-of-a-published-pair-publishes-alone, 2026-12-03 11:25
 **Source:** Linear EMB-663; `embarch-core/decisions/test-run-publish.md` 149, the pair paragraph; found reviewing `core/205`.
 **Issue:** EMB-663
 **Scope:** core
