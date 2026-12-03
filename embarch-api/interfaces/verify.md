@@ -42,7 +42,9 @@ Told from a Study's by `test-run.dsse.json` and `run.json` and no `record.dsse.j
 | 5 labels, 6 report claims | Go_by, published_by, label; every `report-data.json` field rebuilt (`attestation` read by the record's `observed.release` as in a Study's check 6, [decision 124](../decisions/verify-report.md)), `report.typ` and `appendix.typ` regenerated, the PDF's printed claims |
 | 7 exports | Both regenerated from `report-data.json` and each study's `measurements.json` |
 
-A run that is not `completed`, `cancelled` or `deadline`, or resumes another, answers checks 3, 5 and 6 `not checked by this version`.
+A run that is not `completed`, `cancelled` or `deadline`, or resumes another, answers checks 3, 5 and 6 `not checked by this version`; its verdicts are not recomputed.
+
+**A resumed pair's zip** ([decision 158](../decisions/verify-resumed-pair.md)) holds each earlier run's `run.json`, `result.json` and `test-run.dsse.json` under `resumed/<run_id>/`. Check 0 verifies each record and the digests of the files it signs; check 3 compares `resumed_runs`' record hashes, each earlier `result.json` with its record, and every test's `judged_by_run` with a record in the zip. A mismatch fails naming the file; a pair published before `core/205` (no `resumed_runs`) is partial. A run with no `resumes` verifies as above.
 
 ## What `verify` checks (moved verbatim from spec.md)
 

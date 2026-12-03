@@ -1,0 +1,1 @@
+| `embarch-api verify` of a resumed pair's zip — each earlier run's record, `result.json`, `resumed_runs` hashes and every test's `judged_by_run` checked; `publish` shows the earlier run's 409 without a restore | Built — **a signed fixture pair and a mock Core only; the earlier run's verdicts are not recomputed; never run on a real pair zip** | unit | 158 |

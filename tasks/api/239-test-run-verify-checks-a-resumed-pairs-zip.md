@@ -1,6 +1,6 @@
 # 239 — Test-run verify checks a resumed pair's zip
 
-**State:** claimed by agent/api/239-test-run-verify-checks-a-resumed-pairs-zip, 2026-12-03 12:31
+**State:** done — verify checks a resumed pair (decision 158); publish tells the earlier run 409 from the sweep
 **Source:** Linear EMB-662; `embarch-core` decision 149 and `interfaces/test-runs.md` (the pair layout); `embarch-api` decisions 146 and 156.
 **Issue:** EMB-662
 **Scope:** api
@@ -32,9 +32,9 @@ Core builds the pair's zip today and nothing on the person's side checks it, so 
 
 ## Done when
 
-- [ ] Against a fixture pair zip built to Core's layout, `verify` passes, and fails naming the file when an earlier run's record, its `result.json` or a `judged_by_run` does not match.
-- [ ] A single run's zip verifies as before (existing tests unchanged).
-- [ ] Publishing a pair against a fake Core produces a zip holding every `resumed/` file the manifest lists.
-- [ ] A `409` naming a later run is shown without restoring files; the swept-run `409` behaves as before.
-- [ ] `embarch-api`'s decisions and `interfaces/verify.md` describe the pair check.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
+- [x] Against a fixture pair zip built to Core's layout, `verify` passes, and fails naming the file when an earlier run's record, its `result.json` or a `judged_by_run` does not match.
+- [x] A single run's zip verifies as before (existing tests unchanged).
+- [x] Publishing a pair against a fake Core produces a zip holding every `resumed/` file the manifest lists.
+- [x] A `409` naming a later run is shown without restoring files; the swept-run `409` behaves as before.
+- [x] `embarch-api`'s decisions and `interfaces/verify.md` describe the pair check.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped, `status.d/` fragment for anything suite-level it made false.
