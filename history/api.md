@@ -10,6 +10,7 @@
 - embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
 
 ### Changed
+- A swept Test run is restored from the earlier zip through Core's restore route and republished as revision 2 (embarch-api decision 156).
 - `verify` reads the repo's `embarch/core-fingerprint` (attested only in a container); `status` names the container statement (decision 154).
 
 ### Fixed
