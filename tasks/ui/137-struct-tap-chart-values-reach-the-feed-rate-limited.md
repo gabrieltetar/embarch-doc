@@ -1,6 +1,6 @@
 # 137 — A struct tap's chart values reach the Live Study feed rate-limited
 
-**State:** open
+**State:** claimed by agent/ui/137-struct-tap-chart-values-reach-the-feed-rate-limited, 2026-12-03 00:32
 **Source:** Linear EMB-655, filed by a worker while fixing the same per-event feed flood for analog `SampleBatch` frames (EMB-653).
 **Issue:** EMB-655
 **Scope:** ui
