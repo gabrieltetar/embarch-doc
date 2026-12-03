@@ -9,6 +9,9 @@
 
 ### Changed
 - dev-bench: open.md compacted out of reserve, 4,041 to 3,841 B; no open item dropped
+
+### Fixed
+- Fixed the nRF52 analog backend's SAADC input names (VDD reading no longer -22, data channel on the right pin); decision 70 [analog](../embarch-dev-bench/decisions/analog.md).
 ## 2026-11
 
 ### Added
