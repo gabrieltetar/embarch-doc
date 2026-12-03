@@ -1,0 +1,1 @@
+| The engineer's statement that the agent runs in a container, kept by Core as a dated run-log entry (`GET /statement`, person-only card and `PUT`, in `/status`) | Built — **unit tests only; whether the report may lean on it is the label's, not built here, and no passkey touch yet** | unit | 165 |

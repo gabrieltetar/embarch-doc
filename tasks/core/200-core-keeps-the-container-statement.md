@@ -1,6 +1,6 @@
 # 200 — Core keeps the engineer's statement of where the agent runs
 
-**State:** claimed by agent/core/200-core-keeps-the-container-statement, 2026-12-03 01:03
+**State:** done — statement routes, run-log entry and /status field built; decision 165
 **Source:** Linear EMB-468, found while planning the HIL standalone container pass from `notes/hil/14-implementation-plan.md`.
 **Issue:** EMB-468
 **Scope:** core
@@ -28,13 +28,17 @@ Six Fleet Ready issues wait on this one, directly or through EMB-456 and EMB-452
 
 ## Done when
 
-- [ ] The agent's token is refused 403 on `GET /statement/card` and `PUT /statement`.
-- [ ] A put with a fresh nonce appends one chained entry; the same nonce again is refused.
-- [ ] The chain recomputes over a log holding statement entries.
-- [ ] `/status` and `GET /statement` show the latest entry, or `stated: false`.
-- [ ] A new decision in `embarch-core/decisions/run-log.md`, the entry's shape in `interfaces/run-log.md`, and decision 109's list of what is refused by scope (`decisions/auth.md`) give the routes and the entry.
-- [ ] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped. The native Windows build of `embarch-core` is a debt for the owner, recorded here.
+- [x] The agent's token is refused 403 on `GET /statement/card` and `PUT /statement`.
+- [x] A put with a fresh nonce appends one chained entry; the same nonce again is refused.
+- [x] The chain recomputes over a log holding statement entries.
+- [x] `/status` and `GET /statement` show the latest entry, or `stated: false`.
+- [x] A new decision in `embarch-core/decisions/run-log.md`, the entry's shape in `interfaces/run-log.md`, and decision 109's list of what is refused by scope (`decisions/auth.md`) give the routes and the entry.
+- [x] Gate green (`../../embarch-fleet/gate.md`), `changelog.d/` fragment dropped. The native Windows build of `embarch-core` is a debt for the owner, recorded here.
 
 ## Dispatch note
 
 No `embarch-core` file is in size reserve. Decisions over or near their limit, if you edit one: `run-log#111` 120 B left (write the statement as a new decision rather than amending 111), `lease#93` -144 B, `definitions#133` -233 B, `signing#110` -2615 B, `test-run-go#135` 132 B, `call-log#122` 141 B. If your work pushes a file into reserve, file `tasks/core/<NNN>-compact-core.md` in the same commit.
+
+## Debts
+
+- **Native Windows build of `embarch-core` not run** (owner's, per the gate): build from the main checkout with Windows `cargo.exe` after landing. The change is portable Rust, no platform code.

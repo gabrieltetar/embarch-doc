@@ -1,6 +1,6 @@
 # embarch-core decisions: The run log, retention before publish, and the discard
 
-**Status:** active, 2026-11-21 (`tasks/core/131`, the plan's unit M1.6, `notes/hil/14`). Decision 112 is the discard.
+**Status:** active, 2026-11-21 (`tasks/core/131`, the plan's unit M1.6, `notes/hil/14`). Decision 112 is the discard; decision 165 is the person's statement of where the agent runs.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md). Surface: [../interfaces/run-log.md](../interfaces/run-log.md). Siblings: [auth.md](auth.md) (decision 109, whose `Scope` this is the first route to enforce), [signing.md](signing.md) (decision 110, whose record the log's entry hashes), [study-record.md](study-record.md) (the run's files and the retention sweep, decisions 69 and 30's note).
 
@@ -27,3 +27,17 @@ A report must be checkable against a record the agent that wrote it could not qu
 **Measured:** the agent's discard of a `Fail` and a `TimedOut` run is refused `403` over HTTP with the files and the log untouched; the person's succeeds with the entry and capture hash still in place; the agent may discard a clean unpublished run and not a published one.
 
 A Test-run study's amended record is bound by its `test_run` entry: [146](test-run-record.md).
+
+### 165 — Core keeps the person's statement of where the agent runs, as a run-log entry
+
+A person-scoped token proves the person only where the agent cannot read it, so the report's label rests on the engineer's statement that every agent reaching this Core runs in a container: a person's act, kept with its date (`notes/hil/12-prevention.md`, the boundary's last rule; `notes/hil/06-report-and-publish.md`). Core kept none. Now it keeps one, accepted on every Core; whether the report may lean on it is the label's business, not this decision's.
+
+- `GET /statement` (either token): `{stated: true, agent_in_container, date, seq}` of the latest entry, or `{stated: false}`. `date` is the entry's `at_utc_ms`.
+- `GET /statement/card` (person token; the agent's gets `403`): `{statement, text, nonce, expires_utc_ms}`, `text` the exact words the person states ("Every LLM agent that reaches this Core runs in an EmbArch container, with no read-write path into anything the host runs") and `nonce` a single-use one from the issuer decision 133 built, keyed `statement`, ten minutes.
+- `PUT /statement` `{agent_in_container, nonce}` (person token; the agent's gets `403`): spends the nonce (a used, expired or unknown one is `403`, and a wrong try spends it) and appends `{type: "statement", agent_in_container, text_sha256, scope: "person", at_utc_ms}`, chained like every entry; `201` with the `{entry, hash}`. Clearing is the same entry with `false`. The text's SHA-256 is of `run_log::STATEMENT_TEXT`, so a later change of the words is visible in the chain.
+- `GET /status` carries `statement`, the same shape as `GET /statement`.
+- The two person routes are `token_store::STATEMENT_ROUTES`, refused to the agent on every Core as confirmations are (decision 133), and all three are lease-open: the run log and a nonce, never a port.
+
+Where a passkey is registered, a change of statement will one day take a touch; nothing here builds it.
+
+**Measured:** unit tests: the agent's token is `403` on the card and the put, a fresh nonce appends one entry and the same nonce again is refused, the chain recomputes over statement entries, and `/status` and `GET /statement` show the latest entry or `stated: false`.
