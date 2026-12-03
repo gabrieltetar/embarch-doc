@@ -1,6 +1,6 @@
 # 109 — compact `embarch-study-designer/interfaces/hil-pdf.md`
 
-**State:** open
+**State:** claimed by agent/study-designer/109-compact-study-designer, 2026-12-03 16:16
 **Scope:** study-designer
 **Hardware:** none
 **Owner:** no
