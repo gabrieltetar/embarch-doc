@@ -39,4 +39,4 @@ What is unresolved, and what closes it. Truth: [spec.md](spec.md). Why: [decisio
 - **Espressif dev-bench port selection has no story.** Decision 23's removed env overrides have no replacement: `link_port_interface` answers an ambiguous VCOM, and the ESP32-C5-WROOM-1 DK is **[assumed]** one USB-Serial/JTAG interface with no VCOM (`tasks/core/028`). Confirming needs the board.
 - **A separate machine has no artifact transfer.** Multipart (10) closed WSL2: a LAN Pi cannot flash.
 - **macOS is reasoned-only.** Nothing has run on one.
-- **`study_designer_schema_version` on `/status` goes** once `embarch-core-client` and `doctor` read `host_type_schema_version` and a released Core serves it (162).
+- **`study_designer_schema_version` on `/status` goes** once a released Core serves `host_type_schema_version` (162); the newest tag, `v0.1.4`, predates it. `embarch-core-client`'s `status()` and `embarch doctor` already read the new key and fall back to the old.

@@ -1,6 +1,6 @@
 # 218 — `open.md`'s old-schema-key item names the one condition still unmet
 
-**State:** claimed by agent/core/218-open-schema-key-item-names-the-one-condition-left, 2026-12-04 07:46
+**State:** done — open.md bullet names the one unmet condition; both readers confirmed
 **Source:** `embarch-core/open.md` — "**`study_designer_schema_version` on `/status` goes** once `embarch-core-client` and `doctor` read `host_type_schema_version` and a released Core serves it (162)." Two of those three conditions have held since 2026-11-27 and earlier: `embarch-core-client`'s `status()` reads `host_type_schema_version` and falls back to the old key (`embarch-api` `62b28ff`, 2026-11-27, `crates/embarch-core-client/src/client.rs`), and `embarch doctor` reads `host_type_schema_version` off `/status` with the same fallback (`embarch-umbrella/src/doctor.rs`, `AuthedStatus`). The newest Core release tag is `v0.1.4`, cut 2026-08-23, before decision 162 landed, so no released Core has served the new key yet [measured 2026-12-04]. Found by the refill sweep at this task's filing.
 **Scope:** core
 **Hardware:** none
