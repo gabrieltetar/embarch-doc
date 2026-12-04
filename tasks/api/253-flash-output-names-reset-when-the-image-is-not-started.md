@@ -1,6 +1,6 @@
 # 253 — `flash` output names `reset` where the target is left halted
 
-**State:** open
+**State:** claimed by agent/api/253-flash-output-names-reset-when-the-image-is-not-started, 2026-12-04 15:37
 **Source:** EMB-657 — flash leaves an nRF54L15 halted and the output does not say so
 **Issue:** EMB-657
 **Scope:** api
