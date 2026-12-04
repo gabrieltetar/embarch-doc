@@ -1,6 +1,6 @@
 # 252 — `flash` resolves a relative firmware path before it calls Core
 
-**State:** open
+**State:** claimed by agent/api/252-flash-resolves-a-relative-firmware-path, 2026-12-04 14:43
 **Source:** EMB-656 — flash with a relative --firmware-path fails: Core resolves it in its own cwd
 **Issue:** EMB-656
 **Scope:** api
