@@ -1,6 +1,6 @@
 # 146 — The Live Study browser tests' post-run checks pass against the stub
 
-**State:** open
+**State:** claimed by agent/ui/146-live-study-post-run-browser-checks-pass-on-the-stub, 2026-12-04 14:43
 **Source:** EMB-650 — two Live Study browser tests' post-run checks fail on main against the stub
 **Issue:** EMB-650
 **Scope:** ui
