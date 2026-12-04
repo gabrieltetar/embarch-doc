@@ -1,6 +1,6 @@
 # 139 — `setup` registers the WSL keep-alive logon task; `doctor` and uninstall know it
 
-**State:** claimed by agent/umbrella/139-setup-registers-the-wsl-keep-alive-task, 2026-12-04 14:43
+**State:** done — setup registers or adopts the WSL keep-alive task, doctor check 21 reads it, uninstall removes it; hardware debt in open.md
 **Source:** EMB-603 — WSL stops with the last VS Code window and takes the user services with it
 **Issue:** EMB-603
 **Scope:** umbrella
@@ -45,15 +45,19 @@ workaround and asked for setup to own it.
 
 ## Done when
 
-- [ ] `setup` under WSL registers the task (logon trigger, this user only,
+- [x] `setup` under WSL registers the task (logon trigger, this user only,
       no time limit, ignore a new instance), adopting one already present under
       the same name; the command line is pinned by a test.
-- [ ] `doctor` reports the task missing under WSL and says nothing off WSL.
-- [ ] Uninstall removes it.
-- [ ] Hardware-verification debt written: on the owner's Windows machine, with
+- [x] `doctor` reports the task missing under WSL and says nothing off WSL.
+- [x] Uninstall removes it.
+- [x] Hardware-verification debt written: on the owner's Windows machine, with
       the task running, close every VS Code window for 2 minutes and reopen:
       same WSL boot id, `embarch-ui` not restarted, and no `claude` process older
       than the reopen.
-- [ ] Gate green (`gate.md`; the native Windows build is a recorded debt, not
+- [x] Gate green (`gate.md`; the native Windows build is a recorded debt, not
       a gate item); decision and `spec.md`; doctor-chain row in `interfaces/`
       if a check was added; `changelog.d/` fragment.
+
+## Hardware-verification debt
+
+Never run on Windows; the native Windows build of `embarch-umbrella` is also unverified (not buildable from WSL or a worktree, `gate.md`). On the owner's Windows machine, with the task running: close every VS Code window for 2 minutes and reopen: same WSL boot id, `embarch-ui` not restarted, no `claude` process older than the reopen. Also: `embarch setup` unelevated registers or adopts the task (unelevated `Register-ScheduledTask` is assumed permitted); `doctor` check 21 passes, warns `missing` with it deleted; `setup --uninstall` removes it. Recorded in `embarch-umbrella/open.md`.

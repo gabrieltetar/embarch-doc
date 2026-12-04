@@ -58,8 +58,8 @@ This repo also holds the suite's Claude Code plugin marketplace, named `embarch`
 
 ## The `doctor` chain
 
-An ordered chain of twenty checks; each emits pass/warn/fail plus a concrete fix line. The
-nineteenth is the tail of Core's log over `GET /logs/recent`, informational; the twentieth compares the install's start-and-stop grant with Core's container statement ([decision 75](decisions/container-statement.md)). [interfaces/doctor-chain.md](interfaces/doctor-chain.md)
+An ordered chain of twenty checks, and a twenty-first under WSL only; each emits pass/warn/fail plus a concrete fix line. The
+nineteenth is the tail of Core's log over `GET /logs/recent`, informational; the twentieth compares the install's start-and-stop grant with Core's container statement ([decision 75](decisions/container-statement.md)); the twenty-first, under WSL, reads the keep-alive task ([decision 78](decisions/setup-reversal.md)). [interfaces/doctor-chain.md](interfaces/doctor-chain.md)
 holds the full table: what each check does, which decision
 governs it, and which never fail the run outright.
 
