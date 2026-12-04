@@ -1,6 +1,6 @@
 # 148 — The Live Study tab re-reads when a snapshot arrives finished
 
-**State:** open
+**State:** claimed by agent/ui/148-live-study-re-reads-when-a-snapshot-arrives-finished, 2026-12-04 16:27
 **Source:** EMB-671 — Live Study tab skips the post-run re-read when the run finished before attach
 **Issue:** EMB-671
 **Scope:** ui
