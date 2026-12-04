@@ -1,6 +1,6 @@
 # 110 — `open.md` cites the bench picks `embarch-dev-bench` records
 
-**State:** claimed by agent/study-designer/110-open-cites-the-bench-picks-dev-bench-records, 2026-12-04 07:22
+**State:** done — open.md bullet now cites dev-bench decisions 4, 10, 43 (radio) and 24 (PPK2, provisional) and points to dev-bench open.md; kept as a shortened bullet
 **Source:** `embarch-study-designer/open.md`, the first bullet: "**The physical bench design** — what BLE radio, what power-sampling hardware, connector and form factor. No decision records this pick; none is cited." `embarch-dev-bench`'s decisions record two of those picks: the BLE radio is the nRF54L15 DK (decisions 4 and 10, and 43, which made it the bench again after the ESP32-C5 interim of decision 26, all in `embarch-dev-bench/decisions/boards.md`), and the power front end is a Nordic PPK2 as an external instrument, provisional (decision 24, same file). `embarch-dev-bench/open.md` carries what is still open: "**Power-sampling hardware and the DUT connector**, at the owner's call; decision 24's PPK2 pick is provisional, unordered." The bullet dates from the 2026-09-02 split and has not been revisited.
 **Scope:** study-designer
 **Hardware:** none
@@ -16,5 +16,5 @@ Doc size: `open.md` is 3,857 B, 63 B under the reserve line (5,120 B cap). Keep 
 
 ## Done when
 
-- [ ] The bullet no longer says no decision records the pick, and cites the dev-bench decisions that do.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] The bullet no longer says no decision records the pick, and cites the dev-bench decisions that do.
+- [x] Gate green; `changelog.d/` fragment dropped.
