@@ -10,6 +10,7 @@
 - Every UI tab shows whether the engineer stated the agent runs in a container; the Confirm tab has a statement card to make or clear it (ui decision 115).
 
 ### Changed
+- Decision 101 and the spec name the WSL keep-alive logon task as what keeps the user service's instance up (umbrella 78).
 - Compacted embarch-ui/spec/tabs.md out of reserve (9,264 to 9,032 B); every tab row's decision numbers and the Confirm row's nonce, token and refusal account kept.
 - Live Study decisions trimmed out of reserve; no decision's meaning changed (ui/144).
 - The Desk's Linear sign-in wait is an SSE stream served by the binary, no browser timer; wiring.md decision 6.
