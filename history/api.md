@@ -13,6 +13,7 @@
 - embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
 
 ### Changed
+- export-audio reads an EAH2 or EAH1 start header, and refuses an EAH2 one whose samples per block differ from the study's layout, naming both (study-designer decision 114).
 - flash and build-and-flash (CLI, MCP) on an nRF54L add next_step "reset" and say the target is left halted; other chips unchanged (decision 164).
 - open.md: PATH-preflight item removed (doctor check 7 answers it); serial_log item cites capture tools; dead compact-task pointer replaced.
 - Open: embarch-api/open.md's bench-verification bullet now covers every item, test-plan and Test-run tools included.

@@ -8,6 +8,7 @@
 - The dev bench log backend is host-tested through log_panic() (sink gets panic=true, no sink holds nothing, pre-panic backlog stays held); the wire half still needs a bench.
 
 ### Changed
+- The analog stream writes the 77-byte EAH2 start header carrying ANALOG_SAMPLES_PER_BLOCK; native_sim fixtures regenerated from study-designer's encoder (study-designer decision 114).
 - dev-bench spec: the pd-bench paragraph moved verbatim to spec/pd-bench.md, spec.md out of reserve (8,645 B).
 - Dev-bench open.md now links open/analog.md, the analog-capture open items.
 - dev-bench: open.md compacted out of reserve, 4,041 to 3,841 B; no open item dropped

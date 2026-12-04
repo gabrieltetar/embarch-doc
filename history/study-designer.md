@@ -8,6 +8,7 @@
 - embarch-study-designer gains `plot_ticks` (`pdf-text`), ported from embarch-api: one tick algorithm for the plot helper and `verify` ([hil-pdf.md](../embarch-study-designer/interfaces/hil-pdf.md)).
 
 ### Changed
+- The analog start header gains samples_per_block under the magic EAH2 (77 bytes); EAH1 still decodes, and start_header_len reads the length from the magic (decision 114).
 - Study-designer's open.md now cites the dev-bench decisions recording the bench radio and the provisional PPK2 pick.
 - Compacted study-designer hil-pdf.md out of reserve (11,190 to 10,964 B); the footer rule is marked built in embarch-api.
 - study-designer spec.md compacted out of reserve: the retired FFI note and a history clause dropped, the HIL index tightened; every built half keeps its feature and link.
