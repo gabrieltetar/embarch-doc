@@ -33,7 +33,7 @@ Why it is the way it is, split by mission. Current truth: [spec.md](spec.md). Un
 | [What a build log keeps](decisions/log-capture.md) — what a truncated log keeps, how the drain reads a child stream, and the verdict a build answers with | 18, 65, 102, 128 | 5.9 KB |
 | [`target.json` provenance](decisions/target-json.md) — the readable build-dir prefix, the descriptor file, the crate-owned hash, and `build_dir_name` on every `list-targets` row | 19, 69, 77 | 8.6 KB |
 | [Bootloading](decisions/bootload.md) — `bootload`/`build_and_bootload` as their own tools, the `[projects.bootload]` DUT facts, and where the signed image is found | 80, 81 | 3.3 KB |
-| [The flash offset a `bin` needs](decisions/flash-address.md) — `base_address` as config, not a per-call parameter; a relative `firmware_path` made absolute before Core is called | 42, 163 | 3.0 KB |
+| [The flash offset a `bin` needs](decisions/flash-address.md) — `base_address` as config, not a per-call parameter; a relative `firmware_path` made absolute before Core is called; `reset` named where an nRF54L flash leaves the target halted | 42, 163, 164 | 3.0 KB |
 | [Target discovery and selection](decisions/zephyr.md) — the Zephyr exception, what a call may name, and what a `static` project refuses rather than ignores | 12, 20, 21, 51 | 9.1 KB |
 | [The session's desk](decisions/session-desk.md) — a call naming no project builds the firmware repo of the desk the session works on, asked of the desk service, else its published file by folder | 85 | 2.0 KB |
 | [Finding the desk](decisions/desk-discovery.md) — the clients' one copy of the desk's config dir, data dir, token path, port and base URL in `embarch-core-client`; why the desk does not take the crate, and where chat's copy lives | 151 | 2.3 KB |

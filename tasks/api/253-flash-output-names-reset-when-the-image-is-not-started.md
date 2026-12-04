@@ -1,6 +1,6 @@
 # 253 — `flash` output names `reset` where the target is left halted
 
-**State:** claimed by agent/api/253-flash-output-names-reset-when-the-image-is-not-started, 2026-12-04 15:37
+**State:** done — nRF54L flash and build-and-flash name reset (CLI and MCP); decision 164; hardware debt written
 **Source:** EMB-657 — flash leaves an nRF54L15 halted and the output does not say so
 **Issue:** EMB-657
 **Scope:** api
@@ -30,16 +30,20 @@ wording. A reset-after-program in Core's nrfutil path is the other remedy the
 issue offers; it changes what the hardware does after every flash, so it is
 not this task, and the decision names it as the alternative.
 
+## Hardware-verification debt
+
+On a bench with an nRF54L15 board (needs the lease): run `embarch-api flash <project>` and read the output, which must say the target is left halted and name `reset <project>` (JSON: `next_step: "reset"`); then run `embarch-api reset <project>` and confirm the image starts (a BLE advertiser seen within 5 s). Run `build-and-flash` once the same way. A non-nRF54L board's output must carry neither.
+
 ## Why now
 
 The owner lost time waiting on BLE for an image that was never started.
 
 ## Done when
 
-- [ ] `flash` and `build-and-flash` (CLI and MCP) on an nrfutil-programmed
+- [x] `flash` and `build-and-flash` (CLI and MCP) on an nrfutil-programmed
       target name `reset` in their success output; other targets' output is
       unchanged; tests pin both.
-- [ ] Hardware-verification debt written: one `flash` on an nRF54L15 board,
+- [x] Hardware-verification debt written: one `flash` on an nRF54L15 board,
       reading the output, then `reset` starting the image.
-- [ ] Gate green (`gate.md`); decision naming the rejected Core-side reset;
+- [x] Gate green (`gate.md`); decision naming the rejected Core-side reset;
       `spec.md` where the output contract is described; `changelog.d/` fragment.
