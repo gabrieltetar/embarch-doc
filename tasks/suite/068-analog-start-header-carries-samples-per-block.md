@@ -1,6 +1,6 @@
 # 068 — The analog start header carries samples per block
 
-**State:** claimed by agent/suite/068-analog-start-header-carries-samples-per-block, 2026-12-04 15:55 — window ts 1796420550.151299 closed 15:12 with no reply; run by the supervisor
+**State:** done — EAH2 start header with samples_per_block across study-designer, Core, api, ui and dev-bench; study-designer decision 114; hardware debt written
 **Source:** EMB-651 — an analog start header does not carry samples per block
 **Issue:** EMB-651
 **Scope:** suite
@@ -45,10 +45,14 @@ the bump, and each consumer's line where its behaviour changed.
 
 ## Done when
 
-- [ ] An `EAH2` capture's block layout is read from its header by the UI's
+- [x] An `EAH2` capture's block layout is read from its header by the UI's
       post-run trace, with no inference; an `EAH1` capture still draws.
-- [ ] The dev-bench firmware writes `EAH2`; its native_sim tests pass.
-- [ ] Every touched repo green under its own gate on the merge result.
-- [ ] A study-designer decision records the bump and the rejected direction.
-- [ ] Hardware-verification debt: one analog session on a dev bench built
-      after the bump, its trace drawn with `layout_verified: true`.
+- [x] The dev-bench firmware writes `EAH2`; its native_sim tests pass
+      (`app/tests/analog_stream`, 11 of 11).
+- [x] Every touched repo green under its own gate on the merge result.
+- [x] A study-designer decision records the bump and the rejected direction
+      (decision 114).
+- [x] Hardware-verification debt: one analog session on a dev bench built
+      after the bump, its trace drawn with `layout_verified: true`. Not run:
+      no board was attached; the nRF build of `embarch-dev-bench` was not
+      made either, only the native_sim test build.

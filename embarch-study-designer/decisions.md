@@ -37,7 +37,7 @@ Why it is the way it is, split by mission. Current truth: [spec.md](spec.md). Un
 | [The HIL reducers](decisions/hil-reducers.md) — one module behind `reducers` (alloc only), behaviours kept by version, what each reducer's `U` and failure are | 92, 93, 94 |
 | [The HIL verdict rules](decisions/hil-verdicts.md) — one module behind `verdicts` (alloc only), evidence before limits, the guard band, the width check, the roll-up's edges, and `hil_judge` composing them per test | 95, 96, 97, 98, 112 |
 | [A study's measurement declarations](decisions/hil-declarations.md) — `Study.measurements`, host-only and always compiled, what `validate_measurements` refuses | 99, 100 |
-| [Analog capture](decisions/analog-capture.md) — an audio-rate analog source, framed blocks checked and placed by index, a session around them, and a stop message | 104, 105, 106, 107 |
+| [Analog capture](decisions/analog-capture.md) — an audio-rate analog source, framed blocks checked and placed by index, a session around them, a stop message, and the header's samples per block | 104, 105, 106, 107, 114 |
 | [The HIL test, suite and plan](decisions/hil-tests.md) — JSON types behind `hil-test`, the definition hash over RFC 8785, the per-measurement derived diff; three plan choices the owner may strike | 109 |
 | [A HIL test is checked when it is defined](decisions/hil-tests.md) — `check_test` returns every refusal; an energising rule that counts what it cannot place as energising; three more plan choices the owner may strike | 110 |
 | [A selection expands into `run.json`](decisions/hil-tests.md) — one pure `expand`, a selection record, template expansion per capability value, plan choice 9 (`run_id` the caller's) the owner may strike | 111 |
