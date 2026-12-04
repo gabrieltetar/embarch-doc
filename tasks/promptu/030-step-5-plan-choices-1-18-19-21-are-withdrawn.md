@@ -1,6 +1,6 @@
 # 030 — Step 5's plan choices 1, 18, 19 and 21 are withdrawn
 
-**State:** claimed by agent/promptu/030-step-5-plan-choices-1-18-19-21-are-withdrawn, 2026-12-04 16:27
+**State:** done — four step 5 forks withdrawn
 **Source:** EMB-618 — four step 5 forks in Promptu wait on plan choices nobody recorded
 **Issue:** EMB-618
 **Scope:** promptu
@@ -24,7 +24,7 @@ so, the next reader treats four void choices as open work.
 
 ## Done when
 
-- [ ] `docs/forks.md` has one line in place of L1, L18, L19 and L21.
-- [ ] `embarch-promptu/open.md` no longer carries the step 5 bullet; nothing
+- [x] `docs/forks.md` has one line in place of L1, L18, L19 and L21.
+- [x] `embarch-promptu/open.md` no longer carries the step 5 bullet; nothing
       else in `embarch-promptu/` cites L1, L18, L19 or L21 as open.
-- [ ] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment.
+- [x] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment.
