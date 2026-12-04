@@ -1,6 +1,6 @@
 # 140 — `embarch setup` installs the UI's service the way it installs the desk's
 
-**State:** open
+**State:** claimed by agent/umbrella/140-setup-installs-the-ui-service, 2026-12-04 16:27
 **Source:** EMB-632 — embarch setup does not install the UI's service
 **Issue:** EMB-632
 **Scope:** umbrella
