@@ -1,6 +1,6 @@
 # 148 — The Live Study tab re-reads when a snapshot arrives finished
 
-**State:** claimed by agent/ui/148-live-study-re-reads-when-a-snapshot-arrives-finished, 2026-12-04 16:27
+**State:** done — lsApplySnapshot re-reads once via lsOnFinished when the record was read mid-run; drive_snapshot_finished.py fails without the fix (1 read vs 2), passes with it
 **Source:** EMB-671 — Live Study tab skips the post-run re-read when the run finished before attach
 **Issue:** EMB-671
 **Scope:** ui
@@ -26,11 +26,11 @@ opens the study, which hides this race rather than exercising it.
 
 ## Done when
 
-- [ ] A snapshot with `finished: true`, after a mid-run record read, calls the
+- [x] A snapshot with `finished: true`, after a mid-run record read, calls the
       post-run re-read path once; a snapshot of a study already finished at
       open does not re-read twice.
-- [ ] A browser script under `tests/browser/` drives that case against
+- [x] A browser script under `tests/browser/` drives that case against
       `stub_core.py` and fails without the fix.
-- [ ] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment;
+- [x] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment;
       `spec.md`/`decisions.md` updated if the Live Study behaviour they state
       changes.
