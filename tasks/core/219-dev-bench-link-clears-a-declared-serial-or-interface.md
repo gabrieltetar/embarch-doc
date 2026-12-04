@@ -1,6 +1,6 @@
 # 219 — `POST /dev-bench/link` clears a declared link serial or interface
 
-**State:** open
+**State:** claimed by agent/core/219-dev-bench-link-clears-a-declared-serial-or-interface, 2026-12-04 14:43
 **Source:** EMB-641 — a declared dev-bench link serial or interface cannot be cleared while Core runs
 **Issue:** EMB-641
 **Scope:** core
