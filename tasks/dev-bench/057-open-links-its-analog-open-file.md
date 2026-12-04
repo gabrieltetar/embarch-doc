@@ -1,6 +1,6 @@
 # 057 — `open.md` links `open/analog.md`
 
-**State:** open
+**State:** claimed by agent/dev-bench/057-open-links-its-analog-open-file, 2026-12-03 18:41
 **Source:** `embarch-dev-bench/open.md` never links `open/analog.md` (created 2026-11-24, amended by `dev-bench/056` and `doc/104` on 2026-12-03), so the seven analog-capture open items (block rate at 32 ksps, CDC ACM throughput, noise floor and VDD accuracy, port order, the 1 Mbaud control-port setting and SMP update, a non-divisor rate, the post-decision-70 VDD and input check) are reachable only from `spec/analog.md`. Every other sub-project with an `open/` folder indexes it from `open.md`.
 **Scope:** dev-bench
 **Hardware:** none
