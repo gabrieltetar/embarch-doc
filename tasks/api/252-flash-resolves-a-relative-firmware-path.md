@@ -1,6 +1,6 @@
 # 252 — `flash` resolves a relative firmware path before it calls Core
 
-**State:** claimed by agent/api/252-flash-resolves-a-relative-firmware-path, 2026-12-04 14:43
+**State:** done — relative firmware path made absolute in CLI and MCP flash and flash-dev-bench; hardware check owed
 **Source:** EMB-656 — flash with a relative --firmware-path fails: Core resolves it in its own cwd
 **Issue:** EMB-656
 **Scope:** api
@@ -33,13 +33,21 @@ path is the first thing anyone types.
 
 ## Done when
 
-- [ ] `flash` with a relative `--firmware-path` sends Core the file the path
+- [x] `flash` with a relative `--firmware-path` sends Core the file the path
       names from the caller's working directory, or exits non-zero before the
       call with a message naming the path; a unit test pins the chosen
       behaviour.
-- [ ] The MCP `flash` tool's `firmware_path` behaves the same; `flash-dev-bench`
+- [x] The MCP `flash` tool's `firmware_path` behaves the same; `flash-dev-bench`
       checked and fixed or stated unaffected.
-- [ ] Hardware-verification debt written: one real `flash` with a relative path
+- [x] Hardware-verification debt written: one real `flash` with a relative path
       on a bench board.
-- [ ] Gate green (`gate.md`); decision, `spec.md`/`interfaces.md` where the CLI
+- [x] Gate green (`gate.md`); decision, `spec.md`/`interfaces.md` where the CLI
       or MCP contract changed; `changelog.d/` fragment.
+
+## Hardware-verification debt
+
+On a bench board, from a project's `source_path`, run
+`embarch-api flash <project> --firmware-path <relative>/test.hex` (and once
+`flash-dev-bench --firmware-path <relative>` on the dev bench) against a `Local`
+Core, and confirm it flashes instead of `Firmware does not exist`. Also once
+against a WSL-host Core. Not run here: no Core call allowed.
