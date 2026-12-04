@@ -1,6 +1,6 @@
 # 137 — check 13's hardware debt names the key `doctor` reads
 
-**State:** open
+**State:** claimed by agent/umbrella/137-check-13-debt-names-the-key-doctor-reads, 2026-12-04 07:22
 **Source:** `embarch-umbrella/open.md`, the first bullet: "**Check 13's `umbrella/034` fixes are unverified on a real bench** (decision 47). **Hardware debt:** one `doctor` run on the primary bench: unconfigured fails with a `setup --dev-bench-repo` fix; a `firmware_version` git can't find is `unresolvable`, not `stale`." Since `47feb0f` (2026-11-10), check 13 reads the bench's build from `dev_bench_version` and never falls back to `firmware_version` (`src/doctor.rs`, tests `check_13_reads_dev_bench_version_and_never_falls_back_to_firmware_version` and `check_13_warns_naming_the_rename_when_core_sends_no_dev_bench_version`). Against a Core without `embarch-core` decision 108, check 13 warns naming the rename and judges nothing, and `embarch-core/open.md` says decision 108 "has not reached the installed service".
 **Scope:** umbrella
 **Hardware:** none
