@@ -1,6 +1,6 @@
 # 138 — check 13's messages name `dev_bench_version`
 
-**State:** open
+**State:** claimed by agent/umbrella/138-check-13-messages-name-dev-bench-version, 2026-12-04 07:30
 **Source:** found by the `umbrella/137` worker (2026-12-04). Since `47feb0f` (2026-11-10), `doctor` check 13 reads the bench's build from `dev_bench_version` and never from `firmware_version` (`embarch-umbrella` decisions 19 and 47, `decisions/dev-bench-firmware.md`; `embarch-core` decision 108). Its own output still calls that value `firmware_version`: `check_firmware_version` in `src/doctor.rs` prints "firmware_version '…' matches …" on a pass, and "dev-bench reports firmware_version '…'" in the dirty-checkout, stale and unresolvable verdicts.
 **Scope:** umbrella
 **Hardware:** none
