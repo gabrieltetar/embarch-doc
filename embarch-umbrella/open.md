@@ -4,7 +4,7 @@
 
 Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decisions.md).
 
-- **Check 13's `umbrella/034` fixes are unverified on a real bench** (decision 47). **Hardware debt:** one `doctor` run on the primary bench: unconfigured fails with a `setup --dev-bench-repo` fix; a `firmware_version` git can't find is `unresolvable`, not `stale`.
+- **Check 13's `umbrella/034` fixes are unverified on a real bench** (decision 47). **Hardware debt:** one `doctor` run on the primary bench: unconfigured fails with a `setup --dev-bench-repo` fix (needs no key, so it runs against today's Core); a `dev_bench_version` git can't find is `unresolvable`, not `stale` (waits on `embarch-core` decision 108 reaching the installed Core, which today sends none and gets a rename Warn).
 
 - **Check 15's `binary_sha256` comparison (decision 56) has never met a live pair.** **Hardware debt:** one `doctor` run against the installed Core showing a same-version match as the closed-gap Pass, and one against a stale same-version reinstall showing the Warn.
 
