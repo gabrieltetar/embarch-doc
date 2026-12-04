@@ -13,7 +13,7 @@ Truth: [spec.md](spec.md). Rationale: [decisions.md](decisions.md).
 - **`artifact_path_for_core` is still tolerated at load** ([decisions](decisions/config-retirement.md) 64); the item, verbatim, is in [open/unmeasured-details.md](open/unmeasured-details.md).
 - **`stack`, `patches`, the `embarch-hil` skill install and the report PDF have met only fixtures or one machine** ([decisions](decisions/stack.md) 96, [92](decisions/patches.md), [108](decisions/guide.md), [110](decisions/report-pdf.md)); the four items, plus Windows never running the smoke-harness tier, verbatim, are in [open/unmeasured-details.md](open/unmeasured-details.md).
 - **`publish` has met only a mock Core** ([decisions](decisions/publish.md) 113, [115 to 117](decisions/publish-revisions.md), [126](decisions/publish-revisions.md)); the item, verbatim, is in [open/unmeasured-details.md](open/unmeasured-details.md).
-- **Real-hardware and real-toolchain verification debts** (bootload, `bench_exchange`, `study_watch`, ledger, lease, build verdict, `build --each`, the live log) live in [open/bench-verification.md](open/bench-verification.md).
+- **Real-hardware and real-toolchain verification debts** (every item there, among them the test-plan and Test-run tools, which have met only a mock Core) live in [open/bench-verification.md](open/bench-verification.md).
 
 ## Structural limits
 
