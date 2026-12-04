@@ -21,6 +21,7 @@
 - embarch-ui spec: the no-polling invariant now says no timer fetches, and names the prompt countdown as the one interval.
 
 ### Fixed
+- Live Study re-reads the record when its first frame is a snapshot already finished, not only on a status frame; browser script drive_snapshot_finished.py (embarch-ui decision 117).
 - Live Study browser tests: stub_core.py's running study now holds its end until the tab opens it, so drive_table_refresh.py and drive_race.py see the run finish; README config gains person_token.
 - Dropped the dead `tasks/core/093` unpark pointer from the live Time chart item in embarch-ui/open/trace.md.
 - README now names all five sibling repos the build needs (adds embarch-desk and embarch-core) and the six-directory layout.
