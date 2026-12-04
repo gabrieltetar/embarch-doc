@@ -1,7 +1,6 @@
 # 254 — `dev-bench-link` and its MCP tool clear a declared serial or interface
 
-**State:** blocked — waits on Core's half of the clear.
-**Unparks when:** `tasks/core/219` lands.
+**State:** open — Core's half landed as `core/219` (embarch-core `aef7c3a`, decision 171; fields `clear_serial`, `clear_interface`).
 **Source:** EMB-641 — a declared dev-bench link serial or interface cannot be cleared while Core runs
 **Issue:** EMB-641
 **Scope:** api

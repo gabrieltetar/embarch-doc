@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- Core's POST /dev-bench/link takes clear_serial and clear_interface to unset a declared link serial or interface.
 - A test restores a swept resumed pair through the later run's id and republishes it as revision 2; no defect found (decision 168).
 - Publish labels a person's acts "agent in a container" when the engineer's statement held all run; adds attestation.statement ([170](../embarch-core/decisions/publish.md)).
 - A resumed Test run publishes with the run it resumes as one zip: latest verdict per test, both records, a published entry for each run ([149](../embarch-core/decisions/test-run-publish.md)).
