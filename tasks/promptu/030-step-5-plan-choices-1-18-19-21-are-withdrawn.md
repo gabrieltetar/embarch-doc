@@ -1,6 +1,6 @@
 # 030 — Step 5's plan choices 1, 18, 19 and 21 are withdrawn
 
-**State:** open
+**State:** claimed by agent/promptu/030-step-5-plan-choices-1-18-19-21-are-withdrawn, 2026-12-04 16:27
 **Source:** EMB-618 — four step 5 forks in Promptu wait on plan choices nobody recorded
 **Issue:** EMB-618
 **Scope:** promptu
