@@ -1,6 +1,6 @@
 # 254 — `dev-bench-link` and its MCP tool clear a declared serial or interface
 
-**State:** claimed by agent/api/254-dev-bench-link-clears-a-declared-serial-or-interface, 2026-12-04 16:27 — Core's half landed as `core/219` (embarch-core `aef7c3a`, decision 171; fields `clear_serial`, `clear_interface`).
+**State:** done — dev-bench-link and dev_bench_link carry clear_serial and clear_interface; contradictory pairs refused locally; gate green
 **Source:** EMB-641 — a declared dev-bench link serial or interface cannot be cleared while Core runs
 **Issue:** EMB-641
 **Scope:** api
@@ -25,8 +25,8 @@ declared-fact messages to name these flags once this lands.
 
 ## Done when
 
-- [ ] `dev-bench-link --clear-serial` and `--clear-interface`, and the MCP
+- [x] `dev-bench-link --clear-serial` and `--clear-interface`, and the MCP
       tool's fields, send Core's clears; a contradictory pair is refused
       locally; tests cover both.
-- [ ] Gate green (`gate.md`); `spec.md`/`interfaces.md` for the CLI and MCP
+- [x] Gate green (`gate.md`); `spec.md`/`interfaces.md` for the CLI and MCP
       surface; `changelog.d/` fragment.
