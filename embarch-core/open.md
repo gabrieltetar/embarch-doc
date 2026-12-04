@@ -6,7 +6,7 @@ What is unresolved, and what closes it. Truth: [spec.md](spec.md). Why: [decisio
 
 ## Never exercised
 
-- **Seven paths never met their real counterpart** (`POST /bootload`, signal tap, 35, 106, 89, 92, 93), each with an owner step: [open/never-exercised.md](open/never-exercised.md).
+- **Paths and outputs that never met their real counterpart,** each with an owner step: [open/never-exercised.md](open/never-exercised.md).
 
 - **Decision 108's rename has not reached the installed service.** Built in a scratch copy, never deployed: the bench's Core serves `firmware_version`, so a newer caller reads the build as unknown. Owner-run deploy (`embarch-dev-workflow.md` §4a); `embarch-api dev-bench-hello` prints `dev_bench_version`.
 
@@ -26,7 +26,7 @@ What is unresolved, and what closes it. Truth: [spec.md](spec.md). Why: [decisio
 
 ## Designed, not built
 
-- `core.toml` (11), the `{code, message, cause}` error body (12), an `Alert` subject discriminator (30), a `dev-bench.log` surface (37), a `truncated` byte count (58, rejected): [open/designed-not-built.md](open/designed-not-built.md).
+- Designs and executor gaps not yet built, or rejected: [open/designed-not-built.md](open/designed-not-built.md).
 
 ## Publish, not yet complete
 
