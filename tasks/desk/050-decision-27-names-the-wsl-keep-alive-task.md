@@ -1,6 +1,6 @@
 # 050 — Decision 27 names what keeps WSL up
 
-**State:** claimed by agent/desk/050-decision-27-names-the-wsl-keep-alive-task, 2026-12-04 15:37
+**State:** done — decision 27 names the keep-alive task
 **Source:** EMB-603 — WSL stops with the last VS Code window and takes the user services with it
 **Issue:** EMB-603
 **Scope:** desk
@@ -21,6 +21,6 @@ over its limit; this task does not edit it.
 
 ## Done when
 
-- [ ] Decision 27 names the keep-alive task as what keeps the instance up on
+- [x] Decision 27 names the keep-alive task as what keeps the instance up on
       WSL.
-- [ ] `check-docs.py` green; `changelog.d/` fragment.
+- [x] `check-docs.py` green; `changelog.d/` fragment.
