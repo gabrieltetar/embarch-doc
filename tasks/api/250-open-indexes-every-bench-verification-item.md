@@ -1,6 +1,6 @@
 # 250 — `open.md` indexes every bench-verification item
 
-**State:** open
+**State:** claimed by agent/api/250-open-indexes-every-bench-verification-item, 2026-12-03 18:41
 **Source:** `embarch-api/open.md`, the "Real-hardware and real-toolchain verification debts" bullet: "(bootload, `bench_exchange`, `study_watch`, ledger, lease, build verdict, `build --each`, the live log) live in [open/bench-verification.md]". That file also holds "`test_propose` and `test_plan` have met only a mock Core" (decision 134, added by `api/196`, 2026-11-25) and "`run_test` and `test_status` have met only a mock Core" (decision 135, added by `api/200`, 2026-11-25). Neither reached the index.
 **Scope:** api
 **Hardware:** none
