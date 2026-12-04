@@ -13,6 +13,7 @@
 - embarch-api decision 153: in the agent container the client finds Core, its token and fingerprint from mounts, flashes bytes, refuses a person scope ([decisions](../embarch-api/decisions.md)).
 
 ### Changed
+- open.md: PATH-preflight item removed (doctor check 7 answers it); serial_log item cites capture tools; dead compact-task pointer replaced.
 - Open: embarch-api/open.md's bench-verification bullet now covers every item, test-plan and Test-run tools included.
 - Compacted embarch-api/open.md out of reserve (3,976 to 3,873 B); every open item and decision reference kept.
 - Open list: a Test run's step targets are recorded by Core since 155; only older rows and a real Core's row remain open (api 149).
