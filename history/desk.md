@@ -2,6 +2,10 @@
 
 **Status:** active, 2026-10-26. Assembled from `changelog.d/` fragments by `scripts/build_changelog.py`; newest window first. Capped at 20 KB: over that, whole windows roll off the end, oldest first — never the newest, so a single over-cap window stays and says so — into [archive/](archive/).
 
+## 2026-12
+
+### Changed
+- Decision 27 names the WSL keep-alive logon task (umbrella decision 78) as what keeps the desk service up when VS Code closes.
 ## 2026-11
 
 ### Added
