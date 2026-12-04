@@ -1,6 +1,6 @@
 # 140 — `embarch setup` installs the UI's service the way it installs the desk's
 
-**State:** claimed by agent/umbrella/140-setup-installs-the-ui-service, 2026-12-04 16:27
+**State:** done — setup installs and uninstalls the UI service, mocked tests; real-machine run is debt
 **Source:** EMB-632 — embarch setup does not install the UI's service
 **Issue:** EMB-632
 **Scope:** umbrella
@@ -36,12 +36,16 @@ need it.
 
 ## Done when
 
-- [ ] A test: with a fake `embarch-ui` on `PATH`, setup runs its
+- [x] A test: with a fake `embarch-ui` on `PATH`, setup runs its
       `service install`; without one, the step is skipped and says why.
-- [ ] A test: `setup --uninstall` runs the UI's `service uninstall`.
-- [ ] Decision 14 records it; `spec.md` and `spec/commands.md` agree.
-- [ ] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment; a
+- [x] A test: `setup --uninstall` runs the UI's `service uninstall`.
+- [x] Decision 14 records it; `spec.md` and `spec/commands.md` agree.
+- [x] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment; a
       `features.d/umbrella-140-*` row if the feature table lists setup's steps.
-- [ ] Hardware debt written here: on a machine with `embarch-ui` installed,
+- [x] Hardware debt written here: on a machine with `embarch-ui` installed,
       `embarch setup` leaves `embarch-ui.service` enabled and running, and
       `embarch setup --uninstall` removes it.
+
+## Hardware debt
+
+Unverified: on a machine with `embarch-ui` installed (not run, nothing touched the real machine), `embarch setup` leaves `embarch-ui.service` enabled and running, and `embarch setup --uninstall` removes it. Also unverified: `EMBARCH_UI_BIN` / `PATH` / install-directory location on a real install.

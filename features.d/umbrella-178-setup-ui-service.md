@@ -1,0 +1,1 @@
+| `embarch setup` installs the UI's user service (`embarch-ui service install`) when `embarch-ui` is found; `--uninstall` removes it | Shipped host-side, command mocked; never run for real (2026-12-04) | local | 14 |
