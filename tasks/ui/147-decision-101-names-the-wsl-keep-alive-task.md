@@ -1,6 +1,6 @@
 # 147 — Decision 101 and the spec name what keeps WSL up
 
-**State:** claimed by agent/ui/147-decision-101-names-the-wsl-keep-alive-task, 2026-12-04 15:37
+**State:** done — decision 101 and spec name the keep-alive task
 **Source:** EMB-603 — WSL stops with the last VS Code window and takes the user services with it
 **Issue:** EMB-603
 **Scope:** ui
@@ -21,6 +21,6 @@ writes. Docs only; no code changes.
 
 ## Done when
 
-- [ ] Decision 101 and the spec's service paragraph name the keep-alive task
+- [x] Decision 101 and the spec's service paragraph name the keep-alive task
       as what keeps the instance up on WSL.
-- [ ] `check-docs.py` green; `changelog.d/` fragment.
+- [x] `check-docs.py` green; `changelog.d/` fragment.
