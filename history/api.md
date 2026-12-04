@@ -28,6 +28,7 @@
 - `verify` reads the repo's `embarch/core-fingerprint` (attested only in a container); `status` names the container statement (decision 154).
 
 ### Fixed
+- Relative --firmware-path on flash and flash-dev-bench (CLI and MCP) is resolved against the caller's working directory before Core is called.
 - - `bundle` reads a Partition Manager build's MCUboot and application ranges from `partitions.yml`, falling back to `zephyr.dts`.
 - A build variant added to embarch.toml during an MCP session builds without a restart; an unknown-variant refusal names the config file it read ([config](../embarch-api/interfaces/config.md)).
 
