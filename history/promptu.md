@@ -8,6 +8,7 @@
 - promptu memory lists the enabled hook rules (a `hooks` scope) and an entry's `enforced_by` rule file; the rules folder is `hook_rules_dir` in the config (embarch-promptu decision 48).
 
 ### Changed
+- Promptu open/steps-1-3.md states block mode once; open.md's index names what the file holds.
 - Promptu docs: steps 2 and 3 are installed at 0.3.0 since 2026-10-30 [measured 2026-12-03]; 0.4.0's review skill is not.
 - Promptu open.md says step 4 is built (all week commands, replay, review skill); only forks W1-W24 and real-data checks remain open.
 ## 2026-11
