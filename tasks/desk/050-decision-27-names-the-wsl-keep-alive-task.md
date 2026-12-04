@@ -1,7 +1,6 @@
 # 050 — Decision 27 names what keeps WSL up
 
-**State:** blocked — waits on the umbrella setup step it cites.
-**Unparks when:** `tasks/umbrella/139` lands.
+**State:** open — the setup step landed as `umbrella/139` (embarch-umbrella `690dfd6`, decision 78 in `embarch-umbrella/decisions/setup-reversal.md`).
 **Source:** EMB-603 — WSL stops with the last VS Code window and takes the user services with it
 **Issue:** EMB-603
 **Scope:** desk

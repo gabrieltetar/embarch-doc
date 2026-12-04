@@ -288,6 +288,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | `install-core` writes every `core-fingerprint` copy (repos, container definition folders, WSL repos) and `embarch fingerprints --refresh` rewrites them — **tested as text and on a fake host; never run elevated** | Built | no | 74 |
 | `init --container` and `install-core --agent-in-container` record the engineer's container statement in Core; `doctor` check 20 compares it with the grant and `down` stops unelevated only with it — **tested against a stub `embarch-api`; never run against a real Core** | Built | no | 75 |
 | `embarch revoke-grant` — removes the `--agent-in-container` grant (polkit rule, service ACE) and clears its record, elevated — **scripts and record clear tested host-side; never run elevated** | Built | no | 77 |
+| `WSL keep-alive` — `setup` registers a Windows logon task holding WSL up; `doctor` check 21 reads it, `--uninstall` removes it | Shipped — **host side only: never run on Windows** | no | 78 |
 
 ## embarch-ui
 

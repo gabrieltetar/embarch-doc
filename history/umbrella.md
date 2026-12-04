@@ -5,6 +5,7 @@
 ## 2026-12
 
 ### Added
+- Under WSL, setup registers the EmbArch WSL keep-alive logon task, doctor check 21 reads it and uninstall removes it, so closing VS Code no longer stops the services (umbrella decision 78).
 - `embarch revoke-grant` removes the `--agent-in-container` grant and clears its record; `doctor` check 20 names it: embarch-umbrella decision 77
 - `init --container` and `install-core --agent-in-container` record the container statement; `doctor` check 20 compares it with the grant and `down` stops unelevated only with it (decision 75).
 - The elevated install writes every `core-fingerprint` copy and `embarch fingerprints --refresh` rewrites them ([decision 74](../embarch-umbrella/decisions/install-core.md)).
