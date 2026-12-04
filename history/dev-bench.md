@@ -8,6 +8,7 @@
 - The dev bench log backend is host-tested through log_panic() (sink gets panic=true, no sink holds nothing, pre-panic backlog stays held); the wire half still needs a bench.
 
 ### Changed
+- Dev-bench open.md now links open/analog.md, the analog-capture open items.
 - dev-bench: open.md compacted out of reserve, 4,041 to 3,841 B; no open item dropped
 
 ### Fixed
