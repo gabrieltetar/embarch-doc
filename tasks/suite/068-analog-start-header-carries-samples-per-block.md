@@ -1,6 +1,6 @@
 # 068 — The analog start header carries samples per block
 
-**State:** open — announced and parked, ts `1796420550.151299` (2026-12-04 14:42); the window closes 15:12 unless a reply cancels it. Poll `fleet-read.py --thread 1796420550.151299` before running.
+**State:** claimed by agent/suite/068-analog-start-header-carries-samples-per-block, 2026-12-04 15:55 — window ts 1796420550.151299 closed 15:12 with no reply; run by the supervisor
 **Source:** EMB-651 — an analog start header does not carry samples per block
 **Issue:** EMB-651
 **Scope:** suite
