@@ -1,6 +1,6 @@
 # 127 — compact `embarch-umbrella/open.md`
 
-**State:** claimed by agent/umbrella/127-compact-umbrella, 2026-12-03 18:53
+**State:** done — verbatim split: the install-core group (61, 69, 70, 72, 74, 75, 77) moved to embarch-umbrella/open/install-core.md; open.md out of reserve
 **Scope:** umbrella
 **Hardware:** none
 **Owner:** no
@@ -19,6 +19,6 @@ Merging the four `install-core` entries into one checklist per platform waits un
 
 ## Done when
 
-- [ ] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives, in `open.md` or in the new file.
-- [ ] What moved is byte-identical to what it was in `open.md`, apart from relative links fixed for the new directory.
-- [ ] The human question is answered in the commit message: can `open.md` alone tell a reader where every open `umbrella` item lives?
+- [x] `open.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives, in `open.md` or in the new file.
+- [x] What moved is byte-identical to what it was in `open.md`, apart from relative links fixed for the new directory.
+- [x] The human question is answered in the commit message: can `open.md` alone tell a reader where every open `umbrella` item lives?

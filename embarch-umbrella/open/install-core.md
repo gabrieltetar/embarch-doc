@@ -1,0 +1,13 @@
+# embarch-umbrella open: install-core
+
+**Status:** active, 2026-12-03.
+
+Hardware and owner debts on `install-core`, `--agent-in-container`'s grant and revoke, the container statement and the `core-fingerprint` copies. Current truth: [../spec.md](../spec.md). The rest: [../open.md](../open.md).
+
+- **`install-core` has never run elevated** (decisions 61, 69, 70). **Owner debt:** (a) Windows, elevated shell: all six steps OK, `sc qc` shows `NT SERVICE\com.embarch.core`, store ACL: service, SYSTEM, Administrators; `core-fingerprint` matches `keyid`. (b) Linux, `sudo embarch install-core <release>` in a scratch systemd distro: seven steps OK, unit `User=embarch`, `store` `0700`, tokens `0640 embarch:embarch-users`, `logs/` holds a dated core log and `/logs/recent` returns lines, you read one after re-login, fingerprint matches `keyid`; a root-made store is refused. (c) a tampered release writes nothing. Unbuilt: self-elevation, WSL2 hosts, staging pruning.
+
+- **`--agent-in-container`'s grant and its revoke have never run** (decisions 72, 77). **Owner debt:** (a) Windows: `sc sdshow com.embarch.core` shows one new `(A;;RPWPLC;;;<your SID>)`; unelevated, `sc stop`, `sc start`, `sc query` succeed and `sc config ... start= demand` is refused; if stop or start is refused, try adding `LO`. (b) Linux: as you, `systemctl stop` and `start` succeed with no prompt, `restart` and a unit edit are refused. (c) a second install, with or without the flag, keeps the grant and the record keeps `agent_in_container`. (d) `install --service` on a re-install keeps the descriptor. (e) `embarch revoke-grant`: on Windows that ACE alone goes and unelevated `sc stop` is refused; on Linux, as root, the rule file goes and `stop` prompts; on both the record is cleared and check 20 reads `agree`.
+
+- **The container statement (decision 75) has never met a real Core.** **Owner debt**, first container-topology run: `init --container` offers and `yes` records it (`embarch-api person statement` reads yes); `install-core --agent-in-container` prints `STEP 8 OK statement`, or a NOTE and the command; `doctor` check 20 warns on a grant with no statement and passes the rest; `embarch down` stops unelevated only with it stated.
+
+- **The `core-fingerprint` copies have never been written** (decision 74). **Owner debt**, first container-topology run: after `install-core` and `embarch fingerprints --refresh`, `<repo>/embarch/core-fingerprint` and the container definition folder's copy exist and equal the host file. Windows: Administrators and SYSTEM full, Users read. A WSL repo: `ls -l` shows `root` `0644`, as on Linux, where unelevated `--refresh` refuses and prints its line.
