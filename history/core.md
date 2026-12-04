@@ -14,6 +14,7 @@
 - Core keeps the person's statement of where the agent runs: GET /statement, person-only card and PUT, in the run log and /status (decision 165).
 
 ### Changed
+- Core open.md: the old /status schema key now waits only on a released Core serving host_type_schema_version (162).
 - Core open.md index bullets for never-exercised and designed-not-built no longer count or list items, so they cannot drift from their files.
 - Core open.md and decision 112 now say what holds a Test run's study from an agent's discard, and that nothing stores a pending requirement.
 - Core's spec.md is compacted: CLI wording, a history note and two restated sentences cut; no behaviour change.
