@@ -1,6 +1,6 @@
 # 052 — compact `embarch-dev-bench/spec.md`
 
-**State:** claimed by agent/dev-bench/052-compact-dev-bench, 2026-12-03 18:53
+**State:** done — pd-bench paragraph moved verbatim to embarch-dev-bench/spec/pd-bench.md; spec.md 9,138 to 8,645 B, out of reserve; pointer sentence keeps decisions 48, 49, 58, 68
 **Scope:** dev-bench
 **Hardware:** none
 **Owner:** no
@@ -17,6 +17,6 @@
 
 ## Done when
 
-- [ ] `spec.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives, in `spec.md` or in the new file.
-- [ ] What moved is byte-identical to what it was in `spec.md`, apart from relative links fixed for the new directory.
-- [ ] The human question is answered in the commit message: can `spec.md` alone answer what someone needs to work on this component today?
+- [x] `spec.md` is out of reserve (`scripts/check-doc-size.py --pressure`) and every `Must not delete:` item survives, in `spec.md` or in the new file.
+- [x] What moved is byte-identical to what it was in `spec.md`, apart from relative links fixed for the new directory.
+- [x] The human question is answered in the commit message: can `spec.md` alone answer what someone needs to work on this component today?
