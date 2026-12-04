@@ -1,6 +1,6 @@
 # 146 — The Live Study browser tests' post-run checks pass against the stub
 
-**State:** claimed by agent/ui/146-live-study-post-run-browser-checks-pass-on-the-stub, 2026-12-04 14:43
+**State:** done — stub run held until the tab opens it; both post-run checks pass
 **Source:** EMB-650 — two Live Study browser tests' post-run checks fail on main against the stub
 **Issue:** EMB-650
 **Scope:** ui
@@ -35,8 +35,14 @@ same tab.
 
 ## Done when
 
-- [ ] `drive_table_refresh.py` and `drive_race.py` both print `every check
+- [x] `drive_table_refresh.py` and `drive_race.py` both print `every check
       passed` against a fresh stub and UI built from the branch.
-- [ ] Every other browser script that drives the Live Study tab still passes.
-- [ ] Gate green (`gate.md`), `changelog.d/` fragment dropped; `spec.md` or a
+- [x] Every other browser script that drives the Live Study tab still passes.
+- [x] Gate green (`gate.md`), `changelog.d/` fragment dropped; `spec.md` or a
       decision updated only if behaviour changed.
+
+## Outcome
+
+The break was the stub, not the tab. embarch-ui follows every running study from its own start (the prompt modal's follow, ui/124 era), before any browser is open, so `stub_core.py`'s timer-driven run finished at about 2 s and its record flag reset at about 7 s, both before the scripts' click at about 6-8 s. The tab then attached to a session whose snapshot already said `finished`, so no `status` frame reached `lsOnFinished`. Fix: the stub's running study holds its last step and terminal status until the first read of its `/log` (what opening it in the tab does). No UI change; `drive_table_refresh.py`, `drive_race.py`, `drive.py`, `drive_prompt.py`, `drive_live_analog.py`, `drive_time_chart_caps.py`, `drive_payload_mode.py` pass. `tests/browser/README.md`'s config example also lacked `person_token`, without which the UI gets 401 from the stub and every list is empty.
+
+Found, not fixed: a real, rarer race in `assets/app.js` `lsApplySnapshot`: a record read while the run was running, then a snapshot already `finished`, leaves the mid-run cards (no re-read). Not needed for these tests; `drive_prompt_bench.py` writes a config without `person_token` and was not run.
