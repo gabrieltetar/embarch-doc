@@ -23,6 +23,5 @@ Truth: [spec.md](spec.md). Rationale: [decisions.md](decisions.md).
 
 ## Settled-deferred
 
-- **PATH/toolchain preflight** — a build failure surfaces naturally; preflighting taxes the common case for an uncommon message. Expected as a `doctor` check.
-- **`serial_log` stays one-shot** — Core's endpoint is bounded; streaming needs Core to grow one, **not this crate's call**.
-- **The decision corpus runs narrow across `api`** — several `decisions/*.md` sit near the reserve line; never file an entry in whichever file has room instead of its topic's. `tasks/api/*-compact-api.md` tracks which.
+- **`serial_log` stays one-shot** — a console streamed now goes through `capture_start` / `capture_read` / `capture_stop` ([decision 88](decisions/tool-wrapping.md)), which reach a declared direct signal only; an undeclared `project`/`port` has no capture route, and adding one is Core's call.
+- **The decision corpus runs narrow across `api`** — never file an entry in whichever `decisions/*.md` has room instead of its topic's; `check-doc-size.py --pressure` lists them.
