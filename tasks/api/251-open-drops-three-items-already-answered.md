@@ -1,6 +1,6 @@
 # 251 — `open.md` drops or corrects three items whose answer already exists
 
-**State:** open
+**State:** claimed by agent/api/251-open-drops-three-items-already-answered, 2026-12-04 07:22
 **Source:** `embarch-api/open.md`, three bullets that read as open but are answered elsewhere in the suite. (1) "**PATH/toolchain preflight** — a build failure surfaces naturally; preflighting taxes the common case for an uncommon message. Expected as a `doctor` check." `embarch-umbrella`'s `doctor` has had that check since 2026-08-10: check 7, "build_command[0] resolves to an executable", which resolves each project's `build_command[0]`, or `west_binary` for a zephyr-west project, on `PATH` ([embarch-umbrella/interfaces/doctor-chain.md](../../embarch-umbrella/interfaces/doctor-chain.md) row 7). The bullet was carried into `open.md` on 2026-09-02, after that check existed. (2) "**`serial_log` stays one-shot** — Core's endpoint is bounded; streaming needs Core to grow one, **not this crate's call**." Core grew a background capture of a signal's port (`embarch-core` decision 92), and this crate wraps it as `capture_start` / `capture_read` / `capture_stop` (decision 88, `interfaces/tools-capture.md`); the bullet names neither. (3) "**The decision corpus runs narrow across `api`** — ... `tasks/api/*-compact-api.md` tracks which." No such task exists, the size-debt ledger is empty, and `check-doc-size.py --pressure` reports no file in reserve [measured 2026-12-04].
 **Scope:** api
 **Hardware:** none
