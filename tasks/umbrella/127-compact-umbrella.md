@@ -1,6 +1,6 @@
 # 127 — compact `embarch-umbrella/open.md`
 
-**State:** open
+**State:** claimed by agent/umbrella/127-compact-umbrella, 2026-12-03 18:53
 **Scope:** umbrella
 **Hardware:** none
 **Owner:** no
