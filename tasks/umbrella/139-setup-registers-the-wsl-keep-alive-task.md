@@ -1,6 +1,6 @@
 # 139 — `setup` registers the WSL keep-alive logon task; `doctor` and uninstall know it
 
-**State:** open
+**State:** claimed by agent/umbrella/139-setup-registers-the-wsl-keep-alive-task, 2026-12-04 14:43
 **Source:** EMB-603 — WSL stops with the last VS Code window and takes the user services with it
 **Issue:** EMB-603
 **Scope:** umbrella
