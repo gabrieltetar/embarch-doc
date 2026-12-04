@@ -4,6 +4,8 @@
 
 What is unresolved, and what would close it. Current truth: [spec.md](spec.md). Rationale: [decisions.md](decisions.md).
 
+Analog capture: [open/analog.md](open/analog.md).
+
 ## Root-caused, not fixed
 
 - **The bench resets mid-transmission, and a truncated `StepResult` is its shadow** — a step failure surfaces only as a *connection error*. Core's side is fixed ([embarch-core](../embarch-core/decisions/studies.md) decision 40); the reset itself is not.
