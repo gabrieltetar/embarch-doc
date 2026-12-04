@@ -1,7 +1,6 @@
 # 079 — The declared-serial and declared-interface messages name the clear
 
-**State:** blocked — waits on the api's clear flags.
-**Unparks when:** `tasks/api/254` lands.
+**State:** open — `api/254` landed (embarch-api `8b8eb3d`): `--clear-serial`, `--clear-interface`.
 **Source:** EMB-641 — a declared dev-bench link serial or interface cannot be cleared while Core runs
 **Issue:** EMB-641
 **Scope:** topology
