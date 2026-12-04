@@ -1,6 +1,6 @@
 # 138 — check 13's messages name `dev_bench_version`
 
-**State:** claimed by agent/umbrella/138-check-13-messages-name-dev-bench-version, 2026-12-04 07:30
+**State:** done — check_firmware_version messages name dev_bench_version; new test covers four verdicts
 **Source:** found by the `umbrella/137` worker (2026-12-04). Since `47feb0f` (2026-11-10), `doctor` check 13 reads the bench's build from `dev_bench_version` and never from `firmware_version` (`embarch-umbrella` decisions 19 and 47, `decisions/dev-bench-firmware.md`; `embarch-core` decision 108). Its own output still calls that value `firmware_version`: `check_firmware_version` in `src/doctor.rs` prints "firmware_version '…' matches …" on a pass, and "dev-bench reports firmware_version '…'" in the dirty-checkout, stale and unresolvable verdicts.
 **Scope:** umbrella
 **Hardware:** none
@@ -14,6 +14,6 @@ Do not rename the function or the check's `NAME`/number unless the check's name 
 
 ## Done when
 
-- [ ] No check 13 verdict built from `dev_bench_version` says `firmware_version`; the rename Warn still names both.
-- [ ] `cargo build`, `cargo test` and `cargo clippy --all-targets -- -D warnings` green in `embarch-umbrella`.
-- [ ] Gate green; `changelog.d/` fragment dropped.
+- [x] No check 13 verdict built from `dev_bench_version` says `firmware_version`; the rename Warn still names both.
+- [x] `cargo build`, `cargo test` and `cargo clippy --all-targets -- -D warnings` green in `embarch-umbrella`.
+- [x] Gate green; `changelog.d/` fragment dropped.
