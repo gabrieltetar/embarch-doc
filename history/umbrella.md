@@ -15,6 +15,7 @@
 - doctor reads ProjectConfig from embarch-firmware-build; the hand copy and its shadow drift test are gone (mirrors 20).
 
 ### Fixed
+- Check 13's debt in embarch-umbrella/open.md and decision 47 now name `dev_bench_version`, the key doctor reads; the unresolvable half waits on Core decision 108.
 - doctor check 20's fix names the container statement, the step that clears it; no command removes the grant yet (decision 76).
 - The umbrella README now names embarch-core as a fourth required build sibling, with why, and in its layout line.
 ## 2026-11
