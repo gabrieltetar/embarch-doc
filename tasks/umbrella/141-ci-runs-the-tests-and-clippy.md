@@ -1,6 +1,6 @@
 # 141 — `embarch-umbrella`'s CI runs its tests and clippy
 
-**State:** open
+**State:** claimed by agent/umbrella/141-ci-runs-the-tests-and-clippy, 2026-12-04 17:07
 **Source:** EMB-633 — embarch-ui and embarch-umbrella run no tests in CI
 **Issue:** EMB-633
 **Scope:** umbrella
