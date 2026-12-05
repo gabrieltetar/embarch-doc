@@ -1,6 +1,6 @@
 # 031 — Promptu forks F6 to F10 are recorded as decided
 
-**State:** open
+**State:** claimed by agent/promptu/031-forks-f6-to-f10-are-decided, 2026-12-04 17:07
 **Source:** EMB-629 — Promptu forks F6 to F10 are listed as open though decided
 **Issue:** EMB-629
 **Scope:** promptu
