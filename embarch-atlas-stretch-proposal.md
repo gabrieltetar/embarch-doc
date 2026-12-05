@@ -121,11 +121,11 @@ About five days, on the bench's own boards ([01 §4.6](notes/atlas-stretch/01-sc
 
 Map stages 2–3 ([02 §8.2](notes/atlas-stretch/02-map.md#82-staged-path)); module-card prose and range replay; external interfaces; anything reading Linear or Slack; the full design move; Espressif boards; a headless agent eval; the three outcomes not picked ([01 §9](notes/atlas-stretch/01-scope.md#9-the-outcomes-the-owner-did-not-pick)).
 
-## Open questions
+## Questions, answered
 
-Recommendation first. The map defaults M1–M7 stand unless struck.
+All recommendations and map defaults accepted (owner, 2026-12-05).
 
-| ID | Question | Recommendation |
+| ID | Question | Answer |
 |---|---|---|
 | **Q1** | Which map concept? | **One footprint**, with the lens concept's lenses and the trail concept's link format |
 | **Q2** | "Plane" is a source of truth in the planes proposal and a layer in the map. Which keeps the word? | The map; the seven become **source planes** |
