@@ -8,6 +8,7 @@
 - topology CI now tests and lints the `software,wire` feature set embarch-core-client, embarch-ui and embarch-umbrella build (topology/078).
 
 ### Changed
+- The declared-serial and declared-interface NotFound messages name the clear: embarch-api dev-bench-link --clear-serial/--clear-interface, or set-dev-bench-link offline (topology 27).
 - The embarch-topology README now describes all four features (`software`, `hardware`, `wire`, `bin`), the `software,wire` dependency line and its test run.
 
 ### Fixed
