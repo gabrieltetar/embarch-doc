@@ -43,6 +43,8 @@ Spans `embarch-atlas`, `embarch-desk`, `embarch-core`, `embarch-api` and this re
 
 1. **Design × hardware** (the owner's pick): the desk route, mentions over Linear and design documents, the single-member net check, the `design-vs-hardware` class with its plane tags, proven on a synthetic fixture of a bus left unconnected.
 
+**For the next Build stretch, [embarch-atlas-stretch-proposal.md](embarch-atlas-stretch-proposal.md) proposes a re-order and a step 1 that reads the sources folder only, with no desk.**
+
 The rest is recommended and not yet answered:
 
 2. **The measured write-back**, which the HIL proposal's Live phase waits on.
