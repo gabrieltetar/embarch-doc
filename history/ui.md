@@ -10,6 +10,7 @@
 - Every UI tab shows whether the engineer stated the agent runs in a container; the Confirm tab has a statement card to make or clear it (ui decision 115).
 
 ### Changed
+- Setup installs the UI's service when it finds embarch-ui; the open.md bullets on it are settled (umbrella decision 14).
 - The post-run analog trace takes an EAH2 capture's samples per block from its header, with no scan; an EAH1 capture keeps the scan (study-designer decision 114).
 - Decision 101 and the spec name the WSL keep-alive logon task as what keeps the user service's instance up (umbrella 78).
 - Compacted embarch-ui/spec/tabs.md out of reserve (9,264 to 9,032 B); every tab row's decision numbers and the Confirm row's nonce, token and refusal account kept.
