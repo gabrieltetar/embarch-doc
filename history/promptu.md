@@ -13,6 +13,7 @@
 - Promptu open.md says step 4 is built (all week commands, replay, review skill); only forks W1-W24 and real-data checks remain open.
 
 ### Decided
+- Promptu forks F6 to F10 are decided as built (decision 49); contract.md's fork-range cites say L2-L17, L20, L22.
 - Step 5's forks L1, L18, L19 and L21 are withdrawn (2026-12-04); open.md drops their bullet (EMB-618).
 ## 2026-11
 
