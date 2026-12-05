@@ -1,6 +1,6 @@
 # 079 — The declared-serial and declared-interface messages name the clear
 
-**State:** claimed by agent/topology/079-declared-link-messages-name-the-clear, 2026-12-04 17:07
+**State:** done — both NotFound arms name the api and offline clear; tests updated; gate green
 **Source:** EMB-641 — a declared dev-bench link serial or interface cannot be cleared while Core runs
 **Issue:** EMB-641
 **Scope:** topology
@@ -24,6 +24,6 @@ engineer a clear does not exist.
 
 ## Done when
 
-- [ ] Both arms name the api clear and the offline one; the tests that pin
+- [x] Both arms name the api clear and the offline one; the tests that pin
       their text are updated.
-- [ ] Gate green (`gate.md`); decision 27's line; `changelog.d/` fragment.
+- [x] Gate green (`gate.md`); decision 27's line; `changelog.d/` fragment.
