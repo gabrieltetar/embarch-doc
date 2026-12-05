@@ -1,7 +1,6 @@
 # 149 — The UI's open questions record that setup installs its service
 
-**State:** blocked
-**Unparks when:** tasks/umbrella/140 lands
+**State:** open — `umbrella/140` landed (embarch-umbrella `26881a4`; decision 14 amended; the step is also skipped off Linux).
 **Source:** EMB-632 — embarch setup does not install the UI's service
 **Issue:** EMB-632
 **Scope:** ui

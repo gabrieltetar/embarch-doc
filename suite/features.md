@@ -289,6 +289,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | `init --container` and `install-core --agent-in-container` record the engineer's container statement in Core; `doctor` check 20 compares it with the grant and `down` stops unelevated only with it — **tested against a stub `embarch-api`; never run against a real Core** | Built | no | 75 |
 | `embarch revoke-grant` — removes the `--agent-in-container` grant (polkit rule, service ACE) and clears its record, elevated — **scripts and record clear tested host-side; never run elevated** | Built | no | 77 |
 | `WSL keep-alive` — `setup` registers a Windows logon task holding WSL up; `doctor` check 21 reads it, `--uninstall` removes it | Shipped — **host side only: never run on Windows** | no | 78 |
+| `embarch setup` installs the UI's user service (`embarch-ui service install`) when `embarch-ui` is found; `--uninstall` removes it | Shipped host-side, command mocked; never run for real (2026-12-04) | local | 14 |
 
 ## embarch-ui
 
