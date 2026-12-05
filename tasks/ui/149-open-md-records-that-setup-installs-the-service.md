@@ -1,6 +1,6 @@
 # 149 — The UI's open questions record that setup installs its service
 
-**State:** claimed by agent/ui/149-open-md-records-that-setup-installs-the-service, 2026-12-04 17:07
+**State:** done — open.md bullets rewritten as settled fact; decision 101 and spec point at umbrella 14
 **Source:** EMB-632 — embarch setup does not install the UI's service
 **Issue:** EMB-632
 **Scope:** ui
@@ -28,6 +28,6 @@ Second step of EMB-632, after the umbrella code lands.
 
 ## Done when
 
-- [ ] `embarch-ui/open.md` no longer lists either bullet as open.
-- [ ] Decision 101 and `spec.md` agree with umbrella decision 14 as landed.
-- [ ] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment.
+- [x] `embarch-ui/open.md` no longer lists either bullet as open.
+- [x] Decision 101 and `spec.md` agree with umbrella decision 14 as landed.
+- [x] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment.
