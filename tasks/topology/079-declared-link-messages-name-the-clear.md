@@ -1,6 +1,6 @@
 # 079 — The declared-serial and declared-interface messages name the clear
 
-**State:** open — `api/254` landed (embarch-api `8b8eb3d`): `--clear-serial`, `--clear-interface`.
+**State:** claimed by agent/topology/079-declared-link-messages-name-the-clear, 2026-12-04 17:07
 **Source:** EMB-641 — a declared dev-bench link serial or interface cannot be cleared while Core runs
 **Issue:** EMB-641
 **Scope:** topology
