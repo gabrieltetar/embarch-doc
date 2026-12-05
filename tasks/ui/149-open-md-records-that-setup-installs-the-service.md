@@ -1,6 +1,6 @@
 # 149 — The UI's open questions record that setup installs its service
 
-**State:** open — `umbrella/140` landed (embarch-umbrella `26881a4`; decision 14 amended; the step is also skipped off Linux).
+**State:** claimed by agent/ui/149-open-md-records-that-setup-installs-the-service, 2026-12-04 17:07
 **Source:** EMB-632 — embarch setup does not install the UI's service
 **Issue:** EMB-632
 **Scope:** ui
