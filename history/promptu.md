@@ -11,6 +11,9 @@
 - Promptu open/steps-1-3.md states block mode once; open.md's index names what the file holds.
 - Promptu docs: steps 2 and 3 are installed at 0.3.0 since 2026-10-30 [measured 2026-12-03]; 0.4.0's review skill is not.
 - Promptu open.md says step 4 is built (all week commands, replay, review skill); only forks W1-W24 and real-data checks remain open.
+
+### Decided
+- Step 5's forks L1, L18, L19 and L21 are withdrawn (2026-12-04); open.md drops their bullet (EMB-618).
 ## 2026-11
 
 ### Added

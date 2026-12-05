@@ -22,6 +22,10 @@ option (a):
 - F9: a `CLAUDE.md` gets one memory-menu entry per `## ` section.
 - F10: the 24-bit memory ids are accepted.
 
+`promptu/030` withdrew step 5's L1, L18, L19 and L21, and `docs/contract.md`
+still cites "forks L1–L22" in three places (lines 3, 643 and 825 at
+`embarch-promptu` `6de0dc3`); bring those to the range `spec.md` now states.
+
 When this is done, each is marked decided with the date in `forks.md`,
 recorded in this sub-project's decisions (numbered per `DOC-CONVENTIONS.md`),
 and `open/steps-1-3.md` lists no decided fork.
