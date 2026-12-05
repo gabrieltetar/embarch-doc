@@ -1,6 +1,6 @@
 # 031 — Promptu forks F6 to F10 are recorded as decided
 
-**State:** claimed by agent/promptu/031-forks-f6-to-f10-are-decided, 2026-12-04 17:07
+**State:** done — F6 to F10 decided as built, decision 49; open lists no decided fork; contract cites fixed
 **Source:** EMB-629 — Promptu forks F6 to F10 are listed as open though decided
 **Issue:** EMB-629
 **Scope:** promptu
@@ -37,8 +37,8 @@ open questions.
 
 ## Done when
 
-- [ ] F6 to F10 are marked decided in `docs/forks.md` and recorded in
+- [x] F6 to F10 are marked decided in `docs/forks.md` and recorded in
       `embarch-promptu/decisions` (one entry or five, the worker's call).
-- [ ] `open/steps-1-3.md` lists no decided fork, F5 included, and
+- [x] `open/steps-1-3.md` lists no decided fork, F5 included, and
       `open.md`'s index still matches it.
-- [ ] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment.
+- [x] Gate green (`../../embarch-fleet/gate.md`); `changelog.d/` fragment.
