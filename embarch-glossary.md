@@ -49,3 +49,18 @@ The load-bearing terms used across every doc in this repo. **This doc restates n
 | **publish** | A run as one zip | [api](embarch-api/spec.md) |
 | **saved bench** | A bench file in the repo | [ui](embarch-ui/decisions/saved-benches.md) 44 |
 | **live bench** | A saved bench applied | [ui](embarch-ui/decisions/bench-live.md) 90 |
+| **source plane / map plane** | A source plane is one of the atlas's seven sources of truth, each with its own version key; a map plane is one layer the atlas map draws: schematic, features, binding, code, product. **"Plane" alone means the map's** | [atlas map](embarch-atlas/design/map.md) |
+| **part role** | What one small part does for its anchor or net, by rule: a kind and a sentence. **A part no rule fits has none** | [atlas map](embarch-atlas/design/map.md) |
+| **circuit group** | The parts of one board that do one job, drawn together. Engineer-owned: rules and an LLM draft it, the engineer confirms | [atlas map](embarch-atlas/design/map.md) |
+| **feature** | What the product does, in the engineer's words. **The cut into features is the floor plan of every map plane** | [atlas map](embarch-atlas/design/map.md) |
+| **commons** | A feature nobody asked for and everything needs: the power tree, the MCU core, debug | [atlas map](embarch-atlas/design/map.md) |
+| **home / serves** | A circuit group's one feature, and the other features it serves; stored on the group | [atlas map](embarch-atlas/design/map.md) |
+| **unassigned / not grouped** | A group no feature has taken, and a part in no group: **two different states, neither filled by guessing** | [atlas map](embarch-atlas/design/map.md) |
+| **footprint** | The one rectangle a feature or a group has, **the same on every map plane** | [atlas map](embarch-atlas/design/map.md) |
+| **address** | An atlas entity's id: a kind prefix and the atlas's own key (`grp:main:u4`). A map link takes any of them | [atlas map](embarch-atlas/design/map.md) |
+| **product story** | What the product is for: its purpose, its chains from the physical world to an output, and a tier per top-level feature. Claims and the engineer's answers only, never a build fact | [atlas map](embarch-atlas/design/map.md) |
+| **tier** | One of eight, asked in order, the first yes winning: dormant, service, core, transport, interface, auxiliary, power, platform. **It decides where a feature sits on the floor** | [atlas map](embarch-atlas/design/map.md) |
+| **origin** | The MCU's tile corner every map position is measured from; the core is laid out around it | [atlas map](embarch-atlas/design/map.md) |
+| **neighbour table** | Each entity's pointers along fixed moves, per atlas. **The Atlas tab's keys and an LLM agent's `near` read the same rows** | [atlas map](embarch-atlas/design/map.md) |
+| **activity** | A firmware entry point and the path the image allows from it. **Its name is a product claim, its presence a fact of one build** | [atlas map](embarch-atlas/design/map.md) |
+| **ghost** | A removed part or group drawn where it last stood, while the map shows what changed since a base atlas | [atlas map](embarch-atlas/design/map.md) |
