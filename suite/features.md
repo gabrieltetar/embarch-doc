@@ -330,6 +330,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 | Prompt modal for a Test run: shows a prompt's kind, the outputs Core switched on and an observation's choices or number, and sends the person's value | Shipped — host-tested; not run in a browser or against a real Core's Test run | unit | 113 |
 | Container statement: a header line on every tab and both Confirm cards says whether the engineer stated the agent runs in a container, and a card makes or clears it | Shipped — host-tested against a fake Core; not run in a browser or a real Core | unit | 115 |
 | Discard a run's captures from the Live Study card with the person's token (confirm first), and a discarded run reads "captures discarded" with its scope and time | Shipped — host-tested against a stub Core; not run in a browser or a real Core | unit | 116 |
+| The Atlas tab's map: features over the schematic, one footprint each, drafts with their confirm command, the organized floor, keys on the neighbour table, changed since, `#atlas?focus=` links ([spec](../embarch-ui/spec/atlas.md)) | Shipped — driven in headless Firefox on the invented PL-1 fixture as the atlas builds it; looked at on one real two-board map; no second reader yet | local | 118, 119, 120, 121, 122, 123 |
 
 ## embarch-desk
 
@@ -389,4 +390,7 @@ A `Status` of `Shipped` with a caveat spells the caveat out; a bare `Shipped` ha
 
 | Feature | Status | Verified | Decision |
 |---|---|---|---|
-| Agent-facing hardware atlas (`embarch-atlas`): schematics, datasheets and the MCU reference manual joined to the firmware, with a mismatch report | Built locally on one real two-board product; repo not yet published | local | — |
+| Agent-facing hardware atlas (`embarch-atlas`): schematics, datasheets and the MCU reference manual joined to the firmware, with a mismatch report | Built on one real two-board product; repo public | local | — |
+| Atlas map data: part roles and circuit groups by rule, features drafted in a session and confirmed by CLI or MCP, `graph.json` with footprints and addresses, `group`, `feature`, `why` and `map_link` ([design](../embarch-atlas/design/map.md)) | Built — run on the invented PL-1 fixture and two private atlases; no group confirmed against a bench board yet | local | — |
+| Atlas organizer: a product story with eight tiers, a question round, the floor laid around the MCU origin, MCU peripherals as feature circuitry, the neighbour table and changed since ([design](../embarch-atlas/design/map.md)) | Built — run on the invented PL-1 fixture and two private atlases | local | — |
+| Atlas firmware plane: `flow.json` from the ELF (entry points, API calls closed through inlined wrappers, kernel-object flows, reach, declared periods) and activities named in a session ([design](../embarch-atlas/design/map.md)) | Built — a golden `flow.json` from an invented firmware compiled with the Zephyr SDK, and one private atlas; the questions G13 to G16 raise not built | local | — |

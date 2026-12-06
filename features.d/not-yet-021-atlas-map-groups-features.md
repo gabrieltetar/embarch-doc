@@ -1,0 +1,1 @@
+| Atlas map data: part roles and circuit groups by rule, features drafted in a session and confirmed by CLI or MCP, `graph.json` with footprints and addresses, `group`, `feature`, `why` and `map_link` ([design](../embarch-atlas/design/map.md)) | Built — run on the invented PL-1 fixture and two private atlases; no group confirmed against a bench board yet | local | — |
