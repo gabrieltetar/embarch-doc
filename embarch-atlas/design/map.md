@@ -32,7 +32,7 @@ A **tier** is one of eight, fixed and exhaustive (owner, 2026-12-05), asked in o
 
 **The question round** asks where the documents fail: gaps G1 to G12 and G17 (no purpose, no `made_at`, a feature with no tier or no hardware, a hop no stage pair has, an orphan group, a peripheral enabled for no feature, ...), at most seven a round, one sentence of fact, the recommendation first and "I don't know yet" last. An answer's key hashes document and board facts only, never a firmware fact, so it survives a build; `story answer --undo` restores the files. MCP `story_answer` is the one lookup that writes: an LLM agent relays its engineer's answers and never answers itself. `DESIGN.md`, "The product story", "The question round".
 
-The **origin** is the MCU (owner, 2026-12-05): the top-left corner of its feature's tile, from which every map position is measured; an origin card stands in when the MCU's group is homed in a core feature or no group holds it. **The Hearth floor** is laid around it once one feature is core: the axis (the core west of the origin, one row per chain, then the origin tile, the rest of the core and transport east), interface and auxiliary north, platform, power, service and dormant south, then the untiered row and the drawer of strips. A zone has slack, so a growth inside it moves nothing; the same tiers in any order give the same bytes. **An MCU peripheral is its feature's circuitry** (owner, 2026-12-05): each peripheral in use gets the features that reach it (devicetree reference, register access, API call, interrupt, reach, ...), its block in that feature's tile, or a face on the origin tile when shared. An enabled peripheral that serves no feature is a warning (`periph-no-purpose`); answering "No: disable it" records a decided change with its overlay line, and the atlas never writes in the firmware repository. The supply tree gives each group's `enables` edges. `DESIGN.md`, "The map layout", "Peripherals as circuitry".
+The **origin** is the MCU (owner, 2026-12-05): the top-left corner of its feature's tile, from which every map position is measured; an origin card stands in when the MCU's group is homed in a core feature or no group holds it. **The Hearth floor** is laid around it once one feature is core: the axis (core tiles with a stage before the pivot west of the origin, one row per chain, then the origin tile, the other core tiles and transport east), interface and auxiliary north, platform, power, service and dormant south, then the untiered row and the drawer of strips. A zone has slack, so a growth inside it moves nothing; the same tiers in any order give the same bytes. **An MCU peripheral is its feature's circuitry** (owner, 2026-12-05): each peripheral in use gets the features that reach it (devicetree reference, register access, API call, interrupt, reach, ...), a dedicated one's block in that feature's tile, a shared one's on the origin tile's edge, and every block a face on the origin tile. An enabled peripheral that serves no feature is a warning (`periph-no-purpose`); answering "No: disable it" records a decided change with its overlay line, and the atlas never writes in the firmware repository. The supply tree gives each group's `enables` edges. `DESIGN.md`, "The map layout", "Peripherals as circuitry".
 
 ## The neighbour table, and changed since
 
@@ -44,14 +44,14 @@ The **origin** is the MCU (owner, 2026-12-05): the top-left corner of its featur
 
 `atlases/<id>/flow.json` says what the firmware image holds, read from the build's ELF alone, by rule: entry points (threads, init entries, state-machine states, shell commands, interrupts, table callbacks, work and timer handlers), API calls closed through inlined wrappers to an exact device or a bounded set, kernel-object flows between writers and readers, reach classes (`product`, `bench-only`, `init-only`, `unreached`), declared periods ("declares 10 s", never "runs every 10 s"), what each state starts, and who touches each register block. No ELF, no file. **A path the image allows is not a path taken.** `chain.json` continues past the driver with four link kinds (`api`, `entry`, `msg`, `callback`) that never feed homes, feature links, hops or a moved home's reason, so a shared ADC moves no group.
 
-An **activity**, `act:<slug>`, is one entry point, or the functions of one state, or every command under one shell root, with the path the image allows from it and a mechanical sentence the rules write. Its name is a product claim in `features.json` `activities[]`; whether a build has it is a per-atlas fact (`absent_claims`). Not-done findings run at `info`: `driver-bench-only` (G13), `state-starts-nothing` (G14), `handler-calls-nothing` (G15), `driver-unreached` (G16), and four without a gap. `DESIGN.md`, "The flow file".
+An **activity**, `act:<slug>`, is one entry point, or the functions of one state, or every command under one shell root, with the path the image allows from it and a mechanical sentence the rules write. Its name is a product claim in `features.json` `activities[]`; whether a build has it is a per-atlas fact (`absent_claims`). Not-done findings run at `info`: `driver-bench-only` (G13), `state-starts-nothing` (G14), `handler-calls-nothing` (G15), `driver-unreached` (G16), and, with no gap, `api-ambiguous`, `object-no-reader`, `object-no-writer`, `activity-no-requirement` and `feature-no-activity`. `DESIGN.md`, "The flow file".
 
 ## The files
 
 | File | Scope, owner | Written by |
 |---|---|---|
 | `boards/<label>/roles.json` | per board, derived | `join`, `groups rules` |
-| `boards/<label>/groups.json` | per board, engineer | the rule merge, `groups ingest`, `declare-group` |
+| `boards/<label>/groups.json` | per board, engineer | the rule merge, `groups ingest`, `declare-group`, the round's answers |
 | `features.json` | product, engineer | `features ingest`, `activity ingest`, `declare-feature`, `declare-activity`, the round's answers |
 | `story.json` | product, engineer | `story ingest`, `story answer`, `story confirm`, `declare-story` |
 | `map_layout.json` | product, derived and kept | `graph`, for the atlas `current.json` names only |
@@ -62,7 +62,7 @@ An **activity**, `act:<slug>`, is one entry point, or the functions of one state
 | `atlases/<id>/changes.json` | one build | `join` or `graph`, against the base |
 | `atlases/<id>/graph.json` | one build | `graph`: schema 3, everything the tab draws |
 
-A product claim and a build fact never share a file. Each file has a JSON Schema under the repo's `schemas/`.
+A product claim and a build fact never share a file. Every file but `chain.json` and `map_layout.json` has a JSON Schema under the repo's `schemas/`.
 
 ## Addresses, the layout, and what agents read
 
