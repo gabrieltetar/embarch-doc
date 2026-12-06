@@ -1,8 +1,12 @@
 # embarch-atlas: design
 
-**Status:** active, 2026-11-23. This doc is the source of truth for the decisions it states below; the `embarch-atlas` repo's `DESIGN.md` (a long working draft, dated 2026-09-30, which still says it will move here) carries the detail each section points at, and it is the code's own reference. The repo is public on GitHub. The human surface is [embarch-ui decisions 52-54](../embarch-ui/decisions/atlas-tab.md).
+**Status:** active, 2026-11-23. This doc is the source of truth for the decisions it states below; the `embarch-atlas` repo's `DESIGN.md` (a long working draft, dated 2026-09-30, which still says it will move here) carries the detail each section points at, and it is the code's own reference. The repo is public on GitHub. The human surface is [embarch-ui decisions 52-54 and 118-123](../embarch-ui/decisions/atlas-tab.md).
 
 **[`research/`](research/) is still raw intake, not folded:** the landscape survey (five notes, 2026-09), findings and not decisions, deleted once the design that consumes them is written; [its README](research/README.md) records the scope the survey was run under. The repo has its own `research/` of document-pipeline notes, separate from this one. See [embarch.md](../embarch.md) §2 for the suite lineage (the original `gabrieltetar/embarch` C#/WPF static-analysis GUI) and §3 for its one-line purpose. [suite/roadmap.md](../suite/roadmap.md) says where it sits in the suite's plan.
+
+## The map, the organizer and the firmware plane
+
+Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, `flow.json` and activities, the per-build files, and the thirty-five lookups.
 
 ## Which image the build describes
 
@@ -30,7 +34,7 @@ A standard's requirement record may carry a `fw_check`: inputs read from the bui
 
 ## Strain-budget derive helper
 
-`derive strain-budget <file.toml|json>` (`src/embarch_atlas/strain.py`) turns a load case (force with lever arm, or a moment; optional axial force and torque), a section (solid round, round tube, rectangular flexure), a material and a bridge readout (gauge factor, quarter/half/full, excitation, ADC noise as a density with bandwidth or as rms) into section modulus, second moment, bending, axial and torsional strain, a tube's inner-wall strain, tip deflection, bridge output per microstrain, the noise-limited resolvable strain and the SNR. Every row is `(derived)` and names its textbook formula; every input carries its unit as text and a missing or wrong unit is refused with one line. **It is a standalone helper outside the build and the pipeline**: it reads no atlas, no document and no netlist, so the pipeline above has not grown a mechanics model, and it is a CLI verb only, not an MCP tool (the lookup count stays twenty-three). Not modelled, and named in its output: stress concentration, shear deflection, the Poisson-ratio gain of a transverse gauge pair, gauge nonlinearity, temperature, bridge imbalance, torque on a rectangular section. Detail: the repo's `DESIGN.md`.
+`derive strain-budget <file.toml|json>` (`src/embarch_atlas/strain.py`) turns a load case (force with lever arm, or a moment; optional axial force and torque), a section (solid round, round tube, rectangular flexure), a material and a bridge readout (gauge factor, quarter/half/full, excitation, ADC noise as a density with bandwidth or as rms) into section modulus, second moment, bending, axial and torsional strain, a tube's inner-wall strain, tip deflection, bridge output per microstrain, the noise-limited resolvable strain and the SNR. Every row is `(derived)` and names its textbook formula; every input carries its unit as text and a missing or wrong unit is refused with one line. **It is a standalone helper outside the build and the pipeline**: it reads no atlas, no document and no netlist, so the pipeline above has not grown a mechanics model, and it is a CLI verb only, not an MCP tool. Not modelled, and named in its output: stress concentration, shear deflection, the Poisson-ratio gain of a transverse gauge pair, gauge nonlinearity, temperature, bridge imbalance, torque on a rectangular section. Detail: the repo's `DESIGN.md`.
 
 ## Transport
 
