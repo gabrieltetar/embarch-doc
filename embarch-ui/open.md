@@ -13,3 +13,5 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
 - **A signal mismatch has nowhere durable to land**, so a declared-but-wrong signal shows up in the Topology tab or nowhere. Closed upstream as not-needed-yet; two-part trigger: half fired (declarable through this tab), half not (no wire, no bridge). Carried by the row's own carrier cell, not the alert list.
 
 - **A reload no longer re-marks what a link named** (58); his call.
+
+- **On the Atlas map a name wins over its "proposed" tag** (119): in a narrow head the tag shrinks to a dot and the dashed outline and legend carry it, which bends the map design's "name with proposed" ([notes/atlas-stretch/02-map.md](../notes/atlas-stretch/02-map.md) §6.5). The owner's call whether it stands. **Trigger:** his review of a real map.

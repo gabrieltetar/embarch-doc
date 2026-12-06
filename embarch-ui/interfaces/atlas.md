@@ -2,7 +2,9 @@
 
 **Status:** active, 2026-10-01.
 
-Reference for [decisions/atlas-tab.md](../decisions/atlas-tab.md) (52-54). Index: [../interfaces.md](../interfaces.md).
+Reference for [decisions/atlas-tab.md](../decisions/atlas-tab.md) (52-54, 118-123). Index: [../interfaces.md](../interfaces.md).
+
+The tab's two scripts, `/atlas.js` (the layered view and the shared inspector) and `/atlas-map.js` (the map of a file with a `map`), are compiled into the binary like every asset. `#atlas?focus=<address>` and its parameters (121) are a fragment and never reach the server. No route, query or config key is added for the map: everything it draws is in `graph.json`.
 
 Under `/api/atlas`, all `GET`, all files in the open project (`404` naming the project control when none is open). Ids are validated before they touch the filesystem (`<target>@<hex>`; a doc id has no separators).
 
