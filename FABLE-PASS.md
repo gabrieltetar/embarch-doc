@@ -76,9 +76,9 @@ Each agent pins its model in its frontmatter. A pass never runs Sonnet.
 
 Arm a Monitor on the progress files when the agents start: one line per milestone, and a STALL line after 25 minutes of silence. Add a background until-loop that fires when every agent has written DONE or BLOCKED, because completion notifications have gone missing. **Keep the session open**: closing it stops every agent it started.
 
-## 8. The Fable spend limit
+## 8. The spend limit
 
-**Measured on the first run:** the owner's 5-hour individual limit stopped Fable agents twice. The first time was after about 400k Fable tokens, two agents in parallel. The second was after about 1M, across four agents. Each Fable agent used 190k–320k tokens in 10–21 minutes. The Opus builder used 509k tokens in 45 minutes and was never stopped.
+**Measured on the first run:** the owner's 5-hour individual limit stopped Fable agents twice. The first time was after about 400k Fable tokens, two agents in parallel. The second was after about 1M, across four agents. Each Fable agent used 190k–320k tokens in 10–21 minutes. **The limit is the owner's, not Fable's**: the third stop, at 21:02, took three Opus builders at once, about 40 minutes into a window they shared. In one window, put the critical path first and hold work whose result nothing waits on.
 
 **Measured cost per Fable role:** critic 140k tokens, red team 190k, designer 215k–300k, contract 209k, graph builder 323k, integrator 478k. **Plan each 5-hour window from those numbers** before spawning: about 1M Fable tokens fit, so start the agents whose output unblocks the most, and keep Opus agents running through a wait.
 
