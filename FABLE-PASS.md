@@ -15,7 +15,7 @@
 | Step | Model | Why |
 |---|---|---|
 | Interview, brief, merge, leak checks, doc folding | the owner's session (Opus) | The interview's questions shape every later step and cost little |
-| Scope, design, the build contract | **Fable** | Judgement: what to build, how it should look, which formats bind |
+| Scope, design, critic, red team, the build contract | **Fable** | Judgement: what to build, how it should look, what will fail, which formats bind |
 | Builders, integration, review | **Opus** | Execution against a spec the contract fixed |
 
 Each agent pins its model in its frontmatter. A pass never runs Sonnet.
@@ -29,6 +29,8 @@ Each agent pins its model in its frontmatter. A pass never runs Sonnet.
 | `brief.md`, `build/brief.md` | the owner's session |
 | `<agent>.md` (scope), `<agent>.progress`, `<agent>-state.md` with a `## Resume` section, `<agent>-doc-notes.md` | each agent |
 | `contract.done` | the contract agent, holding its commit SHA |
+| `questions.md` | every agent appends its owner questions here, with an ID, its source and a recommendation; the session asks them only at a gate |
+| `owner-answers.md` | the owner's session, after each gate; every later agent reads it |
 
 ## 4. `/fable-scope`
 
@@ -37,12 +39,14 @@ Each agent pins its model in its frontmatter. A pass never runs Sonnet.
 3. **Interview.** Use AskUserQuestion, up to four questions a call, each self-contained, with the recommendation first. Cover: what "next" means, the coverage, the outcome and how success is judged, the owner's bench time, debt, where the output lands, and whether a design question needs its own agent. **An answer with a question mark is the owner asking for a view**: give one, then ask again.
 4. **Write `brief.md`**: the vision and goals as confirmed, the owner's answers as a table, the owner's own words verbatim where they describe a design, where everything lives, and the hard rules (§6).
 5. **Spawn `embarch-fable-scoper`**, and **`embarch-fable-designer`** when the interview found a design question, in parallel and in the background. Arm a monitor on their progress files (§7).
+5a. **Critic.** For a design, spawn `embarch-fable-critic`: it writes its rubric from the owner's words *before* reading the design, scores every concept, and names a curated champion or sends at most two bounded reworks, which the designer answers in its own context.
+5b. **Red team.** Spawn `embarch-fable-redteam` on the champion: a pre-mortem that ranks findings as blocks the build, fix during the build, or later. The designer answers the blockers in an amendment, and that amendment's final unit list is the builder's single spec.
 6. **Merge**, in a worktree on a branch:
    - Run the denylist check on each agent's body above its local-only section.
    - Put the public-safe bodies in `notes/<slug>/` with a README holding the owner's answers.
    - Write one proposal, `embarch-<slug>-proposal.md`, under its 15 KB cap and outside its reserve. It is **one strike sheet with merged IDs**, each row naming the agent's own ID it came from. List the design decisions the agents reached separately; turn their disagreements into questions with a recommendation; state every choice the merge itself made.
    - Run `scripts/check-docs.py` green, then push the branch.
-7. **Put the questions in the chat**, self-contained, grouped, with the recommendation in bold, and a one-line reply format.
+7. **Put the questions in the chat** from `questions.md`, self-contained, grouped, with the recommendation in bold, and a one-line reply format. Questions are asked at two gates only, here and before a build, never as they arrive.
 
 **The gate.** The owner strikes and answers. A reply that is one letter, or anything else ambiguous, is confirmed before anything is filed or built: filing many issues is hard to take back.
 
@@ -50,10 +54,10 @@ Each agent pins its model in its frontmatter. A pass never runs Sonnet.
 
 1. **Record the answers** in the proposal ("owner, `<date>`") and the notes README, on the branch.
 2. **Write `build/brief.md`**: what "done" looks like for the owner, the units in scope, the decided answers as a table, the agents with their models, worktrees and branches, and the hard rules (§6).
-3. **Worktrees.** One branch name across every repo the build touches. **One writer per worktree:** a second writer in the same repo gets its own worktree on a sub-branch, merged later. Run the atlas from a worktree with `PYTHONPATH=$PWD/src`, because the shared venv's editable install points at the main clone.
+3. **Preflight, then worktrees.** Make the pass folder, check each repo's dev dependencies, give each scratch server its own port, and stamp §6 into every brief from one template. **Give `git -C <repo> worktree add` an absolute path**: a relative one lands inside the main clone. One branch name across every repo the build touches. **One writer per worktree:** a second writer in the same repo gets its own worktree on a sub-branch, merged later. Run the atlas from a worktree with `PYTHONPATH=$PWD/src`, because the shared venv's editable install points at the main clone.
 4. **`embarch-fable-contract` first.** It fixes every format the builders share (files, schemas, the address scheme) as schemas, an invented fixture and contract tests, commits, and writes `contract.done`. A builder whose work does not depend on the formats may start beside it on algorithms only.
 5. **`embarch-pass-builder` agents in parallel**, one per repo or per non-overlapping slice. Builders read each other's **files**, never each other's code, through the contract.
-6. **Merge the sub-branches** and run every suite. A red merge goes back to its builder.
+6. **Merge the sub-branches** and run every suite. A red merge goes back to its builder. **After each merge**, run the reviewer on it, push the leak-checked branch for backup, and fold that milestone's doc notes; built work never waits locally for the end of the pass.
 7. **`embarch-pass-integrator`**: the real data (a client atlas read locally, a real repo), any LLM drafting step played as the session LLM with everything left `proposed`, a scratch instance on a free port, screenshots it judges itself, fixes, and an owner guide one screen long. It leaves the instance running.
 8. **`embarch-pass-reviewer`**: an independent read of every branch's diff for correctness and for client data, given the code and not the builders' conclusions.
 9. **The owner's session**: the leak checks on every branch, the agents' doc notes folded into the living docs and the built pieces folded out of the proposal, then the branches pushed. **Landing waits for the owner's ask**, as every branch does ([embarch-dev-workflow.md](embarch-dev-workflow.md) §6).
@@ -76,6 +80,8 @@ Arm a Monitor on the progress files when the agents start: one line per mileston
 
 **Measured on the first run:** the owner's 5-hour individual limit stopped Fable agents twice. The first time was after about 400k Fable tokens, two agents in parallel. The second was after about 1M, across four agents. Each Fable agent used 190k–320k tokens in 10–21 minutes. The Opus builder used 509k tokens in 45 minutes and was never stopped.
 
+**Measured cost per Fable role:** critic 140k tokens, red team 190k, designer 215k–300k, contract 209k, graph builder 323k, integrator 478k. **Plan each 5-hour window from those numbers** before spawning: about 1M Fable tokens fit, so start the agents whose output unblocks the most, and keep Opus agents running through a wait.
+
 **On a 429:** the notification names the reset time. The session runs a background wait until that time, then resumes the stopped agent with SendMessage, so its context survives. Opus agents keep working meanwhile. **Before resuming or re-running anything, read the stopped agent's files**: on the first run, an agent stopped by the limit had already written its whole output.
 
 ## 9. Failure signatures from the first run
@@ -88,6 +94,10 @@ Arm a Monitor on the progress files when the agents start: one line per mileston
 | The proposal landed 1.4 KB inside its reserve | Trim the merge to under 90 % of the cap before the gate |
 | Every agent got a hook asking it to file its throwaway scripts in Linear | The brief forbids Linear; the session files them |
 | The contract agent took 13 minutes and unblocked three builders | Contract first, always (§5 step 4) |
+| The harness refused a subagent's write of a file named `report.md` | Name an agent's output for its role (`critic.md`, `redteam.md`), and ask for the findings in its final reply too |
+| A relative `git -C … worktree add` path put two worktrees inside a main clone | Absolute worktree paths (§5 step 3) |
+| Questions arrived from five agents one at a time | One `questions.md`, asked at two gates (§4 step 7) |
+| The red team found seven build-blockers in a design the critic had passed | Critic, then red team, before any build (§4 steps 5a–5b) |
 
 ## 10. What the pass must never do
 
