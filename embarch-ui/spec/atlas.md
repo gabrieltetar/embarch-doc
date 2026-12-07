@@ -11,7 +11,7 @@ The open project's atlas, from its `graph.json`, read-only (52): the tab lists a
 | `graph.json` | Drawn as |
 |---|---|
 | schema 1 | The layered stack (52): swimlanes tiltable to planes (`t`), one column per cluster, both boards in bands, a wire for the selection (53) |
-| schema 2 | **The map** (118): the product cut into features, the feature plane above the schematic plane with the same footprints on both, three more planes greyed in the side elevation; zoom as altitude (product, feature, group, part); breadcrumb, core-sample strip, why panel; lenses `proposed`, `not-grouped`, `test-points` |
+| schema 2 | **The map** (118): the product cut into features, the feature plane above the schematic plane with the same footprints on both, three more planes greyed in the side elevation; zoom as altitude (product, feature, group, part); breadcrumb, core-sample strip, why panel; lenses `proposed`, `not-grouped`, `test-points` (hidden by default, 125); portals in the drawer row (124) |
 | schema 3 | **The organized floor** (120): the map, opening on `map.home` with `f` stepping to the core; zones, tier tags, the origin, the chain ribbon with its breaks, peripheral blocks and the origin tile's faces, origin cards, drawer chips; the panel's purpose, story state and open questions; the moved notice; changed since (123) |
 | any other | Not drawn: one sentence names the schema and asks for an update of embarch-ui (120) |
 

@@ -33,7 +33,7 @@ Spans `embarch-atlas`, `embarch-desk`, `embarch-core`, `embarch-api` and this re
 
 | Sub-project | Work |
 |---|---|
-| `embarch-atlas` | Plane tags and per-plane staleness; mention matching and claim records; the `design-vs-hardware` check; rework overlays, units, revisions; module cards with range replay; the platform checks; the external-interface extractor and check; the measured write-back; a check catalogue rendered from the check registry; a netlist-export reader for other EDA tools; a public end-to-end example; the README's "Before you start" block |
+| `embarch-atlas` | Plane tags and per-plane staleness; mention matching and claim records; the `design-vs-hardware` check; rework overlays, units, revisions; module cards with range replay; the platform checks; the external-interface extractor and check; a check catalogue rendered from the check registry; a netlist-export reader for other EDA tools; a public end-to-end example; the README's "Before you start" block |
 | `embarch-desk` | A route serving an issue's or PR's full text, comments and `updatedAt` from its cache; a Slack connector scoped to channels the engineer picks; the Slack-to-Linear draft |
 | `embarch-core` | The MCU's unique ID available to a client, if it is not already (checked when units start) |
 | `embarch-api` | The live-log line the measured write-back takes as its receipt (the HIL proposal's live-log writer) |
@@ -47,7 +47,7 @@ Spans `embarch-atlas`, `embarch-desk`, `embarch-core`, `embarch-api` and this re
 
 The rest is recommended and not yet answered:
 
-2. **The measured write-back**, which the HIL proposal's Live phase waits on.
+2. **The measured write-back: landed** (the atlas repo's `DESIGN.md`, "Measured"); the number is kept so later references to steps 3–7 stay true.
 3. **Plane tags on every existing check**, per-plane staleness and the check catalogue.
 4. **Hardware revisions, reworks and units**, and the netlist-export reader.
 5. **Module cards with range replay.**

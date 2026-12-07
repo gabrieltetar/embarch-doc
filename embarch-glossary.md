@@ -64,3 +64,5 @@ The load-bearing terms used across every doc in this repo. **This doc restates n
 | **neighbour table** | Each entity's pointers along fixed moves, per atlas. **The Atlas tab's keys and an LLM agent's `near` read the same rows** | [atlas map](embarch-atlas/design/map.md) |
 | **activity** | A firmware entry point and the path the image allows from it. **Its name is a product claim, its presence a fact of one build** | [atlas map](embarch-atlas/design/map.md) |
 | **ghost** | A removed part or group drawn where it last stood, while the map shows what changed since a base atlas | [atlas map](embarch-atlas/design/map.md) |
+| **portal** | One side of a mated connector pair, drawn as a tile that leads to the far side: another board of the product, or another module of the same design in a stack | [atlas map](embarch-atlas/design/map.md) |
+| **unit-to-unit interface** | The mating between one side of a module and the opposite side of the next identical module in a stack | [atlas map](embarch-atlas/design/map.md) |

@@ -16,7 +16,7 @@ embarch/
 ├── embarch-api/            embarch-ui/           (implemented)
 ├── embarch-study-designer/ embarch-outpost/      (implemented)
 ├── embarch-dev-bench/      embarch-chat/         (implemented)
-├── embarch-umbrella/       embarch-atlas/        (paused, no repo)
+├── embarch-umbrella/       embarch-atlas/        (implemented; atlas repo public)
 ├── embarch-smp/            (planned, repo created)
 ├── embarch-desk/           (implemented)
 ├── embarch-fleet/          the agent fleet's own repo: its rules, scripts and

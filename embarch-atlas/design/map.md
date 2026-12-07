@@ -46,6 +46,10 @@ The **origin** is the MCU (owner, 2026-12-05): the top-left corner of its featur
 
 An **activity**, `act:<slug>`, is one entry point, or the functions of one state, or every command under one shell root, with the path the image allows from it and a mechanical sentence the rules write. Its name is a product claim in `features.json` `activities[]`; whether a build has it is a per-atlas fact (`absent_claims`). Not-done findings run at `info`: `driver-bench-only` (G13), `state-starts-nothing` (G14), `handler-calls-nothing` (G15), `driver-unreached` (G16), and, with no gap, `api-ambiguous`, `object-no-reader`, `object-no-writer`, `activity-no-requirement` and `feature-no-activity`. `DESIGN.md`, "The flow file".
 
+## Portals, supply tracing, variants
+
+*Built on `feature/atlas-next-stretch-second`, the second product's branch, which merges into this one before landing.* A mated connector pair becomes two **portals** (`portal:<board>:<ref>`, `graph.json` `portals[]`): each side a tile leading to the far side, another board of the product or, for a stack of identical modules, another module of the same design; the neighbour table gains `across`, and a chain stage or hop may be a portal (owner's concept, 2026-12-06). Supply tracing proves a rail's source past a power inductor (a converter's output), from a connector on the net, from a gate-driven FET, and through a diode OR, a pass switch or a divider (`fed_from[]`); a bus several groups drive lists its `drivers[]` instead of crediting the first found, and a supply question offers candidate groups with a `feed` or `bus` answer. A feature carries `variant` when it is fitted on some builds only, and `elsewhere[]` when another target of the repository drives it and this build does not. `DESIGN.md`, "Portals" and "Supplies".
+
 ## The files
 
 | File | Scope, owner | Written by |
