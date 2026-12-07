@@ -98,6 +98,9 @@ Arm a Monitor on the progress files when the agents start: one line per mileston
 | A relative `git -C … worktree add` path put two worktrees inside a main clone | Absolute worktree paths (§5 step 3) |
 | Questions arrived from five agents one at a time | One `questions.md`, asked at two gates (§4 step 7) |
 | The red team found seven build-blockers in a design the critic had passed | Critic, then red team, before any build (§4 steps 5a–5b) |
+| An owner's answer named a rail's input pin as its source | Check an answer against the netlist before recording it; show the conflict and let the owner withdraw it |
+| "Find it yourself" came back as an answer | Trace it from the documents and record it as derived, for a yes or no, never as the owner's word |
+| The engineer's tracked hardware issues held what the atlas should have caught | Seed a hardware pass's evaluation with them, read-only |
 
 ## 10. What the pass must never do
 
