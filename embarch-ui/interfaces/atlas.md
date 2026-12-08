@@ -2,9 +2,9 @@
 
 **Status:** active, 2026-10-01.
 
-Reference for [decisions/atlas-tab.md](../decisions/atlas-tab.md) (52-54, 118-125) and [decisions/atlas-rule-check.md](../decisions/atlas-rule-check.md) (126-128). Index: [../interfaces.md](../interfaces.md).
+Reference for [decisions/atlas-tab.md](../decisions/atlas-tab.md) (52-54, 118-125), [decisions/atlas-rule-check.md](../decisions/atlas-rule-check.md) (126-128) and [decisions/atlas-code-plane.md](../decisions/atlas-code-plane.md) (129-135). Index: [../interfaces.md](../interfaces.md).
 
-The tab's two scripts, `/atlas.js` (the layered view and the shared inspector) and `/atlas-map.js` (the map of a file with a `map`), are compiled into the binary like every asset. `#atlas?focus=<address>` and its parameters (121), `cfg` (127) and `panel` (126) among them, are a fragment and never reach the server. A hardware configuration other than the primary is fetched as its patch (127); the map itself is `graph.json`, and no query or config key is added for it.
+The tab's three scripts, `/atlas.js` (the layered view and the shared inspector), `/atlas-map.js` (the map of a file with a `map`) and `/atlas-planes.js` (the firmware planes' registry, 132), are compiled into the binary like every asset. `#atlas?focus=<address>` and its parameters (121), `cfg` (127) and `panel` (126) among them, are a fragment and never reach the server. A hardware configuration other than the primary is fetched as its patch (127); the map itself is `graph.json`, and no query or config key is added for it.
 
 Under `/api/atlas`, all `GET`, all files in the open project (`404` naming the project control when none is open). Ids are validated before they touch the filesystem (`<target>@<hex>`; a doc id has no separators).
 
