@@ -20,9 +20,9 @@ The code plane, from the fields `graph` writes when the atlas has a `flow.json`;
 
 **The roster** (134) closes the origin tile's panel: the threads whose priority the image states, sorted, each basis on hover; "priority not read"; "Objects no one feature owns", the firmware's own, then "+ n in the SDK"; init in order; the coverage line.
 
-**Selecting** a state highlights the rows it starts, a thread its activities, and hides nothing. A row, a mark and a card carry their reach class in their own colour. The atlas's lenses Bench only and Unreached are listed as chips, but turning one on marks nothing yet, and neither do changed activities and threads under the `changed` lens ([open.md](../open.md)).
+**Selecting** a state highlights the rows it starts, a thread its activities, and hides nothing. A row, a mark and a card carry their reach class in their own colour. The lenses Bench only and Unreached stroke their activities' strip marks and rows, their cards and the cards' footprints in the warning colour, and dim every other card. Under **Changed since**, an added or renamed activity's mark and row are stroked, a renamed one's mark titled "renamed from …"; a removed activity stays as a struck mark in its strip; added, renamed and removed threads are marked in the origin's roster.
 
-**Keys.** `[` and `]` read `below` and `above` here too, and `.` follows a `next` pointer across a chain hop nothing closes, which the atlas marks `⌿`. A break pointer (`[null, "<class>: <words>", "⌿"]`) lands nowhere: the selection stays, and the hint says the table has no such move.
+**Keys.** `[` and `]` read `below` and `above` here too, and `.` follows a `next` pointer across a chain hop nothing closes, which the atlas marks `⌿`. A break pointer (`[null, "<class>: <words>", "⌿"]`) lands nowhere: the selection stays, and the hint shows the break's mark and words, such as "⌿ no-device: reaches no device the image names".
 
 ## Verified
 

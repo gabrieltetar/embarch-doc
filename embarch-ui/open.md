@@ -18,8 +18,4 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
 
 - **The configuration bar has no "All configurations" panel, no keys, and no configuration as a changed-since base** (127). `hardware.matrix` already serves the panel's two tables (reworks by revision, one row per computed configuration), but nothing draws them; the keys the design proposed for the bar are not bound; decision 123's picker lists atlases, not this atlas's configurations; and a floor-level tile shows no pip for a rework that touches it. **Trigger:** the owner's first use of the bar on a real atlas with reworks.
 
-- **On the code plane two lenses and a change mark nothing** (129–135). The atlas serves Bench only and Unreached with their activities, cards and footprints, and the `changed` lens with added and renamed activities and threads; the tab lists the chips and draws no mark for any of them, and no browser drive turns one on. **Trigger:** the first look at the code plane that needs one.
-
-- **A break says only that the move is missing.** `[` or `]` on a break pointer keeps the selection and hints "no … in the neighbour table"; the break's words (`vocab.break`) are not shown. **Trigger:** the binding plane drawn, where most breaks sit.
-
 - **At the whole floor a strip's marks are 5 units wide** and read as a count rather than one tick per activity (the owner's first look at the code plane). **Trigger:** his call.
