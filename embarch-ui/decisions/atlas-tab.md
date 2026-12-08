@@ -4,7 +4,7 @@
 
 A sixth tab that draws the open project's `embarch-atlas` output: firmware modules, the MCU's peripherals and pins, and every part on every board, as one stacked map; since schema 2, the product cut into features over its schematic. The research it folds in was `embarch-atlas/research/06-ui-concept.md`; git holds it. The map's backend: [embarch-atlas/design/map.md](../../embarch-atlas/design/map.md).
 
-Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md).
+Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md). Schema 4's rule check and hardware configurations: [atlas-rule-check.md](atlas-rule-check.md).
 
 ### 52 — An SVG stack map that draws a file the atlas writes, and decides nothing
 
