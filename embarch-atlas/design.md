@@ -36,6 +36,10 @@ A standard's requirement record may carry a `fw_check`: inputs read from the bui
 
 `scripts/replay.py` in the `embarch-atlas` repo scans a project's Claude Code transcripts for the shell calls a lookup replaces (a table of named patterns: `grep` over a `.config`, `diff` of two such greps), re-runs each read-only against the current build dir, runs the mapped lookup with its pages followed against a temporary copy of the atlas dir, and prints calls and characters before and after, numbers only. It is not a CLI verb or an MCP tool, because it reads private transcripts; it never executes a recorded command, only an argument vector rebuilt from a matched pattern. The rule is in the repo's `DESIGN.md`, "The replay harness".
 
+## Measuring an LLM agent's answers
+
+[design/agent-eval.md](design/agent-eval.md): `scripts/agent_eval.py`, the same golden question to fresh headless sessions with and without the atlas, graded against the primary sources in a sandbox that hides the answers; the arms, the golden set, the graders and the judge, and the first run's numbers.
+
 ## Pages of any PDF as images
 
 `pdf pages <file> [--pages 4-7] [--dpi 80] [--tiles COLSxROWS] [--crop X,Y,W,H] [--out dir]` renders a page range of any PDF, with or without a text layer, to PNGs in a scratch directory the image `Read` tool opens at its default settings. It needs no atlas and no imaging library, only poppler (`pdfinfo`, `pdftotext`, `pdftoppm` with its `-x -y -W -H` crop). Per page it first prints whether a usable text layer exists (at least 40 non-space characters), so a caller reads `pdftotext` when it can, then one line per PNG: page, tile, pixel size, path. `--crop` is in PDF points from the displayed page's top-left; tiles divide the crop evenly, the last column and row taking the remainder. Not an MCP tool. Detail: the repo's `DESIGN.md`.
