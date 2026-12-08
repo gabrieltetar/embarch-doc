@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-10-30.
 
-What the chat reads out beside the conversation: time, the cache line and the plan's usage, copying and export, how a long chat stays fast, bench results as cards and atlas citations as links.
+What the chat reads out beside the conversation: time, the cache line and the plan's usage, copying and export, how a long chat stays fast, bench results as cards, atlas citations as links and atlas addresses as preview chips.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md).
 
@@ -37,3 +37,7 @@ An `embarch-api` build, flash, bootload, study or `serial_log` result becomes pa
 ### 16 — Atlas citations become links
 
 `atlas-use` cites every hardware fact as `<doc_id> p<N>` or `<board>:<ref>`, and in a repo with an `embarch/atlas` (the nearest above the chat's folder, else the main clone's when the chat is in a linked worktree, found from its `.git` file) each opens in the editor: that page's text (the document's card when the page has none), or the line naming the ref in the board's nets or parts. **Rejected:** a hardware pane for the open file (a second Atlas tab), plain text.
+
+### 127 — An atlas address in a reply is a preview chip: one click shows the atlas's card, a second opens the tab
+
+An atlas address in prose or a code span, a `#atlas?` map link and the subject of a `map_link`, `why`, `group`, `near` or `card` step become a chip, `◈ <label>[ · <net>][ <mark>]`, **only when the chat folder's current atlas holds the address**: the host reads its `near.json` and `flight.json` once per change and hands the page that index (16's rule: text that merely looks like an address stays text). **The first click** runs `embarch-atlas card <address> --json` in the chat's folder, no shell, and shows the card under the chip, its crop an inert `data:` image; a slow, failing or too-old command gives "no preview: <reason>" and Open. **The second click**, on the crop or Open, builds the UI address from the validated ids, never from the text, starts `embarch-ui.service` if it is stopped, and opens the browser only when `GET /api/atlas` lists the atlas, else says why in one line. A `<board>:<ref>` citation keeps 16's file link. Owner, 2026-12-06: "one click expands, another click opens it in the atlas UI". *Rejected:* a crop from embarch-ui (the wrong board when it has another project open, none when stopped); a card before a click.

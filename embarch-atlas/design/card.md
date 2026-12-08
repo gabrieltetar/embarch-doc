@@ -1,6 +1,6 @@
 # embarch-atlas: design, the card and the board side
 
-**Status:** active, 2026-12-08. Split by mission from [design.md](../design.md), which stays the index. The detail is in the `embarch-atlas` repo's `DESIGN.md`, "The card" and "The side of the board". Unresolved: [open.md](../open.md).
+**Status:** active, 2026-12-08. Split by mission from [design.md](../design.md), which stays the index. The detail is in the `embarch-atlas` repo's `DESIGN.md`, "The card" and "The side of the board"; the chat's preview chip shows it ([embarch-chat decision 127](../../embarch-chat/decisions/readouts.md)). Unresolved: [open.md](../open.md).
 
 ## One entity as a glance
 
