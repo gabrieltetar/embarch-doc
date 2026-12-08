@@ -8,7 +8,7 @@
 
 - **A**, documents: the firmware repository at the atlas's pinned commit, the documents, and the pinned build's `.config`, `zephyr.dts` and `compile_commands.json`.
 - **B**, the atlas: A plus the atlas folder, its MCP lookups without `near`, `product` and `chain`, and `MAP.md` and the `atlas-use` skill text injected into the system prompt, so a run does not depend on which memory files a stripped session loads.
-- **C**, neighbours: B plus those three organizer lookups, found from their descriptions alone.
+- **C**, neighbours: B plus those three organizer lookups, offered through their tool descriptions alone.
 - **C2**: C plus one system-prompt paragraph naming the three and when to use them, run only when asked.
 
 An arm that is not ready refuses the whole run before any session starts, naming each missing piece, and every run checks the lookups its session was really offered.
@@ -44,7 +44,7 @@ Pairs read Sonnet, Opus.
 - **The atlas lifted the cheaper model from 80.5 % to 92.0 %**, at a lower median cost a run and 9 seconds a correct answer against 16; the largest gains were circuit purpose and part values. On the no-leak questions, whose answer the repository does not state (82 runs a model), it went from 78.0 % to 90.2 %.
 - **The stronger model was at 97.7 % without it**, and 95.4 % with it; on the no-leak questions, 96.3 % and 90.2 %. Over both models, A to B fixed 26 paired runs and broke 10.
 - **The atlas brought wrong answers under a trusted label**, 7 and 3 in arm B, against the stretch's E1 bar of none.
-- **The organizer's lookups were never called**: `near`, `product` and `chain` had no call in arm C's 348 runs, which found them from their descriptions, nor in C2's 20 runs, whose system prompt named them. So B and C differ by nothing an agent used: 8 runs fixed, 9 broken.
+- **The organizer's lookups were never called**: `near`, `product` and `chain` had no call in arm C's 348 runs, which offered them through their tool descriptions alone, nor in C2's 20 runs, whose system prompt also named them. So B and C differ by nothing an agent used: 8 runs fixed, 9 broken.
 - The same verdict in every repeat held on 92 to 98 % of questions, except Sonnet without the atlas, at 78 of 87, under the 90 % that asks for more repeats.
 
 **A rerun is pending** ([open.md](../open.md)); these are the first run's numbers.
