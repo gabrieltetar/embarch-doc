@@ -82,4 +82,4 @@ A product claim and a build fact never share a file. Every file but `chain.json`
 
 ## Not built
 
-The binding and product planes drawn, the core sample across all five planes, per-plane staleness and mentions of entities in design documents are in the stretch proposal. `dormant-has-driver` is listed as not run in `DESIGN.md`, "The flow file". An entry point has no address of its own yet (`ent:<kind>:<stem>.<fn>` is planned), so an activity is followed across builds by its id and its entry functions ([firmware-planes.md](firmware-planes.md)).
+The binding and product planes drawn, the core sample across all five planes, per-plane staleness and mentions of entities in design documents are in the stretch proposal. `dormant-has-driver` is listed as not run in `DESIGN.md`, "The flow file". An entry point's address is `ent:<kind>:<stem>.<fn>`, with `@<device|state|command|object>` added only when one function repeats and `~n` only for true twins; a renamed activity keeps its claims through `aliases[]`, and `embarch-atlas activity follow` moves them ([firmware-planes.md](firmware-planes.md)).
