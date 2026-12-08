@@ -1,0 +1,9 @@
+# embarch-atlas: design, the firmware planes
+
+**Status:** active, 2026-12-08. Split by mission from [map.md](map.md), which keeps the map's floor, the organizer and the neighbour table; [design.md](../design.md) stays the index. The detail of every section is in the `embarch-atlas` repo's `DESIGN.md`, under the section this file names.
+
+## The firmware plane: `flow.json` and activities
+
+`atlases/<id>/flow.json` says what the firmware image holds, read from the build's ELF alone, by rule: entry points (threads, init entries, state-machine states, shell commands, interrupts, table callbacks, work and timer handlers), API calls closed through inlined wrappers to an exact device or a bounded set, kernel-object flows between writers and readers, reach classes (`product`, `bench-only`, `init-only`, `unreached`), declared periods ("declares 10 s", never "runs every 10 s"), what each state starts, and who touches each register block. No ELF, no file. **A path the image allows is not a path taken.** `chain.json` continues past the driver with four link kinds (`api`, `entry`, `msg`, `callback`) that never feed homes, feature links, hops or a moved home's reason, so a shared ADC moves no group.
+
+An **activity**, `act:<slug>`, is one entry point, or the functions of one state, or every command under one shell root, with the path the image allows from it and a mechanical sentence the rules write. Its name is a product claim in `features.json` `activities[]`; whether a build has it is a per-atlas fact (`absent_claims`). Not-done findings run at `info`: `driver-bench-only` (G13), `state-starts-nothing` (G14), `handler-calls-nothing` (G15), `driver-unreached` (G16), and, with no gap, `api-ambiguous`, `object-no-reader`, `object-no-writer`, `activity-no-requirement` and `feature-no-activity`. `DESIGN.md`, "The flow file".

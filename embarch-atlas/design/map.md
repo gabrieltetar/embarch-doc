@@ -40,11 +40,9 @@ The **origin** is the MCU (owner, 2026-12-05): the top-left corner of its featur
 
 **Changed since**: `atlases/<id>/changes.json` holds, by address, what changed against a base atlas (`--base`, else the newest older one): parts, nets, groups, homes moved with the chain link that vanished or appeared as the reason, feature and chain links, supplies, peripherals, hops, tile moves, and problems by a stable key; a different tool version is the first warning. `graph.json` carries it as `changes`, a `changed` lens, and `map.ghosts[]`: a **ghost** is a removed part or group drawn at its tombstone, the place `map_layout.json` keeps for five builds. `DESIGN.md`, "Changed since".
 
-## The firmware plane: `flow.json` and activities
+## The firmware plane
 
-`atlases/<id>/flow.json` says what the firmware image holds, read from the build's ELF alone, by rule: entry points (threads, init entries, state-machine states, shell commands, interrupts, table callbacks, work and timer handlers), API calls closed through inlined wrappers to an exact device or a bounded set, kernel-object flows between writers and readers, reach classes (`product`, `bench-only`, `init-only`, `unreached`), declared periods ("declares 10 s", never "runs every 10 s"), what each state starts, and who touches each register block. No ELF, no file. **A path the image allows is not a path taken.** `chain.json` continues past the driver with four link kinds (`api`, `entry`, `msg`, `callback`) that never feed homes, feature links, hops or a moved home's reason, so a shared ADC moves no group.
-
-An **activity**, `act:<slug>`, is one entry point, or the functions of one state, or every command under one shell root, with the path the image allows from it and a mechanical sentence the rules write. Its name is a product claim in `features.json` `activities[]`; whether a build has it is a per-atlas fact (`absent_claims`). Not-done findings run at `info`: `driver-bench-only` (G13), `state-starts-nothing` (G14), `handler-calls-nothing` (G15), `driver-unreached` (G16), and, with no gap, `api-ambiguous`, `object-no-reader`, `object-no-writer`, `activity-no-requirement` and `feature-no-activity`. `DESIGN.md`, "The flow file".
+Moved verbatim to [firmware-planes.md](firmware-planes.md): `flow.json`, activities and the not-done findings.
 
 ## Portals, supply tracing, variants
 
