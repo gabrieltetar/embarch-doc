@@ -6,7 +6,7 @@
 
 ## The map, the organizer and the firmware plane
 
-Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the thirty-seven lookups. [design/firmware-planes.md](design/firmware-planes.md): `flow.json` and activities.
+Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the forty-four MCP tools. [design/firmware-planes.md](design/firmware-planes.md): `flow.json` and activities.
 
 ## The rule check and hardware configurations
 
