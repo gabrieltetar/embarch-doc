@@ -16,7 +16,7 @@ At Z0 a feature's name is drawn first, on up to two lines. A top-level tile in a
 
 ### 131 — A peripheral block is named after its devicetree node, cut at 24 characters
 
-A block shows the atlas's `name` for it, the node's first label and class (`i2c21 · I2C`), at most 24 characters on the map (owner, 2026-12-07: "1, cap"). The whole name is in the tooltip and the panel, beside the vendor's name, which search finds. *Why:* the vendor's file names an instance that shares its address after one peripheral, so a block read "UARTE21" over an I2C controller; and a long class word had widened every block under one parent. *Rejected:* the vendor's instance name; the whole node name on the map.
+A block shows the atlas's `name` for it, the node's first label and class (`i2c21 · I2C`), at most 24 characters on the map (owner, 2026-12-07: "1, cap"). The whole name is in the tooltip and the panel, where the vendor's name stands beside it; search finds the vendor's name. *Why:* the vendor's file names an instance that shares its address after one peripheral, so a block read "UARTE21" over an I2C controller; and a long class word had widened every block under one parent. *Rejected:* the vendor's instance name; the whole node name on the map.
 
 ### 132 — The code plane is drawn by a planes registry, and the tab still opens on the feature plane
 
