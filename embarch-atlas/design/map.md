@@ -64,7 +64,7 @@ An **activity**, `act:<slug>`, is one entry point, or the functions of one state
 | `atlases/<id>/organize.json` | one build | `join` and the story verbs: hops, tier hints, unused, checks, questions |
 | `atlases/<id>/near.json` | one build | `graph`, after the layout |
 | `atlases/<id>/changes.json` | one build | `join` or `graph`, against the base |
-| `atlases/<id>/graph.json` | one build | `graph`: schema 3, everything the tab draws |
+| `atlases/<id>/graph.json` | one build | `graph` at schema 3, then `join` at schema 4 ([rule-check.md](rule-check.md)): everything the tab draws |
 
 A product claim and a build fact never share a file. Every file but `chain.json` and `map_layout.json` has a JSON Schema under the repo's `schemas/`.
 
@@ -72,7 +72,7 @@ A product claim and a build fact never share a file. Every file but `chain.json`
 
 **An address** is a kind prefix and the atlas's own key: `hw:`, `net:`, `pad:`, `pin:`, `periph:`, `code:`, `ext:`, `grp:`, `feat:`, `dt:`, `req:`, `prob:`, `trail:`, `act:`. `#atlas?focus=<address>` opens the tab on any of them; a `prob:` number is good for its own atlas only.
 
-**`graph` computes every position**; the tab adds a footprint's origin to a relative one. A **footprint** is the one rectangle a feature or group has on every plane. Positions are kept across rebuilds (`map_layout.json`): firmware text sizes nothing, a part that grows moves itself and never its neighbours, and a footprint more than 25 % larger than its content shrinks once. Zoom levels Z0 to Z3 name the tokens each level draws, per tier on the first screen; lenses `proposed`, `not-grouped`, `test-points` and `changed` are computed here. Schema 2 added the map, schema 3 the organizer (story, tiers, zones, origin, the chain ribbon, the panel, `near`, `changes`). `DESIGN.md`, "The map layout", "`graph.json` schema 2", "The organizer's contract".
+**`graph` computes every position**; the tab adds a footprint's origin to a relative one. A **footprint** is the one rectangle a feature or group has on every plane. Positions are kept across rebuilds (`map_layout.json`): firmware text sizes nothing, a part that grows moves itself and never its neighbours, and a footprint more than 25 % larger than its content shrinks once. Zoom levels Z0 to Z3 name the tokens each level draws, per tier on the first screen; lenses `proposed`, `not-grouped`, `test-points` and `changed` are computed here. Schema 2 added the map, schema 3 the organizer (story, tiers, zones, origin, the chain ribbon, the panel, `near`, `changes`), schema 4 the rule check and hardware configurations ([rule-check.md](rule-check.md)). `DESIGN.md`, "The map layout", "`graph.json` schema 2", "The organizer's contract".
 
 **Thirty-five lookups**: the twenty-three before the map, then `group`, `feature`, `why`, `map_link`, then `near`, `product`, `chain`, `story_questions`, `story_answer`, then `activity`, `threads`, `flow`. A drafted name, purpose, home or link never prints without "(proposed, `<prov>`)". `map_link` writes the tab's link and the why ladder the engineer will see; a mismatch row carries its entity and a `#atlas?focus=` link. Coverage checks (`part-not-grouped`, `group-unassigned`, `feature-no-module`, ...) and the organizer's checks list at `info`. `MAP.md` opens its map section with what the product is for, then the features matrix and "What the firmware does", inside its 5K budget.
 

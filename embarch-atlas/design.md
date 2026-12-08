@@ -1,12 +1,16 @@
 # embarch-atlas: design
 
-**Status:** active, 2026-11-23. This doc is the source of truth for the decisions it states below; the `embarch-atlas` repo's `DESIGN.md` (a long working draft, dated 2026-09-30, which still says it will move here) carries the detail each section points at, and it is the code's own reference. The repo is public on GitHub. The human surface is [embarch-ui decisions 52-54 and 118-123](../embarch-ui/decisions/atlas-tab.md).
+**Status:** active, 2026-11-23. This doc is the source of truth for the decisions it states below; the `embarch-atlas` repo's `DESIGN.md` (a long working draft, dated 2026-09-30, which still says it will move here) carries the detail each section points at, and it is the code's own reference. The repo is public on GitHub. The human surface is [embarch-ui decisions 52-54 and 118-125](../embarch-ui/decisions.md); unresolved: [open.md](open.md).
 
 **[`research/`](research/) is still raw intake, not folded:** the landscape survey (five notes, 2026-09), findings and not decisions, deleted once the design that consumes them is written; [its README](research/README.md) records the scope the survey was run under. The repo has its own `research/` of document-pipeline notes, separate from this one. See [embarch.md](../embarch.md) §2 for the suite lineage (the original `gabrieltetar/embarch` C#/WPF static-analysis GUI) and §3 for its one-line purpose. [suite/roadmap.md](../suite/roadmap.md) says where it sits in the suite's plan.
 
 ## The map, the organizer and the firmware plane
 
 Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, `flow.json` and activities, the per-build files, and the thirty-five lookups.
+
+## The rule check and hardware configurations
+
+[design/rule-check.md](design/rule-check.md): the rule registry, the violation ledger and its states (`fixed` among them), the electrical, computed and firmware-coverage rules, recorded issues, `[rules]`, the severity gate, waivers, `drc` and `graph.json` schema 4. [design/hardware-configs.md](design/hardware-configs.md): board revisions, reworks, variants, configurations and units, the effective netlist, the absorb check, the configuration driver and its measured cost, and lookups that name their configuration.
 
 ## Which image the build describes
 
