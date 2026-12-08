@@ -8,4 +8,6 @@ Unresolved only. Current truth: [design.md](design.md), the index, and its [rule
 
 - **No rework's fix has been checked on a board in hand.** `fixed` is computed from the schematic and the operations the engineer confirmed; nothing measures a reworked board. **Trigger:** the bench day that declares a dev kit's jumpers as a unit's configuration (B4 in [the stretch proposal](../embarch-atlas-stretch-proposal.md)).
 
+- **Work in flight does not reach two readers.** An activity claim a build lacks (`flow.json` `absent_claims`) does not say "in flight on `<ref>`" when a branch adds it, and `status` has no line for a stale `flight.json`; every other reader rebuilds a stale one before it prints ([design/work-in-flight.md](design/work-in-flight.md)). **Trigger:** the first session that needs either.
+
 - **Over MCP, only `connected` answers for a configuration other than the primary.** Every other tool reads the primary's view; another configuration's answer needs `q --config` on the CLI. **Trigger:** the first session that needs one over MCP.

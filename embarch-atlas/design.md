@@ -6,11 +6,15 @@
 
 ## The map, the organizer and the firmware plane
 
-Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the thirty-five lookups. [design/firmware-planes.md](design/firmware-planes.md): `flow.json` and activities.
+Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the thirty-six lookups. [design/firmware-planes.md](design/firmware-planes.md): `flow.json` and activities.
 
 ## The rule check and hardware configurations
 
 [design/rule-check.md](design/rule-check.md): the rule registry, the violation ledger and its states (`fixed` among them), the electrical, computed and firmware-coverage rules, recorded issues, `[rules]`, the severity gate, waivers, `drc` and `graph.json` schema 4. [design/hardware-configs.md](design/hardware-configs.md): board revisions, reworks, variants, configurations and units, the effective netlist, the absorb check, the configuration driver and its measured cost, and lookups that name their configuration.
+
+## Work in flight
+
+[design/work-in-flight.md](design/work-in-flight.md): what the firmware repository's unmerged branches add, read from local refs and git objects, never fetched and never built unless asked; the ref states, the `path`, `text` and `built` rungs, a broken hop answered "in flight on branch X", the `flight` lookup and the overlay the tab draws.
 
 ## Which image the build describes
 
