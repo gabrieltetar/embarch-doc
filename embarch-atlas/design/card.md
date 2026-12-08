@@ -1,6 +1,6 @@
-# embarch-atlas: design, the card
+# embarch-atlas: design, the card and the board side
 
-**Status:** active, 2026-12-08. Split by mission from [design.md](../design.md), which stays the index. The detail is in the `embarch-atlas` repo's `DESIGN.md`, "The card".
+**Status:** active, 2026-12-08. Split by mission from [design.md](../design.md), which stays the index. The detail is in the `embarch-atlas` repo's `DESIGN.md`, "The card" and "The side of the board". Unresolved: [open.md](../open.md).
 
 ## One entity as a glance
 
@@ -11,7 +11,7 @@
 | Head | label, kind and a title (a part's role sentence, a group's or feature's purpose tagged when drafted, a net's kind and size); the atlas and its commit, the stale reasons and each source plane's state |
 | Why | the why ladder's top rung first, at most five lines, each with its provenance and cite |
 | Probing | for a part, a net or an MCU pin: the net and its kind; the other part pins on it, six and then a count; the MCU pin and peripheral it reaches, directly or through its group's ports, with the pin's function and devicetree node; the nearest ground test point on the same board, or a sentence that there is none; the three nearest parts on the same schematic sheet; quirk and limit records naming it, with cites |
-| Side | top or bottom and the nearest parts on the same side, once a placement file was read; else "not known: the atlas has read no board layout" |
+| Side | top or bottom and the three nearest parts on the same side in mm, once a placement file was read (below); else "not known: the atlas has read no board layout" |
 | In flight, problems | the in-flight lines with their tag; the first two problems marking it |
 | Actions | `open`, the tab's `#atlas?focus=&mark=&atlas=&note=` fragment; `board_entry`, the board file line naming it |
 
@@ -24,3 +24,9 @@
 **No card file is precomputed**: the command answers in about 0.2 s on a 160-part private atlas and 0.65 s on a 2,000-part synthetic board [measured 2026-12-06], inside the chip's first click.
 
 *Rejected:* embarch-ui painting the crop (a second painter in a binary that only serves files, the wrong board when the UI has another project open, nothing with it stopped); the chat drawing `graph.json` itself (a third copy of the drawing rules); the live tab in a frame (frame permission in a page that allows none, and the UI up on the right project); a screenshot from a headless browser (seconds a card); crops precomputed by `graph`, kept as the answer had the first click measured too slow.
+
+## The side of the board
+
+The atlas read no board layout, so top or bottom was not a fact it had, and it is the first thing a hand with a probe needs. **Pick-and-place ingest was built in the same round as the card** (owner, 2026-12-06: "Yes right now"). `[[boards]] placement` in `atlas.toml` names the board's pick-and-place (centroid) export in the project's sources folder, the plain file every EDA tool writes: an Altium-style CSV with metadata lines before its header, a KiCad `.pos`, comma, semicolon or tab separated; units from the value, the column header or a `Unit =` line, millimetres by default. `join` reads it again whenever its hash moves, and `embarch-atlas placement [--board <label> --file <file>]` reads one by hand.
+
+It writes `boards/<label>/placement.json`, derived: per designator its side, x and y in mm and rotation, the source file and its hash, the board's bounding box, and `not_in_netlist[]` and `not_placed[]`. A file with no layer column takes every part as top and says so. The card then prints "Side: bottom; nearby on the board, same side: R1 (1.1 mm), …" and its crop gains the board's outline with the part and its side. A designator in one file and not the other is the check `placement-netlist-differ`, at `info` (a fiducial has no net and is expected there); with no placement file the check is "not run" with its reason, and the card says "not known".

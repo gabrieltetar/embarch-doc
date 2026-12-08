@@ -59,6 +59,7 @@ Moved to [firmware-planes.md](firmware-planes.md): `flow.json`, activities, the 
 | File | Scope, owner | Written by |
 |---|---|---|
 | `boards/<label>/roles.json` | per board, derived | `join`, `groups rules` |
+| `boards/<label>/placement.json` | per board, derived | `join` and `placement`, from the board's pick-and-place export ([card.md](card.md)) |
 | `boards/<label>/groups.json` | per board, engineer | the rule merge, `groups ingest`, `declare-group`, the round's answers |
 | `features.json` | product, engineer | `features ingest`, `activity ingest`, `declare-feature`, `declare-activity`, the round's answers |
 | `story.json` | product, engineer | `story ingest`, `story answer`, `story confirm`, `declare-story` |

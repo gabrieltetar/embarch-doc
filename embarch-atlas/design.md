@@ -18,7 +18,7 @@ Moved to [design/map.md](design/map.md): part roles and circuit groups, features
 
 ## The card
 
-[design/card.md](design/card.md): `card`, one entity as a glance for probing it, text for an LLM agent and text with a small SVG crop for the chat; its blocks, the crop's closed token list and its measured time.
+[design/card.md](design/card.md): `card`, one entity as a glance for probing it, text for an LLM agent and text with a small SVG crop for the chat; its blocks, the crop's closed token list and its measured time; and the side of the board, read from a pick-and-place export.
 
 ## Which image the build describes
 

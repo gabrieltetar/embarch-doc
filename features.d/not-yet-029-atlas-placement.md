@@ -1,0 +1,1 @@
+| Atlas board side: a board's pick-and-place export read into `placement.json` (side, position, rotation), the card's "Side" line and board inset, and `placement-netlist-differ` at info ([design](../embarch-atlas/design/card.md)) | Built — fixture files only; **no real board's placement file read yet** | unit | — |
