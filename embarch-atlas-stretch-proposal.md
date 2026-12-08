@@ -2,7 +2,7 @@
 
 **Status:** proposal, 2026-12-04.
 
-Spans `embarch-atlas`, `embarch-ui`, `embarch-core`, `embarch-dev-bench` and this repo. **Four to six weeks of Build: LLM agents use the atlas daily and trust it, it is reworked into planes, and it is drawn as a multi-plane map, the schematic at the bottom and circuit groups under the features they serve.** The owner's answers: [notes/atlas-stretch/](notes/atlas-stretch/README.md); evidence and full units: [01-scope.md](notes/atlas-stretch/01-scope.md); the map: [02-map.md](notes/atlas-stretch/02-map.md). Each row's **From** is its ID there (`U`, `D`, `B`, `E` scope, `S` map). It re-orders [the planes proposal](embarch-atlas-planes-proposal.md), not replaces it. **The map's first stage is built and documented**: circuit groups, features, the organizer and the firmware plane's backend in [embarch-atlas/design/map.md](embarch-atlas/design/map.md), the tab in [embarch-ui decisions 118-123](embarch-ui/decisions/atlas-tab.md). What follows stays proposed.
+Spans `embarch-atlas`, `embarch-ui`, `embarch-core`, `embarch-dev-bench` and this repo. **Four to six weeks of Build: LLM agents use the atlas daily and trust it, it is reworked into planes, and it is drawn as a multi-plane map, the schematic at the bottom and circuit groups under the features they serve.** The owner's answers: [notes/atlas-stretch/](notes/atlas-stretch/README.md); evidence and full units: [01-scope.md](notes/atlas-stretch/01-scope.md); the map: [02-map.md](notes/atlas-stretch/02-map.md). Each row's **From** is its ID there (`U`, `D`, `B`, `E` scope, `S` map). It re-orders [the planes proposal](embarch-atlas-planes-proposal.md), not replaces it. **The map's first stage is built and documented**: circuit groups, features, the organizer and the firmware plane's backend in [embarch-atlas/design/map.md](embarch-atlas/design/map.md), the tab in [embarch-ui decisions 118-123](embarch-ui/decisions/atlas-tab.md). **So are the rule check and hardware configurations**, in [embarch-atlas/design/rule-check.md](embarch-atlas/design/rule-check.md) and [hardware-configs.md](embarch-atlas/design/hardware-configs.md), the tab in [embarch-ui decisions 126-128](embarch-ui/decisions.md): they deliver P1 as the rule registry (each rule's `needs` is what it reads, not yet the planes proposal's source planes), H6 and H7, and H5's units as declared. P1, H6 and H7 are gone from the tables below, and a **Needs** cell naming one is met. What follows stays proposed.
 
 ## Why
 
@@ -24,7 +24,6 @@ A unit is one repo, a worker's day or two; **(L)** splits before filing. Two atl
 | **T6** | atlas | The replay harness counts bypasses per day | — | U6 |
 | **T7** | atlas | `eval`: a golden question set per atlas; flags a wrong answer under a trusted label | T3 | U7 |
 | **T8** | atlas | Skills declare `allowed-tools`; `init` installs the bump hook unless declined | Q12 | U8 |
-| **P1** | atlas | One check registry with each check's planes; a rendered catalogue | — | U9 |
 | **P2** | atlas | Per-plane staleness: a firmware commit no longer makes schematic answers stale | P1 | U10, S7 |
 | **P3** | atlas | Mentions: entities matched as whole tokens in design documents; a `design` lookup; features mapped by mentions too | — | U11, U28 |
 | **P4** | atlas | Design notes: markdown under `sources/design/`, keyed by sha256 | P3 | U12 |
@@ -32,14 +31,12 @@ A unit is one repo, a worker's day or two; **(L)** splits before filing. Two atl
 | **P6** | atlas | Module skeletons: files, Kconfig guards and callers per module; a `module` lookup; the bump marks a changed module behind (objects, states and devices: `flow.json`) | — | U14 |
 | **P7** | atlas | Platform check: a backport the pinned base already carries | P1 | U15 |
 | **P8** | atlas | A public end-to-end example from synthetic fixtures, in CI | P5 | U16 |
-| **P9** | doc | The rest of the atlas's terms in the glossary: twins, second look, freeze and thaw, worklist, the provenance classes, mention, claim, unit, rework overlay | — | U32 |
+| **P9** | doc | The rest of the atlas's terms in the glossary: twins, second look, freeze and thaw, worklist, the provenance classes, mention, claim | — | U32 |
 | **H1** | atlas | An intake report: which reader each bench-board document needs | documents | U17 |
 | **H2** | atlas | `cad` becomes an ingest source (Altium projects) | H1 | U18 |
 | **H3** | atlas | A netlist-export reader for the one format H1 shows is needed | H1 | U19 |
 | **H4** | core | The call log carries the board's `hardware_id` | — | U20 |
-| **H5** | atlas | Units keyed by MCU unique ID; the measured receipt names its unit | H4, H6 | U21 |
-| **H6** | atlas | Board revisions, each netlist kept apart **(L)** | P2 | U22 |
-| **H7** | atlas | Rework overlays, drafted then confirmed; cut and wire first | H6 | U23 |
+| **H5** | atlas | Units keyed by the MCU unique ID Core reports, and a verb that declares one; the measured receipt names its unit | H4, H6 | U21 |
 | **H8** | atlas | Entity measurements shown; tests on Core's real call-log shape | H4 | U24 |
 | **H9** | dev-bench | The bench firmware wired for an atlas: targets, documents, golden questions | Q8, Q9, P4 | U25, S14 |
 | **V4** | ui | The side elevation shows each plane's version and staleness | P2 | S11 |
@@ -72,14 +69,14 @@ About five days, on the bench's own boards ([01 §4.6](notes/atlas-stretch/01-sc
 
 | Week | Atlas slot 1 | Atlas slot 2 | Other repos | Bench |
 |---|---|---|---|---|
-| 1 | T1, T5 | P1, P3 | D1, D3, H4 | B1; documents supplied |
+| 1 | T1, T5 | P3 | D1, D3, H4 | B1; documents supplied |
 | 2 | T2, T6 | P2, P4, H1 | D2, D4, H9 | — |
 | 3 | T3, T7 | P5, H2 or H3 | D5 | B2, B3 |
-| 4 | T4 | H6 | — | B4, B5 |
-| 5 | H5, H8 | H7 | — | B6, B9 |
+| 4 | T4 | — | — | B4, B5 |
+| 5 | H5, H8 | — | — | B6, B9 |
 | 6 | T8, P6 | P7, P8 | V4, P9 | B7, B8; exit measurement |
 
-**Cut line if the stretch runs short.** Must: T1–T3, T5–T7, P1–P3, P5, H1 with H2 or H3, H9, D1–D3. Everything else waits.
+**Cut line if the stretch runs short.** Must: T1–T3, T5–T7, P2, P3, P5, H1 with H2 or H3, H9, D1–D3. Everything else waits.
 
 ### Exit criteria, measured over the last two weeks
 
