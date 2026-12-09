@@ -29,7 +29,7 @@ A unit is one repo, a worker's day or two; **(L)** splits before filing. Two atl
 | **P4** | atlas | Design notes: markdown under `sources/design/`, keyed by sha256 | P3 | U12 |
 | **P5** | atlas | The single-member-net check and `design-vs-hardware`, proven on an invented fixture | P1, P3 | U13 |
 | **P6** | atlas | Module skeletons: files, Kconfig guards and callers per module; a `module` lookup; the bump marks a changed module behind (objects, states and devices: `flow.json`) | — | U14 |
-| **P7** | atlas | Platform check: a backport the pinned base already carries | P1 | U15 |
+| **P7** | atlas | Platform check: a backport the pinned base already carries; now U18 of [the Zephyr platform proposal](embarch-zephyr-platform-proposal.md) | P1 | U15 |
 | **P8** | atlas | A public end-to-end example from synthetic fixtures, in CI | P5 | U16 |
 | **P9** | doc | The rest of the atlas's terms in the glossary: twins, second look, freeze and thaw, worklist, the provenance classes, mention, claim | — | U32 |
 | **H1** | atlas | An intake report: which reader each bench-board document needs | documents | U17 |

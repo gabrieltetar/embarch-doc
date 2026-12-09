@@ -51,7 +51,7 @@ The rest is recommended and not yet answered:
 3. **Plane tags on every existing check**, per-plane staleness and the check catalogue.
 4. **Hardware revisions, reworks and units**, and the netlist-export reader.
 5. **Module cards with range replay.**
-6. **External interfaces**, then **the platform**, then **the Slack connector**.
+6. **External interfaces**, then **the platform**, then **the Slack connector**. The platform's design was decided on 2026-12-08 and is in build: [embarch-zephyr-platform-proposal.md](embarch-zephyr-platform-proposal.md).
 7. **The design moved into this repo's four files**, once the planes it is organised by have landed, with the pipeline map, the module map and the contributor recipes.
 
 **Any time**, being small: the atlas's terms in the glossary, the README's "Before you start" block, and the public end-to-end example grown from step 1's fixture.
