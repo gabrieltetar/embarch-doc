@@ -1,6 +1,6 @@
 # Proposal: Zephyr and its modules in the atlas, the locked platform
 
-**Status:** proposal, 2026-12-08. **Decided, build in flight:** the owner answered "all recommended" on 2026-12-08, and the build follows the strike sheet below. It stays a proposal until every unit is built and folded into the atlas's docs.
+**Status:** proposal, 2026-12-09. **Decided and built:** the owner answered "all recommended" on 2026-12-08; every unit below is built on `feature/atlas-next-stretch` (column **Built**, not landed) and folded into [embarch-atlas/design/platform.md](embarch-atlas/design/platform.md) and [embarch-ui/spec/atlas-platform.md](embarch-ui/spec/atlas-platform.md). It stays a proposal until the branch lands; then it is deleted with its notes.
 
 Spans `embarch-atlas`, `embarch-ui` and this repo. **Each atlas is built on the Zephyr and modules its commit pins, or says plainly that it was not; Zephyr and every module become entities; the diff between two atlases opens with what the platform move changed.** The owner's ask and answers: [notes/zephyr-platform/](notes/zephyr-platform/README.md); the design: [01-design.md](notes/zephyr-platform/01-design.md); the critic and red team, whose §6 is the build spec: [02-review.md](notes/zephyr-platform/02-review.md). It designs the platform plane of [the planes proposal](embarch-atlas-planes-proposal.md) ([notes/atlas/04-platform.md](notes/atlas/04-platform.md)), and its U18 covers [the stretch proposal](embarch-atlas-stretch-proposal.md)'s P7.
 
@@ -12,31 +12,31 @@ Spans `embarch-atlas`, `embarch-ui` and this repo. **Each atlas is built on the 
 
 ## The units
 
-**Strike by ID.** The IDs are the review's U-numbers, kept because the build in flight uses them. **From** names the design's unit (A1 to C5) and the review's amendment (AM) or red-team finding (X blocks the build, F fixed during it) that changed it. Every test uses the invented Tern-2 fixture and a stub `west`; each unit's test is in [02 §6](notes/zephyr-platform/02-review.md#6-the-final-build-spec).
+**Strike by ID.** The IDs are the review's U-numbers, kept because the build used them; **Built** names each unit's commits. **From** names the design's unit (A1 to C5) and the review's amendment (AM) or red-team finding (X blocks the build, F fixed during it) that changed it. Every test uses the invented Tern-2 fixture and a stub `west`; each unit's test is in [02 §6](notes/zephyr-platform/02-review.md#6-the-final-build-spec).
 
-| ID | Repo | Delivers | Needs | From |
-|---|---|---|---|---|
-| **U1** | atlas | The lock: the pin at a commit read with `git show`, imports through west's importer, the patch list with its apply command and hashes; `platform.schema.json`; bases `commit` and `none` | — | A1 |
-| **U2** | atlas | Expected and workspace tree hashes from the clone's index, a carried patch skipped as west skips it; no object written where the clone's objects are visible | U1 | A2; AM2, X3, X4, X8 |
-| **U3** | atlas | The stamp's `platform` object, a stable part and a `run` part; the build in place as today, hashed again after; `mixed` with one `platform-mixed` finding per differing project; `update`'s drift stop and the `status` line become that comparison | U2 | A4, first half; AM4, AM8, F3, F5 |
-| **U4** | atlas | The used-file ledger from the build's own outputs, every image directory; the platform key over used projects; each used file's blob checked against the lock; the firmware module's worktree asserted | U3 | A6; F12, F13 |
-| **U5** | atlas | The gate script: three routes to build from trees outside the workspace, run once by the owner's session on a real Zephyr, its result committed as a fixture | U2, U4 | A3's gate; AM5, X1, X5 |
-| **U6** | atlas | The cache: one bare object repository per project; entries as plain trees ending in the project's own directory name; materialised beside and renamed; `verify` and `restore` | U2 | A3; AM1, X2, F4, F6 |
-| **U7** | atlas | A differing build routed through the cache by U5's route; `BUILD_VERSION` from the pin; checks after the build that it read the planned trees, or no atlas | U4–U6 | A4, second half; AM3, X5, F2, F14 |
-| **U8** | atlas | Fetch into the cache behind `[platform] fetch` or `--fetch`, never from the hook; the last two platforms kept per target; `platform gc` and `restore`; `platform-toolchain-missing` | U7 | A5; F9, F10, F15 |
-| **U9** | atlas | Bases `workspace`, `recorded`, `recorded-partial`, `declared`, `by-date`; the platform ledger holding whole locks and patch files by hash; back-fill from old stamps; `platform declare` | U3 | A7; F7, F8, F11 |
-| **U10** | atlas | A lookup opens a platform file only when its blob matches the ledger, else reads it from the cache, else says "not available" with the restore command | U4, U6 | new, the design's B7; AM6, X6 |
-| **U11** | atlas | The contract: the `sw:` address kind, `platform{}` and `sw[]` in graph schema 4, the diff's platform block; the existing `zephyr` section kept and equal | U3, U4 | B1; F16 |
-| **U12** | atlas | `join` writes them; MAP.md's `Platform:` line, plus one line when the build is not `exact`; the `src:` line; the same bytes whichever route built it | U11 | B2; AM7, X7 |
-| **U13** | atlas | `platform` and `binding` lookups, CLI and MCP; the timeline, `proposed` where the manifest is not a file of the firmware commit | U12 | B3; F17 |
-| **U14** | atlas | Binding differences, and the diff's leading platform block with findings in four bins; the diff ignores `run` | U12, U4 | B4 |
-| **U15** | ui | The MCU panel's platform row, the platform panel, the timeline strip, the platform-moved banner | U11 | B5 |
-| **U16** | doc | `embarch-atlas/design.md` and `design/map.md`: the platform line, the stamp, the tool count, the cache | U13 | B6 |
-| **U17** | atlas | `decode.toml`: decoders keyed by version range and fork, each with a probe; the shell and kernel-object readers moved onto it; `decode-unproven` | U11 | C1 |
-| **U18** | atlas | Rules `platform-patch-carried`, `platform-toolchain`, `dt-property-deprecated`, `dt-property-undeclared`; a failed build explained by `update` | U14 | C2 |
-| **U19** | atlas | `platform preview` and `diff --isolate` | U18, U8 | C3 |
-| **U20** | ui | The candidate platform dashed on the timeline; a preview's findings as a selectable configuration | U19, U15 | C4 |
-| **U21** | atlas | `platform lock --write`, basis `lock`, `platform-lock-stale`; opt-in | U9 | C5 |
+| ID | Repo | Delivers | Needs | From | Built |
+|---|---|---|---|---|---|
+| **U1** | atlas | The lock: the pin at a commit read with `git show`, imports through west's importer, the patch list with its apply command and hashes; `platform.schema.json`; bases `commit` and `none` | — | A1 | atlas `9e53fd8` |
+| **U2** | atlas | Expected and workspace tree hashes from the clone's index, a carried patch skipped as west skips it; no object written where the clone's objects are visible | U1 | A2; AM2, X3, X4, X8 | atlas `1583b23` |
+| **U3** | atlas | The stamp's `platform` object, a stable part and a `run` part; the build in place as today, hashed again after; `mixed` with one `platform-mixed` finding per differing project; `update`'s drift stop and the `status` line become that comparison | U2 | A4, first half; AM4, AM8, F3, F5 | atlas `8d8b98a` |
+| **U4** | atlas | The used-file ledger from the build's own outputs, every image directory; the platform key over used projects; each used file's blob checked against the lock; the firmware module's worktree asserted | U3 | A6; F12, F13 | atlas `8311d49` |
+| **U5** | atlas | The gate script: three routes to build from trees outside the workspace, run once by the owner's session on a real Zephyr, its result committed as a fixture | U2, U4 | A3's gate; AM5, X1, X5 | atlas `7c6e73a`, `7c2e75d`; route `db1ded9` |
+| **U6** | atlas | The cache: one bare object repository per project; entries as plain trees ending in the project's own directory name; materialised beside and renamed; `verify` and `restore` | U2 | A3; AM1, X2, F4, F6 | atlas `496c5f4` |
+| **U7** | atlas | A differing build routed through the cache by U5's route; `BUILD_VERSION` from the pin; checks after the build that it read the planned trees, or no atlas | U4–U6 | A4, second half; AM3, X5, F2, F14 | atlas `da1d21b` |
+| **U8** | atlas | Fetch into the cache behind `[platform] fetch` or `--fetch`, never from the hook; the last two platforms kept per target; `platform gc` and `restore`; `platform-toolchain-missing` | U7 | A5; F9, F10, F15 | atlas `8bb15f6` |
+| **U9** | atlas | Bases `workspace`, `recorded`, `recorded-partial`, `declared`, `by-date`; the platform ledger holding whole locks and patch files by hash; back-fill from old stamps; `platform declare` | U3 | A7; F7, F8, F11 | atlas `9768119` |
+| **U10** | atlas | A lookup opens a platform file only when its blob matches the ledger, else reads it from the cache, else says "not available" with the restore command | U4, U6 | new, the design's B7; AM6, X6 | atlas `d90e45e` |
+| **U11** | atlas | The contract: the `sw:` address kind, `platform{}` and `sw[]` in graph schema 4, the diff's platform block; the existing `zephyr` section kept and equal | U3, U4 | B1; F16 | atlas `9b8fe64` |
+| **U12** | atlas | `join` writes them; MAP.md's `Platform:` line, plus one line when the build is not `exact`; the `src:` line; the same bytes whichever route built it | U11 | B2; AM7, X7 | atlas `a6d3089` |
+| **U13** | atlas | `platform` and `binding` lookups, CLI and MCP; the timeline, `proposed` where the manifest is not a file of the firmware commit | U12 | B3; F17 | atlas `aca4206` |
+| **U14** | atlas | Binding differences, and the diff's leading platform block with findings in four bins; the diff ignores `run` | U12, U4 | B4 | atlas `db619a0` |
+| **U15** | ui | The MCU panel's platform row, the platform panel, the timeline strip, the platform-moved banner | U11 | B5 | atlas `9c26186`, ui `0de122d` |
+| **U16** | doc | `embarch-atlas/design.md` and `design/map.md`: the platform line, the stamp, the tool count, the cache | U13 | B6 | doc `d4610b1f` |
+| **U17** | atlas | `decode.toml`: decoders keyed by version range and fork, each with a probe; the shell and kernel-object readers moved onto it; `decode-unproven` | U11 | C1 | atlas `c0020b8` |
+| **U18** | atlas | Rules `platform-patch-carried`, `platform-toolchain`, `dt-property-deprecated`, `dt-property-undeclared`; a failed build explained by `update` | U14 | C2 | atlas `49f9fa7` |
+| **U19** | atlas | `platform preview` and `diff --isolate` | U18, U8 | C3 | atlas `2d9f54e` |
+| **U20** | ui | The candidate platform dashed on the timeline; a preview's findings as a selectable configuration | U19, U15 | C4 | ui `9f9fe6e` |
+| **U21** | atlas | `platform lock --write`, basis `lock`, `platform-lock-stale`; opt-in | U9 | C5 | atlas `f3352c4` |
 
 **Order.** U1 to U4 land the honesty and can ship alone. U5 runs once U2 and U4 exist, and **nothing from U6 on starts until U5 has recorded a passing route.** U9 and U11 may run beside U6.
 
@@ -76,4 +76,4 @@ The designer and the critic disagreed twice, on the trees (an atlas-owned mirror
 7. **The one network action is new.** The planes notes said the atlas fetches nothing from the internet, meaning documents; the owner's answer allows a git fetch of a pinned revision into the atlas's cache, opt-in.
 8. **No Linear issues**: the build runs from [02 §6](notes/zephyr-platform/02-review.md#6-the-final-build-spec) directly.
 
-**Fold:** each built unit moves into the atlas's and the UI's docs (U16 starts it) and is deleted here with its notes.
+**Fold:** done on the branch by U16: the atlas's design is [design/platform.md](embarch-atlas/design/platform.md), the tab's [spec/atlas-platform.md](embarch-ui/spec/atlas-platform.md) with decisions 137 and 138, the later items [embarch-atlas/open.md](embarch-atlas/open.md). This file and `notes/zephyr-platform/` are deleted when the branch lands.
