@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-06.
 
-Split from [tabs.md](tabs.md), which holds every tab's row. Why: [decisions/atlas-tab.md](../decisions/atlas-tab.md), for schema 4 [decisions/atlas-rule-check.md](../decisions/atlas-rule-check.md), and for the first screen and the code plane [decisions/atlas-code-plane.md](../decisions/atlas-code-plane.md), for work in flight [decisions/atlas-flight.md](../decisions/atlas-flight.md). The code plane drawn: [atlas-code-plane.md](atlas-code-plane.md); the rule check and hardware configurations: [atlas-rule-check.md](atlas-rule-check.md). Routes: [interfaces/atlas.md](../interfaces/atlas.md). What the atlas writes: [embarch-atlas/design/map.md](../../embarch-atlas/design/map.md), [firmware-planes.md](../../embarch-atlas/design/firmware-planes.md), [rule-check.md](../../embarch-atlas/design/rule-check.md) and [hardware-configs.md](../../embarch-atlas/design/hardware-configs.md).
+Split from [tabs.md](tabs.md), which holds every tab's row. Why: [decisions/atlas-tab.md](../decisions/atlas-tab.md), for schema 4 [decisions/atlas-rule-check.md](../decisions/atlas-rule-check.md), and for the first screen and the code plane [decisions/atlas-code-plane.md](../decisions/atlas-code-plane.md), for work in flight [decisions/atlas-flight.md](../decisions/atlas-flight.md), for the platform [decisions/atlas-platform.md](../decisions/atlas-platform.md). The code plane drawn: [atlas-code-plane.md](atlas-code-plane.md); the rule check and hardware configurations: [atlas-rule-check.md](atlas-rule-check.md); the platform and its previews: [atlas-platform.md](atlas-platform.md). Routes: [interfaces/atlas.md](../interfaces/atlas.md). What the atlas writes: [embarch-atlas/design/map.md](../../embarch-atlas/design/map.md), [firmware-planes.md](../../embarch-atlas/design/firmware-planes.md), [rule-check.md](../../embarch-atlas/design/rule-check.md), [hardware-configs.md](../../embarch-atlas/design/hardware-configs.md) and [platform.md](../../embarch-atlas/design/platform.md).
 
 ## What it draws
 
@@ -27,6 +27,10 @@ On schema 3 or 4, **the code plane** is drawn when `planes[]` says so (129–135
 ## The rule check and hardware configurations
 
 Moved to [atlas-rule-check.md](atlas-rule-check.md): the violations panel and its counts chip, the configuration bar and rework marks (126–128).
+
+## The platform
+
+In [atlas-platform.md](atlas-platform.md): the MCU panel's platform row, the platform panel, the timeline strip, the platform-moved banner (137), and a platform preview chosen like a configuration, its candidate run dashed (138).
 
 ## Work in flight
 

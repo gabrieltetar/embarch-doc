@@ -6,11 +6,15 @@
 
 ## The map, the organizer and the firmware plane
 
-Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the forty-four MCP tools. [design/firmware-planes.md](design/firmware-planes.md): `flow.json` and activities.
+Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the forty-six MCP tools. [design/firmware-planes.md](design/firmware-planes.md): `flow.json` and activities.
 
 ## The rule check and hardware configurations
 
 [design/rule-check.md](design/rule-check.md): the rule registry, the violation ledger and its states (`fixed` among them), the electrical, computed and firmware-coverage rules, recorded issues, `[rules]`, the severity gate, waivers, `drc` and `graph.json` schema 4. [design/hardware-configs.md](design/hardware-configs.md): board revisions, reworks, variants, configurations and units, the effective netlist, the absorb check, the configuration driver and its measured cost, and lookups that name their configuration.
+
+## The platform: Zephyr and its modules
+
+[design/platform.md](design/platform.md): the lock a commit pins and its basis, the stamp's `platform` and the used-file ledger, the store an older commit builds from, MAP.md's `Platform:` line, the `platform` and `binding` lookups, the diff's platform block and `diff --isolate`, rule class `platform`, `platform preview`.
 
 ## Work in flight
 
@@ -62,7 +66,7 @@ A target may state `no_board = true` in `atlas.toml` when its PCB has no Zephyr 
 
 ## Bumping when HEAD moves
 
-Opt-in: `embarch-atlas hook install <target>` writes `post-commit`, `post-checkout`, `post-merge` and `post-rewrite` blocks that start a detached worker; it waits until HEAD has been quiet and no rebase or merge is in progress, then runs `update` under the bump lock (a second bump is refused). Every bump records its outcome in `bump/state.json`, so a stopped or failed one (a translation behind its source, a west workspace off its manifest, a build failure) says why on the MAP's stale line and every `src:` line, and the previous atlas answers until the new one has joined. The hook never runs a second look; `second-look queue --used` batches the backlog's facts that sessions' answers returned. A session may invoke the skills that build or update an atlas (owner, 2026-11-10). Detail: the repo's `DESIGN.md`, "Bumping when HEAD moves".
+Opt-in: `embarch-atlas hook install <target>` writes `post-commit`, `post-checkout`, `post-merge` and `post-rewrite` blocks that start a detached worker; it waits until HEAD has been quiet and no rebase or merge is in progress, then runs `update` under the bump lock (a second bump is refused). Every bump records its outcome in `bump/state.json`, so a stopped or failed one (a translation behind its source, a patch that does not apply to its pin, a missing Zephyr SDK, a build failure, explained by name when a property moved) says why on the MAP's stale line and every `src:` line; a workspace off the commit's platform no longer stops one ([design/platform.md](design/platform.md)), and the previous atlas answers until the new one has joined. The hook never runs a second look; `second-look queue --used` batches the backlog's facts that sessions' answers returned. A session may invoke the skills that build or update an atlas (owner, 2026-11-10). Detail: the repo's `DESIGN.md`, "Bumping when HEAD moves".
 
 ## Standards and specifications
 

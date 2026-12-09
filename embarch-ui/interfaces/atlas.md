@@ -14,6 +14,7 @@ Under `/api/atlas`, all `GET`, all files in the open project (`404` naming the p
 | `atlas/{id}/graph` | `graph.json` byte for byte |
 | `atlas/{id}/flight` | `flight.json` byte for byte, the unmerged branches' work and the overlay the atlas laid; `404` naming `embarch-atlas flight` when the atlas has none, and the tab then draws no overlay (136) |
 | `atlas/{id}/config/{key12}` | One computed hardware configuration's `overlay.json` byte for byte, a patch of the atlas's `graph.json`; `key12` is the first 12 hex digits of its content key, else `400`; a configuration not computed is a `404` naming `embarch-atlas config build` (127) |
+| `atlas/{id}/platform/{key12}` | One platform preview's `overlay.json` byte for byte, a patch of the atlas's `graph.json` in the same form; `key12` is the preview's lock key, else `400`; a preview with no overlay is a `404` naming `embarch-atlas platform preview` (138) |
 | `atlas/doc/{doc}/{file}` | A translated document's `card.md`, `toc.md` or `s/<section>.md`, nothing else |
 | `atlas/{id}/page/{doc}/{n}` | Page `n` as a PNG, `pdftoppm` on first request, cached under `cache/pages/` (54) |
 | `atlas/{id}/pdf/{doc}` | The source PDF, for the browser's viewer at `#page=N` |
