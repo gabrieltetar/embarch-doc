@@ -46,7 +46,7 @@ A standard's requirement record may carry a `fw_check`: inputs read from the bui
 
 ## Measuring an LLM agent's answers
 
-[design/agent-eval.md](design/agent-eval.md): `scripts/agent_eval.py`, the same golden question to fresh headless sessions with and without the atlas, graded against the primary sources in a sandbox that hides the answers; the arms, the golden set, the graders and the judge, and the first run's numbers.
+[design/agent-eval.md](design/agent-eval.md): `scripts/agent_eval.py`, the same golden question to fresh headless sessions with and without the atlas, graded against the primary sources in a sandbox that hides the answers; the arms, the golden sets, the graders and the judge, the first run and its rerun, and the live graph's gate and closing measure against its definition of done.
 
 ## Standalone helpers
 
