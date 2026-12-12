@@ -1,0 +1,15 @@
+# embarch-atlas: design, standalone helpers
+
+**Status:** active, 2026-12-12. Split verbatim from [design.md](../design.md), which stays the index: three CLI verbs that need no atlas or stand outside the document pipeline, none an MCP tool. Detail: the repo's `DESIGN.md`, under each section's name.
+
+## Pages of any PDF as images
+
+`pdf pages <file> [--pages 4-7] [--dpi 80] [--tiles COLSxROWS] [--crop X,Y,W,H] [--out dir]` renders a page range of any PDF, with or without a text layer, to PNGs in a scratch directory the image `Read` tool opens at its default settings. It needs no atlas and no imaging library, only poppler (`pdfinfo`, `pdftotext`, `pdftoppm` with its `-x -y -W -H` crop). Per page it first prints whether a usable text layer exists (at least 40 non-space characters), so a caller reads `pdftotext` when it can, then one line per PNG: page, tile, pixel size, path. `--crop` is in PDF points from the displayed page's top-left; tiles divide the crop evenly, the last column and row taking the remainder. Not an MCP tool. Detail: the repo's `DESIGN.md`.
+
+## Web page or PDF as text
+
+`fetch-text <url|file> [--json]` turns an http(s) URL or a local HTML or PDF file into plain text: scripts, styles and tags removed, entities unescaped, whitespace collapsed (standard-library `html.parser`, no new dependency). A bot challenge, captcha or rate-limit page (HTTP 403/429/503 with a short body, or a short page carrying a known interstitial phrase) is never printed as content: exit 3, `blocked: true` on stderr, or in the `--json` result. A PDF reuses `pdf pages`' poppler helpers (`pdftotext`). Not an MCP tool. Detail: the repo's `DESIGN.md`. It is the atlas's one network call, a standalone research verb outside the document pipeline: nothing it fetches is distilled or enters the library, so it does not reopen the owner's 2026-11-17 rejection of an opt-in fetcher inside the pipeline (owner decision 2026-11-18, EMB-208).
+
+## Strain-budget derive helper
+
+`derive strain-budget <file.toml|json>` (`src/embarch_atlas/strain.py`) turns a load case (force with lever arm, or a moment; optional axial force and torque), a section (solid round, round tube, rectangular flexure), a material and a bridge readout (gauge factor, quarter/half/full, excitation, ADC noise as a density with bandwidth or as rms) into section modulus, second moment, bending, axial and torsional strain, a tube's inner-wall strain, tip deflection, bridge output per microstrain, the noise-limited resolvable strain and the SNR. Every row is `(derived)` and names its textbook formula; every input carries its unit as text and a missing or wrong unit is refused with one line. **It is a standalone helper outside the build and the pipeline**: it reads no atlas, no document and no netlist, so the pipeline above has not grown a mechanics model, and it is a CLI verb only, not an MCP tool. Not modelled, and named in its output: stress concentration, shear deflection, the Poisson-ratio gain of a transverse gauge pair, gauge nonlinearity, temperature, bridge imbalance, torque on a rectangular section. Detail: the repo's `DESIGN.md`.

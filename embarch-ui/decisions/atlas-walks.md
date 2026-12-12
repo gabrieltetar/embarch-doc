@@ -1,0 +1,11 @@
+# embarch-ui decisions: the Atlas tab draws the backend's walks
+
+**Status:** active, 2026-12-12.
+
+What the tab lights when something is selected, and how it styles an edge, now that `embarch-atlas` serves `graph.json` as a view of its claims ([embarch-atlas/design/claims.md](../../embarch-atlas/design/claims.md)). Decision 52 stands and is carried further: the tab draws what the atlas wrote and decides nothing, a walk included.
+
+Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md).
+
+### 139 — The tab walks nothing: a selection lights the walks the atlas served, and an edge takes its predicate's style
+
+Owner, 2026-12-09: "The UI relations should be reworked to be backend and the UI should only display stuff corresponding to the backend logic." The browser had six walks of its own over the file: `chainOf`, a breadth-first walk with its own rule for which edges to follow and which hubs to stop at (52's chain), `boardNeighbours`, `netMembers`, `featChain`, `pathOf` and `related`. **All six are gone.** The atlas computes them, ported as they were, into the `walks` section of every `graph.json` it writes, hardware configurations and platform previews included (`chain`, `neighbours`, `members`, `path`, `part_path`, `related`), and the tab reads them: a selection lights the served chain and neighbours, the inspector and the map's breadcrumb, levels and highlights read the served lists, and a configuration's or a preview's patch carries its own. **An edge's drawing class is the one `vocab.styles` serves for its predicate**, the kind's class as before where none is served, so the eleven drawing kinds are a styling of the ontology's predicates, not the tab's own vocabulary. The view is additive for one release: every edge keeps its `kind`. A test fails if a script defines or calls a walk again. **The six served walks are the tab's own, ported**, not the twelve named walks the atlas's lookups print ([open](../../embarch-atlas/open/live-graph-limits.md)). *Rejected:* a live route on this server that asks the atlas for any other walk: it would make the UI server start the atlas for the first time, and the owner took the review's generated walks file instead.

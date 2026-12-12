@@ -4,7 +4,7 @@
 
 What the tab draws of the work on the firmware repository's unmerged branches, from the file `embarch-atlas` writes for it ([embarch-atlas/design/work-in-flight.md](../../embarch-atlas/design/work-in-flight.md)). Decision 52 stands: the tab draws what the atlas wrote and decides nothing.
 
-Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md).
+Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas-flight.md](../spec/atlas-flight.md).
 
 ### 136 — Work in flight is a hatched overlay the atlas lays, over a map that keeps its breaks
 
