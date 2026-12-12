@@ -1,0 +1,1 @@
+| A successful build queues the atlas's load of its folder, detached, named in the verdict's `atlas` field; it never fails or delays the build ([spec](../embarch-api/spec/implementation.md)) | Built; a stub binary only | unit | — |

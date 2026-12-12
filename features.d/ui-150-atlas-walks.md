@@ -1,0 +1,1 @@
+| The Atlas tab draws the backend's walks: a selection lights the chain, neighbours, members and paths `graph.json` serves, edges styled by predicate, no script walking the graph ([spec](../embarch-ui/spec/atlas.md)) | Shipped — driven in headless Firefox on the invented fixtures | local | 139 |
