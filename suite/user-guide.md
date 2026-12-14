@@ -66,7 +66,9 @@ embarch setup            :: Windows cmd.exe — no ./ prefix
 
 **There is a fourth binary and it is not in the archive.** `embarch-ui` — the browser UI whose tabs [the trace guide](trace-guide.md) needs — ships from [its own repo](https://github.com/gabrieltetar/embarch-ui): `cargo run --release`, then `http://127.0.0.1:4890`, its README for the rest. Every CLI and MCP path works without it; authoring a trace tap and reading the trace back do not.
 
-`setup` works out which row of §2 you are on, installs Core as a boot service, ensures the shared token exists, puts the binaries on your `PATH`, and finishes by running `doctor`.
+`setup` works out which row of §2 you are on, installs Core as a boot service, ensures the shared token exists, puts the binaries on your `PATH`, and sets up Claude Code for EmbArch. It does not run `doctor`; §4 does.
+
+**What it gives Claude Code, in every login you name.** A login is a Claude Code config folder (a `CLAUDE_CONFIG_DIR`); with none named it is the one your shell uses. Into each, `setup` adds the `embarch` plugin marketplace and the **bench plugin**, which holds EmbArch's rules for the agent: it stops a hand-run flash, probe or debug tool (`nrfjprog`, `JLinkExe`, `probe-rs`, `openocd`, west's own flash and debug commands) that would fight Core for the probe, warns on a hand-opened serial console, and states at every session start that bench work goes through EmbArch and that a firmware behaviour is measured, never inferred. It registers the `embarch-api` MCP server once for the whole login, so every repo and worktree has the tools, and writes which tools run freely (reads, builds, resets) and which ask you first (flashing, and anything that rewrites what EmbArch records). The desk's, the atlas's and promptu's plugins come too when their programs are installed. **Several logins:** `embarch setup --claude-config ~/.claude-work --claude-config ~/.claude-personal`, once; later runs and `--uninstall` cover both. **Only this step:** `embarch setup --agent-layer-only`. `--uninstall` takes back exactly what it added and leaves your own plugins and permission rules as they were.
 
 **Core stays running from now on.** It starts at boot; you do not launch it, and neither does the agent. **That is the whole reason there is nothing to start up every morning.**
 
@@ -106,6 +108,7 @@ Three things worth knowing about what just happened:
 - **Nothing tracked by your repo was modified.** The folder is excluded via `.git/info/exclude`, local to your clone — your committed ignore file is untouched, `git status` stays clean, and `embarch init --uninstall` reverses everything. **Safe to run in a repo you do not own.**
 - **EmbArch builds into its own directory**, separate from wherever your interactive `west build` goes. **Without this, you and EmbArch clobber each other's build tree** — different board revisions, different pristine-vs-incremental state — and you spend an afternoon confused.
 - **Your project is scoped to this repo.** An agent working here can only see and flash this repo's project, **not the unrelated board on your other USB port.**
+- **The agent finds this config by itself.** The `embarch-api` server `setup` registered starts in the folder your session opens and reads the nearest `embarch/embarch.toml` at or above it, so a subfolder or a worktree of this repo works too; `init` registers it if your login has none.
 
 ### 5.1 Finish the config
 

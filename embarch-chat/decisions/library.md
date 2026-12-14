@@ -25,3 +25,7 @@ Generic entries in a plugin in the `embarch-chat` repo (`plugin/`, the repo root
 ### 39 — promptu's two install pieces became commands that apply them
 
 `/embarch-permissions` and `/embarch-claude-md` show what they would write into the open repo (`settings.local.json`, `CLAUDE.md`) and write it on a yes — never silent (`embarch-umbrella` decision 12). The rule the permission split follows is [suite/agent-guide.md](../../suite/agent-guide.md) §1.1's; the command carries its tool lists dated, for `embarch-api` and the atlas's server (2026-11-23, `chat/033`), and checks them against each server's live tool list, a tool in neither going to ask. **Rejected:** leaving them to umbrella's `init`, template files copied by hand.
+
+### 128 — The library's plugin is the bench plugin installed in the session's login
+
+The chat's own plugin was in the suite marketplace but installed in no login, so its three entries reached nobody outside this menu. They moved into the bench plugin, `embarch-api@embarch`, which `embarch setup` installs per login (install audit of 2026-12-12; [umbrella decision 79](../../embarch-umbrella/decisions/agent-layer.md)). **The 📚 reads that plugin's folder from the login's `plugins/installed_plugins.json`**, so it lists what the CLI has and types each entry as the CLI does, `/embarch-api:<name>`; the extension ships no copy. Replaces 13's "this repo's `plugin/`". *Rejected:* bundling the bench plugin into the VSIX at package time (a copy that drifts from the installed one).

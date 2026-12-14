@@ -15,6 +15,7 @@ Not:
 - **A process supervisor.** No restart loop, no health polling, no resident process. Core's own service install keeps it running.
 - **In the runtime data path.** Nothing routes through it after setup. **If umbrella is deleted from a working machine, the stack keeps working.**
 - **A hardware or build layer, with two named exceptions.** It never links `probe-rs` or `serialport`; every other capability it appears to have is a shell-out to `embarch-core` or `embarch-api`, or an HTTP call to Core. **(1)** `doctor` check 5 reads world-readable `/sys/bus/usb/devices` in-process, no elevation, to see a probe an unprivileged enumeration can't ([18](decisions/doctor.md)); its nine vendor IDs are unmeasured (open.md). **It stays here rather than routing to Core because it is not the fact `embarch-topology` holds** — those three VIDs pick a *serial port* and include one chip with no debug capability at all, so there is nothing shared to route ([49](decisions/probe-vendors.md)). **(2)** `deploy-core` runs `cargo build` over `embarch-core`'s source ([32](decisions/deploy.md)).
+- **The agent's policy.** The suite's hook rules, skills and commands ship as one Claude Code plugin per sub-project; umbrella installs them, records what it added, and checks it: [spec/agent-layer.md](spec/agent-layer.md).
 - **A GUI.** That is [embarch-ui](../embarch-ui/spec.md). What umbrella owes it is a stable machine-readable status contract, which `--json` on `status` and `doctor` is: both carry `schema_version` (`JSON_SCHEMA_VERSION` in `src/main.rs`, bumped by hand when either shape changes; decision 11).
 
 ## Shape
@@ -30,8 +31,10 @@ Not:
                     |         |      embarch-core
                     |         +-- shells out to embarch-api CLI, and
                     |             reads/writes its config
-                    +-- writes <firmware-repo>/embarch/embarch.toml
-                        and registers the MCP server (local scope)
+                    +-- writes <firmware-repo>/embarch/embarch.toml;
+                        gives each recorded Claude Code login the suite's
+                        plugins, the MCP server (user scope) and the
+                        permission split, through the `claude` CLI
 ```
 
 ## Topology matrix
@@ -58,7 +61,7 @@ This repo also holds the suite's Claude Code plugin marketplace, named `embarch`
 
 ## The `doctor` chain
 
-An ordered chain of twenty checks, and a twenty-first under WSL only; each emits pass/warn/fail plus a concrete fix line. The
+An ordered chain of twenty checks, a twenty-first under WSL only, and a twenty-second per recorded Claude Code login ([spec/agent-layer.md](spec/agent-layer.md)); each emits pass/warn/fail plus a concrete fix line. The
 nineteenth is the tail of Core's log over `GET /logs/recent`, informational; the twentieth compares the install's start-and-stop grant with Core's container statement ([decision 75](decisions/container-statement.md)); the twenty-first, under WSL, reads the keep-alive task ([decision 78](decisions/setup-reversal.md)). [interfaces/doctor-chain.md](interfaces/doctor-chain.md)
 holds the full table: what each check does, which decision
 governs it, and which never fail the run outright.

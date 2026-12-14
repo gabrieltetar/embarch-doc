@@ -38,5 +38,6 @@ Decision numbers are permanent and address this sub-project, not a file. Cite th
 | [decisions/agent-clone.md](decisions/agent-clone.md) | 66 | The agent half of the entrypoint: the clone, its one remote, the west config, the `embarch/` link and seed, the skill and the MCP registration, on first start |
 | [decisions/agent-runtime.md](decisions/agent-runtime.md) | 67 | `embarch agent up`, `down`, `status` and `shell` over one Docker/Podman adapter, running the vector `init` recorded and checking the definition, fingerprint and firewall |
 | [decisions/container-statement.md](decisions/container-statement.md) | 75, 76, 77 | `init --container` offers, and `install-core --agent-in-container` records, the person's container statement; `doctor` check 20 compares it with the grant and `down` takes the unelevated stop only with it; check 20's fix is the statement (76) or `revoke-grant`, which removes the grant and clears the record (77) |
+| [decisions/agent-layer.md](decisions/agent-layer.md) | 79, 80, 81, 82, 83 | The Claude Code agent layer: plugins per sub-project installed per login, one MCP name at user scope, the permission split from `embarch-api tools`, `doctor` check 22, the release's `directory` marketplace |
 
 **Decisions 27 and 29 are one decision under two numbers** — an insertion renumbered it. See [release.md](decisions/release.md).

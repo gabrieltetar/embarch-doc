@@ -20,7 +20,13 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
 
 - **Check 10 spawns the MCP server in `doctor`'s environment, not the agent CLI's** ([decision 40](decisions/mcp.md)); unexercised.
 
-- **`setup`'s desk steps (decision 58) have never run for real;** both commands are mocked. **Owner debt:** one `embarch setup` with `embarch-desk` and `claude` present: both steps report done (and `claude plugin install embarch-desk@embarch` works with the marketplace added), then `setup --uninstall` removes both. It restarts the live desk.
+- **`setup`'s desk service step (decision 58) has never run for real;** mocked. **Owner debt:** one `embarch setup` with `embarch-desk` present reports it done, `setup --uninstall` removes it. It restarts the live desk.
+
+- **The agent layer (79 to 83) has run only on scratch logins.** **Owner debt:** `embarch setup --agent-layer-only --claude-config` for each login, check 22 passes in both, then his own bench and atlas rule copies go. The release's `plugins/` step has not run.
+
+- **Outside a firmware repo the user-scope `embarch-api` exits at startup** (80): the session lists it as failed. A start with no projects would fix it; not built.
+
+- **`init` still copies `embarch-hil` into each repo**: a login with the bench plugin lists it twice. And the atlas's permission split has no table, so setup does not write it (81).
 
 - **`install-core` and its grant, revoke, container statement and fingerprint copies have never run for real** (decisions 61, 69, 70, 72, 74, 75, 77), each with an owner step: [open/install-core.md](open/install-core.md).
 

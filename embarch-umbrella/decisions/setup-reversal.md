@@ -36,6 +36,8 @@ being quietly ignored by it.
 
 ### 58 — `setup` installs `embarch-desk`'s service and plugin when the desk is found, skips each by name when not, and `--uninstall` reverses both
 
+**The plugin half moved to the agent-layer step** ([79](agent-layer.md)), which installs it in every recorded login; this step keeps the service.
+
 **Decided 2026-10-28**, `umbrella/093`. **Why:** both were hand steps in `embarch-desk`'s README that nothing reminded anyone of, and `doctor` cannot see a desk that was never installed.
 
 **Located** by `locate_desk`: `EMBARCH_DESK_BIN` (not existence-checked, like the other overrides), `PATH`, then the canonical install directory. **`SUITE_BINARIES` is unchanged**: the desk ships from its own repo, not the release archive, so `setup` does not copy it. **Two steps, run after Core's, each reported by name:** `embarch-desk service install` (the desk's systemd user unit; skipped off Linux) and `claude plugin install embarch-desk@embarch` (skipped when `claude` is not on `PATH`). **No desk found: both skipped, naming why, exit unaffected.** `--dry-run` prints "would run" and runs neither.
