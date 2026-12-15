@@ -4,7 +4,7 @@
 
 ## 1. Using it from Claude Code
 
-`embarch setup` registered the `embarch-api` MCP server once for your Claude Code login, at user scope, with no config path: it starts in the folder your session opens and reads the nearest `embarch/embarch.toml` at or above it, so every repo `embarch init` set up, and every worktree of one, has the tools ([umbrella decision 80](../embarch-umbrella/decisions/agent-layer.md)). **Nothing was written into the repo for your teammates to trip over.** Outside a firmware repo the server does not start. `setup` also installed the bench plugin, whose hook rules stop the agent running a flash, probe or debug tool by hand and whose session-start text states the policy; `embarch doctor` check 22 tests both per login.
+`embarch setup` registered the `embarch-api` MCP server once for your Claude Code login, at user scope, with no config path: it starts in the folder your session opens and reads the nearest `embarch/embarch.toml` at or above it, so every repo `embarch init` set up, and every worktree of one, has the tools ([umbrella decision 80](../embarch-umbrella/decisions/agent-layer.md)). **Nothing was written into the repo for your teammates to trip over.** Outside a firmware repo the server starts with no project, and every tool answers that the folder is not an EmbArch repo and to run `embarch init`. `setup` also installed the bench plugin, whose hook rules stop the agent running a flash, probe or debug tool by hand and whose session-start text states the policy; `embarch doctor` check 22 tests both per login.
 
 **You do not call them by name.** You say what you want:
 
