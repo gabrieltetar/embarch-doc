@@ -1,6 +1,6 @@
 # embarch-atlas: open
 
-**Status:** active, 2026-12-07.
+**Status:** active, 2026-12-14.
 
 Unresolved only. Current truth: [design.md](design.md), the index, and its [rule check](design/rule-check.md), [hardware configurations](design/hardware-configs.md) and [firmware planes](design/firmware-planes.md). The atlas's earlier open items still sit inline in design.md's sections, marked **Left open**.
 
@@ -19,3 +19,5 @@ Unresolved only. Current truth: [design.md](design.md), the index, and its [rule
 - **The live graph against its definition of done**: the hook rules not installed and the two-week measure not started, six wrong answers under a trusted label, an empty `find_fact` that names nothing, Sonnet below Opus without the atlas on single-hop questions; in [open/live-graph.md](open/live-graph.md). Its limits and the tool cut not yet made: [open/live-graph-limits.md](open/live-graph-limits.md).
 
 - **Over MCP, only `connected` answers for a configuration other than the primary.** Every other tool reads the primary's view; another configuration's answer needs `q --config` on the CLI. **Trigger:** the first session that needs one over MCP.
+
+- **The geometric cross-check does not follow a bus, and two channel suffixes are unmeasured.** A bus member net whose pins meet only through the bus wire reads `disagree` (23 such on the one real multi-channel board), and only Altium's `.<index>` channel suffix has been seen; `_<index>` and the room name are accepted untested ([design/library-and-cad.md](design/library-and-cad.md#reading-an-altium-smart-pdf-buses-repeated-channels-ball-names)). **Trigger:** a geometry fix for buses, or an export with another suffix.

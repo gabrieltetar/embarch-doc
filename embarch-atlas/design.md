@@ -100,6 +100,10 @@ Moved verbatim to [design/library-and-cad.md](design/library-and-cad.md#a-shared
 
 Moved verbatim to [design/library-and-cad.md](design/library-and-cad.md#reading-an-altium-projects-sources).
 
+## Reading an Altium Smart PDF: buses, repeated channels, ball names
+
+In [design/library-and-cad.md](design/library-and-cad.md#reading-an-altium-smart-pdf-buses-repeated-channels-ball-names): a bus's member nets, an Altium repeated sheet joined to its parent channel by channel, a BGA ball's name read on its own half, and an `engineer-declared` pin name over a printed one (2026-12-14).
+
 ## Which package's pinout `net_trace` reads
 
 When a part's datasheet distils several package pinouts, `net_trace` and the rest of the join read the pin records of the package the board fits, never the first (EMB-236; decision 2026-11-23, atlas/091). The package is the engineer's `bindings.json` `packages` entry, else inferred in order from the netlist component's `footprint`/`package` text naming exactly one package, the schematic's pin names agreeing with exactly one package and contradicted by none, or the pin count matching exactly one. Inference is a heuristic: the netlist writers do not emit a footprint yet, so in practice names and pin count carry it. A part none of these singles out shows the schematic pin name with "package not resolved" and a reason, and feeds nothing upstream. Detail: the repo's `DESIGN.md`, `pin` records. **Left open:** the exact GND-for-OUT misread the issue reported was not reproduced; an unresolved package already yielded no record before this change, now it says why.

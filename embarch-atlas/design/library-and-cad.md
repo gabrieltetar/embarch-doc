@@ -1,6 +1,6 @@
 # embarch-atlas: design, the datasheet library and `cad`
 
-**Status:** active, 2026-11-25. Sections moved verbatim out of [design.md](../design.md) (atlas 107), which stays the index.
+**Status:** active, 2026-12-14. Sections moved verbatim out of [design.md](../design.md) (atlas 107), which stays the index.
 
 ## A shared datasheet library, and a copy of every file an atlas read
 
@@ -16,3 +16,13 @@
 
 `embarch-atlas board-diff --cad <project> --board <label> [--rev] [--variant] [--json]` is the second half: it compares that read with the `boards/<label>/netlist.json` an atlas built from the same project's PDF and reports parts on one side only, part-number or value differences, pins on one side only, pins on another net, and a net renamed after release (same pins, new name) as a name-only difference. Names match through the joined board nets and their `aliases`, never per sheet. A net the PDF left auto-named that the CAD names is reported as named by the CAD, not as a difference. With `--variant` the parts the variant does not fit are listed against the PDF's all-fitted view on their own line and do not count toward the exit code. Exit 0 when nothing differs, 1 when something does, 2 on a refusal; it writes no atlas state and is a CLI verb only (the lookup count stays twenty-three). Detail: the repo's `DESIGN.md`, "`board-diff`".
 
+
+## Reading an Altium Smart PDF: buses, repeated channels, ball names
+
+`schematic` reads the netlist the PDF's outline embeds (the repo's `DESIGN.md`, "`boards/<label>/netlist.json`"). Three shapes it misread, measured on two real exports (2026-12-14):
+
+- **A bus is a node under a sheet's `Nets`** (`B[1..8]`) whose children are its member nets, each with its own pins, labels and ports. Only the first level was read, so every member and every pin on one was lost and an MCU pin reaching another sheet through a bus read as unconnected. Each member is now a sheet net that joins like any other; the bus node is not a net.
+- **A repeated sheet** (Altium multi-channel) shows as N sheets of one `.SchDoc`, `<symbol><k>`, and the parent page prints `Repeat(<symbol>,<first>,<last>)` and `Repeat(<entry>)`. A copy's parts, nets and ports carry the channel suffix (`Q4.3`, port `VLV_ON.3`); hard-annotated parts and global rails do not. Each copy's parts stay distinct parts. A port joins the parent at its sheet entry: a repeated entry takes the k-th member of the parent's bus named after it, any other entry the one net every channel shares; the joined net takes the parent's name. What cannot be joined is an issue (`channel-unjoined`) and that net stays on its own. A part address, the graph, groups and roles schemas, and every reader that splits or classifies a reference take the suffix (`addresses.REFDES`). Measured suffix: `.<index>`; `_<index>` and the room name pass the same rule, unmeasured.
+- **A ball's name on a BGA symbol** sits on its pin line, while the ball numbers sit beside it, so the top row's numbers share the bottom row's number column. The text-layer recovery read only that column, over the whole outline, and so named bottom balls after the top balls' numbers. It now reads the number's column or the pin line, on the pad's own half, and no pin number of the part is a name.
+
+On one board the first two took every pin onto a net (232 had none, 32 of them the MCU's) and the graph from 920 schema errors to none; on the other, 16 MCU balls got the names the symbol prints, which match an independent read of the same package on a third board (from a rendered crop, not yet confirmed by the engineer). An `engineer-declared` entry in `pin_names.json` now corrects a printed or paired name; the pin keeps the one it replaced under `replaced`, and the other provenances still never overwrite a printed name. Fixtures are invented (three valve channels, a two-row ball grid). Left open: [open.md](../open.md).
