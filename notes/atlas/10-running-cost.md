@@ -20,7 +20,7 @@ The options in these notes were weighed by **reuse of what already exists** and 
 | External interfaces | The firmware side, extracted from the build | The defining document's sections, as they are needed | Page text hashes |
 | Measured | The write-back | None | |
 
-**Nothing above is measured.** The first numbers come from the first fixture and from `scripts/replay.py` in the atlas repo, which already counts the calls and characters a lookup saves against recorded sessions ([embarch-atlas/design.md](../../embarch-atlas/design.md), "Measuring a lookup against recorded sessions").
+**Nothing above is measured.** The first numbers come from the first fixture and from `scripts/replay.py` in the atlas repo, which already counts the calls and characters a lookup saves against recorded sessions ([embarch-atlas/design.md](../../history/archive/atlas/design.md), "Measuring a lookup against recorded sessions").
 
 ## What is reused
 

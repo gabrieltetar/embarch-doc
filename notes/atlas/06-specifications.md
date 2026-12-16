@@ -4,7 +4,7 @@
 
 ## Today
 
-**The plane that is already built.** Datasheets, the reference manual and its SVD, errata, app notes and standards are distilled board-independently, tiered (card, section, page), every number anchored to its page, every LLM output frozen by the page text it rests on; a standard is distilled only for the sections asked for or measured in use (`embarch-atlas` repo, `DESIGN.md`, "Standards and specifications"; [embarch-atlas/design.md](../../embarch-atlas/design.md)). Its version key, the doc_id and the file's sha256, does not change.
+**The plane that is already built.** Datasheets, the reference manual and its SVD, errata, app notes and standards are distilled board-independently, tiered (card, section, page), every number anchored to its page, every LLM output frozen by the page text it rests on; a standard is distilled only for the sections asked for or measured in use (`embarch-atlas` repo, `DESIGN.md`, "Standards and specifications"; [embarch-atlas/design.md](../../history/archive/atlas/design.md)). Its version key, the doc_id and the file's sha256, does not change.
 
 ## What the rework changes here
 

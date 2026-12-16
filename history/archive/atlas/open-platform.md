@@ -1,0 +1,7 @@
+# embarch-atlas: open, the platform
+
+**Status:** retired, 2026-12-16. Archived during the atlas redesign, for reference: the truth is [spec.md](../../../embarch-atlas/spec.md). Split by mission from [open.md](open.md); bullets verbatim except relative links. Current truth: [design/platform.md](platform.md).
+
+- **The locked platform leaves gaps for later** ([design/platform.md](platform.md)). Blobs `west blobs` fetches, and ignored files in general, sit outside the tree hash and the store: a used one is only counted as `unproven`. The store's fetched objects only grow; `platform gc` removes entries, not objects. An assume-unchanged or skip-worktree bit hides an edit from the fast hash, caught only in a file the build used. An old Zephyr's Python packages, other than its devicetree package, may differ from the workspace's. No tree is shared across products. The platform ledger lives in the git-excluded atlas folder, so a re-clone loses it unless the repo commits the opt-in lock file. **Trigger:** the first build from the store on a real product.
+
+- **A preview's findings from a join, and `diff --isolate`, have not run on a real build.** The tests' stub build has no real `edt.pickle`, so a preview's join is exercised only up to its failure and the fallback to the rule class `platform`. One cross build counts a finding that needs both changes with the platform (`both` is never filled when measured). A preview's overlay goes stale at the next join of its atlas and is made again by hand. **Trigger:** the first preview of a real product's next Zephyr.

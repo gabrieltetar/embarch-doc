@@ -1,6 +1,6 @@
 # notes/atlas-graph: the atlas as a live, typed knowledge graph
 
-**Living notes the owner asked for**, one folder per subject: the approach, the current state and the next steps. They are not a proposal and are not deleted when the design folds: the design is built and folded into [embarch-atlas/design.md](../../embarch-atlas/design.md)'s live graph section (claims, freshness, steering), and these folders keep the subject's state and what comes next.
+**Living notes the owner asked for**, one folder per subject: the approach, the current state and the next steps. They are not a proposal and are not deleted when the design folds: the design is built and folded into [embarch-atlas/design.md](../../history/archive/atlas/design.md)'s live graph section (claims, freshness, steering), and these folders keep the subject's state and what comes next.
 
 ## The pass
 

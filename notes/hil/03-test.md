@@ -96,7 +96,7 @@ A test may need two kinds of input about the DUT:
 | Provenance | Where it comes from |
 |---|---|
 | `measured` | Read off the wire: the PD partner captures the DUT's Source_Capabilities |
-| `decoded` | The atlas, from the build (a USB PD PDO is already decoded, [atlas design](../../embarch-atlas/design.md#firmware-configuration-against-a-standard)), or `atlas.toml`'s declared values |
+| `decoded` | The atlas, from the build (a USB PD PDO is already decoded, [atlas design](../../history/archive/atlas/design.md#firmware-configuration-against-a-standard)), or `atlas.toml`'s declared values |
 | `confirmed` | Proposed by the agent, confirmed by the engineer |
 | `declared` | Typed by the engineer, or read from the DUT's **VIF** (Vendor Info File, the XML a PD compliance tool takes; Zephyr's `scripts/generate_usb_vif` builds one from the devicetree) (owner, review round 1) |
 

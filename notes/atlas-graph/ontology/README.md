@@ -19,7 +19,7 @@ The predicates were not designed top-down. They were counted from the hop chains
 - The map's 11 drawing kinds each map to a predicate, so every drawn edge is a claim. `graph.json` now carries each edge's predicate and claim id, the predicates with their families, and a drawing style per predicate, and the Atlas tab styles edges from it.
 - `ontology` lookup: classes, predicates with counts, walks, and the coverage boundary (which predicates this atlas populates, from which sources).
 
-Design: [embarch-atlas/design.md](../../../embarch-atlas/design.md), the live graph section.
+Design: [embarch-atlas/design.md](../../../history/archive/atlas/design.md), the live graph section.
 
 ## Next steps
 

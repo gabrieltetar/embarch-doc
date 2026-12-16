@@ -1,32 +1,32 @@
 # embarch-atlas: design
 
-**Status:** active, 2026-12-16. **The atlas is being redesigned: [spec.md](spec.md) is the single source of truth it moves toward**, and this index and its `design/` files describe the atlas being migrated, its `main` taking fixes only; a section here is deleted when its migration row closes (spec.md §6). This doc records the decisions it states below; the `embarch-atlas` repo's `DESIGN.md` (a long working draft, dated 2026-09-30, which still says it will move here) carries the detail each section points at, and it is the code's own reference. The repo is public on GitHub. The human surface is [embarch-ui decisions 52-54 and 118-139](../embarch-ui/decisions.md); unresolved: [open.md](open.md).
+**Status:** retired, 2026-12-16. Archived during the atlas redesign, for reference: the truth is [spec.md](../../../embarch-atlas/spec.md). **The atlas is being redesigned: [spec.md](../../../embarch-atlas/spec.md) is the single source of truth it moves toward**, and this index and its `design/` files describe the atlas being migrated, its `main` taking fixes only; a section here is deleted when its migration row closes (spec.md §6). This doc records the decisions it states below; the `embarch-atlas` repo's `DESIGN.md` (a long working draft, dated 2026-09-30, which still says it will move here) carries the detail each section points at, and it is the code's own reference. The repo is public on GitHub. The human surface is [embarch-ui decisions 52-54 and 118-139](../../../embarch-ui/decisions.md); unresolved: [open.md](open.md).
 
-**[`research/`](research/) is still raw intake, not folded:** the landscape survey (five notes, 2026-09), findings and not decisions, deleted once the design that consumes them is written; [its README](research/README.md) records the scope the survey was run under. The repo has its own `research/` of document-pipeline notes, separate from this one. See [embarch.md](../embarch.md) §2 for the suite lineage (the original `gabrieltetar/embarch` C#/WPF static-analysis GUI) and §3 for its one-line purpose. [suite/roadmap.md](../suite/roadmap.md) says where it sits in the suite's plan.
+**[`research/`](../../../embarch-atlas/research/) is still raw intake, not folded:** the landscape survey (five notes, 2026-09), findings and not decisions, deleted once the design that consumes them is written; [its README](../../../embarch-atlas/research/README.md) records the scope the survey was run under. The repo has its own `research/` of document-pipeline notes, separate from this one. See [embarch.md](../../../embarch.md) §2 for the suite lineage (the original `gabrieltetar/embarch` C#/WPF static-analysis GUI) and §3 for its one-line purpose. [suite/roadmap.md](../../../suite/roadmap.md) says where it sits in the suite's plan.
 
 ## The map, the organizer and the firmware plane
 
-Moved to [design/map.md](design/map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the forty-nine MCP tools. [design/firmware-planes.md](design/firmware-planes.md): `flow.json` and activities.
+Moved to [design/map.md](map.md): part roles and circuit groups, features with their home and serves, the product story and its eight tiers, the question round, the floor around the MCU's origin, the neighbour table, changed since, the per-build files, and the forty-nine MCP tools. [design/firmware-planes.md](firmware-planes.md): `flow.json` and activities.
 
 ## The rule check and hardware configurations
 
-[design/rule-check.md](design/rule-check.md): the rule registry, the violation ledger and its states (`fixed` among them), the electrical, computed and firmware-coverage rules, recorded issues, `[rules]`, the severity gate, waivers, `drc` and `graph.json` schema 4. [design/hardware-configs.md](design/hardware-configs.md): board revisions, reworks, variants, configurations and units, the effective netlist, the absorb check, the configuration driver and its measured cost, and lookups that name their configuration.
+[design/rule-check.md](rule-check.md): the rule registry, the violation ledger and its states (`fixed` among them), the electrical, computed and firmware-coverage rules, recorded issues, `[rules]`, the severity gate, waivers, `drc` and `graph.json` schema 4. [design/hardware-configs.md](hardware-configs.md): board revisions, reworks, variants, configurations and units, the effective netlist, the absorb check, the configuration driver and its measured cost, and lookups that name their configuration.
 
 ## The platform: Zephyr and its modules
 
-[design/platform.md](design/platform.md): the lock a commit pins and its basis, the stamp's `platform` and the used-file ledger, the store an older commit builds from, MAP.md's `Platform:` line, the `platform` and `binding` lookups, the diff's platform block and `diff --isolate`, rule class `platform`, `platform preview`.
+[design/platform.md](platform.md): the lock a commit pins and its basis, the stamp's `platform` and the used-file ledger, the store an older commit builds from, MAP.md's `Platform:` line, the `platform` and `binding` lookups, the diff's platform block and `diff --isolate`, rule class `platform`, `platform preview`.
 
 ## Work in flight
 
-[design/work-in-flight.md](design/work-in-flight.md): what the firmware repository's unmerged branches add, read from local refs and git objects, never fetched and never built unless asked; the ref states, the `path`, `text` and `built` rungs, a broken hop answered "in flight on branch X", the `flight` lookup and the overlay the tab draws.
+[design/work-in-flight.md](work-in-flight.md): what the firmware repository's unmerged branches add, read from local refs and git objects, never fetched and never built unless asked; the ref states, the `path`, `text` and `built` rungs, a broken hop answered "in flight on branch X", the `flight` lookup and the overlay the tab draws.
 
 ## The card
 
-[design/card.md](design/card.md): `card`, one entity as a glance for probing it, text for an LLM agent and text with a small SVG crop for the chat; its blocks, the crop's closed token list and its measured time; and the side of the board, read from a pick-and-place export.
+[design/card.md](card.md): `card`, one entity as a glance for probing it, text for an LLM agent and text with a small SVG crop for the chat; its blocks, the crop's closed token list and its measured time; and the side of the board, read from a pick-and-place export.
 
 ## The live graph: claims, freshness, steering
 
-[design/claims.md](design/claims.md): the ontology as data (27 classes, 30 predicates, twelve walks) and the `ontology` lookup, the claims index (`graph.db`, `claims.jsonl`) beside the stores, derived claims with their premises, a strap resolved to its pull, the label rule, the walks, `about` and `trace`, walks under nine lookups, and `graph.json` as a view of the claims. [design/freshness.md](design/freshness.md): the firmware input ledger, a mark per fact and per property, the freshness line on every hardware lookup, `load --build-dir` of a bench build and its image configuration, the build queuing the load, answers from the loaded build. [design/steering.md](design/steering.md): the coverage boundary, three end states and the gap log, `cases`, the hand-read hook and `bypass`, the hand-build rule, and installing both.
+[design/claims.md](claims.md): the ontology as data (27 classes, 30 predicates, twelve walks) and the `ontology` lookup, the claims index (`graph.db`, `claims.jsonl`) beside the stores, derived claims with their premises, a strap resolved to its pull, the label rule, the walks, `about` and `trace`, walks under nine lookups, and `graph.json` as a view of the claims. [design/freshness.md](freshness.md): the firmware input ledger, a mark per fact and per property, the freshness line on every hardware lookup, `load --build-dir` of a bench build and its image configuration, the build queuing the load, answers from the loaded build. [design/steering.md](steering.md): the coverage boundary, three end states and the gap log, `cases`, the hand-read hook and `bypass`, the hand-build rule, and installing both.
 
 ## Which image the build describes
 
@@ -46,11 +46,11 @@ A standard's requirement record may carry a `fw_check`: inputs read from the bui
 
 ## Measuring an LLM agent's answers
 
-[design/agent-eval.md](design/agent-eval.md): `scripts/agent_eval.py`, the same golden question to fresh headless sessions with and without the atlas, graded against the primary sources in a sandbox that hides the answers; the arms, the golden sets, the graders and the judge, the first run and its rerun, and the live graph's gate and closing measure against its definition of done.
+[design/agent-eval.md](agent-eval.md): `scripts/agent_eval.py`, the same golden question to fresh headless sessions with and without the atlas, graded against the primary sources in a sandbox that hides the answers; the arms, the golden sets, the graders and the judge, the first run and its rerun, and the live graph's gate and closing measure against its definition of done.
 
 ## Standalone helpers
 
-Moved verbatim to [design/helpers.md](design/helpers.md): `pdf pages`, `fetch-text` and `derive strain-budget`, CLI verbs outside the document pipeline, none an MCP tool.
+Moved verbatim to [design/helpers.md](helpers.md): `pdf pages`, `fetch-text` and `derive strain-budget`, CLI verbs outside the document pipeline, none an MCP tool.
 
 ## Transport
 
@@ -62,7 +62,7 @@ A target may state `no_board = true` in `atlas.toml` when its PCB has no Zephyr 
 
 ## Bumping when HEAD moves
 
-Opt-in: `embarch-atlas hook install <target>` writes `post-commit`, `post-checkout`, `post-merge` and `post-rewrite` blocks that start a detached worker; it waits until HEAD has been quiet and no rebase or merge is in progress, then runs `update` under the bump lock (a second bump is refused). Every bump records its outcome in `bump/state.json`, so a stopped or failed one (a translation behind its source, a patch that does not apply to its pin, a missing Zephyr SDK, a build failure, explained by name when a property moved) says why on the MAP's stale line and every `src:` line; a workspace off the commit's platform no longer stops one ([design/platform.md](design/platform.md)), and the previous atlas answers until the new one has joined. The hook never runs a second look; `second-look queue --used` batches the backlog's facts that sessions' answers returned. A session may invoke the skills that build or update an atlas (owner, 2026-11-10). Detail: the repo's `DESIGN.md`, "Bumping when HEAD moves".
+Opt-in: `embarch-atlas hook install <target>` writes `post-commit`, `post-checkout`, `post-merge` and `post-rewrite` blocks that start a detached worker; it waits until HEAD has been quiet and no rebase or merge is in progress, then runs `update` under the bump lock (a second bump is refused). Every bump records its outcome in `bump/state.json`, so a stopped or failed one (a translation behind its source, a patch that does not apply to its pin, a missing Zephyr SDK, a build failure, explained by name when a property moved) says why on the MAP's stale line and every `src:` line; a workspace off the commit's platform no longer stops one ([design/platform.md](platform.md)), and the previous atlas answers until the new one has joined. The hook never runs a second look; `second-look queue --used` batches the backlog's facts that sessions' answers returned. A session may invoke the skills that build or update an atlas (owner, 2026-11-10). Detail: the repo's `DESIGN.md`, "Bumping when HEAD moves".
 
 ## Standards and specifications
 
@@ -94,11 +94,11 @@ Each live call that reached Core also appends one decoded line to the live log e
 
 ## A shared datasheet library, and a copy of every file an atlas read
 
-Moved verbatim to [design/library-and-cad.md](design/library-and-cad.md#a-shared-datasheet-library-and-a-copy-of-every-file-an-atlas-read).
+Moved verbatim to [design/library-and-cad.md](library-and-cad.md#a-shared-datasheet-library-and-a-copy-of-every-file-an-atlas-read).
 
 ## Reading an Altium project's sources: `cad`
 
-Moved verbatim to [design/library-and-cad.md](design/library-and-cad.md#reading-an-altium-projects-sources).
+Moved verbatim to [design/library-and-cad.md](library-and-cad.md#reading-an-altium-projects-sources).
 
 ## Which package's pinout `net_trace` reads
 

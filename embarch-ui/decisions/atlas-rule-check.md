@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-07.
 
-What the tab draws from a `graph.json` of schema 4: the atlas's rule check ([embarch-atlas/design/rule-check.md](../../embarch-atlas/design/rule-check.md)) and its hardware configurations ([hardware-configs.md](../../embarch-atlas/design/hardware-configs.md)). Split by mission from [atlas-tab.md](atlas-tab.md), whose decisions stand here, 52 first: the tab draws what the atlas wrote and decides nothing.
+What the tab draws from a `graph.json` of schema 4: the atlas's rule check ([embarch-atlas/design/rule-check.md](../../history/archive/atlas/rule-check.md)) and its hardware configurations ([hardware-configs.md](../../history/archive/atlas/hardware-configs.md)). Split by mission from [atlas-tab.md](atlas-tab.md), whose decisions stand here, 52 first: the tab draws what the atlas wrote and decides nothing.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas-rule-check.md](../spec/atlas-rule-check.md).
 

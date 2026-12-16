@@ -36,7 +36,7 @@ On the final code (632 runs: the edited-tree set, the multi-hop suite, the repla
 - Not yet: zero wrong answers under a trusted label (2 multi-hop, 4 single-hop, all from the smaller model). Answers with a trusted label beside "I did not check" text fell from 68 to 52 on the sets the fixes aimed at.
 - The habit class: the hook denied three habit reads in the evaluation and none was repeated by hand. The real share comes from two weeks of the labelled log.
 
-The numbers in full: [embarch-atlas/design/agent-eval.md](../../../embarch-atlas/design/agent-eval.md).
+The numbers in full: [embarch-atlas/design/agent-eval.md](../../../history/archive/atlas/agent-eval.md).
 
 ## Next steps
 

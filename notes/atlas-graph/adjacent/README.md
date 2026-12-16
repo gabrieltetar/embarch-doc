@@ -22,7 +22,7 @@ In audited real sessions, most hand reads were of things the atlas could not hol
 - Neither is installed yet: that is the owner's step, after the branch lands.
 - Two limits of the build redirect: it denies a hand build for every board but the host ones, not the product's target alone, and it misses a command wrapped in `bash -c`.
 
-Design: [embarch-atlas/design.md](../../../embarch-atlas/design.md), the live graph section.
+Design: [embarch-atlas/design.md](../../../history/archive/atlas/design.md), the live graph section.
 
 ## Next steps
 

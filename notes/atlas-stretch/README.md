@@ -12,7 +12,7 @@ On the `feature/atlas-next-stretch` branches of `embarch-atlas` and `embarch-ui`
 - **The organizer**, designed and built outside this proposal: the product story with eight tiers, the question round, the floor laid around the MCU origin, MCU peripherals as feature circuitry, the neighbour table the tab's keys read, and changed since with ghosts.
 - **The firmware plane's backend**, also outside it: `flow.json` from the ELF, the chain closed past the driver, and activities.
 
-Where it is documented: [embarch-atlas/design/map.md](../../embarch-atlas/design/map.md) and [embarch-ui decisions 118-123](../../embarch-ui/decisions/atlas-tab.md). §4, §6 and §7 of [02-map.md](02-map.md) are the design the build followed, kept as research; where the two differ, the docs are current. **Still proposed**: the trust, planes, hardware and debt rows, V4's staleness, B1 to B9 and the map's stages 2 and 3.
+Where it is documented: [embarch-atlas/design/map.md](../../history/archive/atlas/map.md) and [embarch-ui decisions 118-123](../../embarch-ui/decisions/atlas-tab.md). §4, §6 and §7 of [02-map.md](02-map.md) are the design the build followed, kept as research; where the two differ, the docs are current. **Still proposed**: the trust, planes, hardware and debt rows, V4's staleness, B1 to B9 and the map's stages 2 and 3.
 
 ## Files
 

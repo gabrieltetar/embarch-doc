@@ -17,7 +17,7 @@ The stores stay the truth. The index (`graph.db`, with a deterministic `claims.j
 - `check`: lists the rules an edit leaves unchecked, the stale limit verdicts and, when a bench build of the working tree is loaded, re-runs the limit rules from the bounds table against it and says what would open, close or move. The report lives with the build; the pinned ledger is not touched.
 - The code plane: what each compiled firmware unit reads (configuration symbols, devicetree labels) and the device APIs it calls, as claims sourced from the unit. An edit anywhere in a unit stales that unit's claims and no other's.
 
-Design: [embarch-atlas/design.md](../../../embarch-atlas/design.md), the live graph section.
+Design: [embarch-atlas/design.md](../../../history/archive/atlas/design.md), the live graph section.
 
 ## Next steps
 

@@ -1,6 +1,6 @@
 # embarch-atlas: design, standalone helpers
 
-**Status:** active, 2026-12-12. Split verbatim from [design.md](../design.md), which stays the index: three CLI verbs that need no atlas or stand outside the document pipeline, none an MCP tool. Detail: the repo's `DESIGN.md`, under each section's name.
+**Status:** retired, 2026-12-16. Archived during the atlas redesign, for reference: the truth is [spec.md](../../../embarch-atlas/spec.md). Split verbatim from [design.md](design.md), which stays the index: three CLI verbs that need no atlas or stand outside the document pipeline, none an MCP tool. Detail: the repo's `DESIGN.md`, under each section's name.
 
 ## Pages of any PDF as images
 

@@ -1,6 +1,6 @@
 # embarch-atlas: design, the rule check
 
-**Status:** active, 2026-12-07. Split from [design.md](../design.md), which stays the index. The detail of every section is in the `embarch-atlas` repo's `DESIGN.md`, "The rule check and hardware configurations: the contract"; the configurations a violation is judged in: [hardware-configs.md](hardware-configs.md); the human surface: [the Atlas tab](../../embarch-ui/spec/atlas.md); unresolved: [open.md](../open.md). Every example is the invented PL-1 fixture (`tests/pl1_hardware.py`).
+**Status:** retired, 2026-12-16. Archived during the atlas redesign, for reference: the truth is [spec.md](../../../embarch-atlas/spec.md). Split from [design.md](design.md), which stays the index. The detail of every section is in the `embarch-atlas` repo's `DESIGN.md`, "The rule check and hardware configurations: the contract"; the configurations a violation is judged in: [hardware-configs.md](hardware-configs.md); the human surface: [the Atlas tab](../../../embarch-ui/spec/atlas.md); unresolved: [open.md](open.md). Every example is the invented PL-1 fixture (`tests/pl1_hardware.py`).
 
 **The owner's ask** (2026-12-06): the atlas should work "Like a DRC check in Altium", and "For the firmware going back should warn some features do not have a code feature". **One violation ledger over the atlas's detectors, judged per hardware configuration.** A violation is two cited sources that disagree, or an absence with its search; never a measurement of the board.
 

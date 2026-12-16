@@ -31,7 +31,7 @@ re-deriving a partial version of it from scratch.
   client *name* is necessary and not sufficient: the pre-push hook catches names,
   nothing catches internals.
 - **No decisions here.** A conclusion drawn from this material belongs in
-  [`../design.md`](../design.md) (and, once the sub-project resumes, in its
+  [`../design.md`](../../history/archive/atlas/design.md) (and, once the sub-project resumes, in its
   `decisions.md`). A verdict stated here is a note about what the evidence
   supports, not a commitment the suite has made.
 - **This folder is temporary.** It follows the milestone-doc rule in

@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-08.
 
-What the tab draws of the work on the firmware repository's unmerged branches, from the file `embarch-atlas` writes for it ([embarch-atlas/design/work-in-flight.md](../../embarch-atlas/design/work-in-flight.md)). Decision 52 stands: the tab draws what the atlas wrote and decides nothing.
+What the tab draws of the work on the firmware repository's unmerged branches, from the file `embarch-atlas` writes for it ([embarch-atlas/design/work-in-flight.md](../../history/archive/atlas/work-in-flight.md)). Decision 52 stands: the tab draws what the atlas wrote and decides nothing.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas-flight.md](../spec/atlas-flight.md).
 

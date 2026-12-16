@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-09.
 
-What the tab draws of the Zephyr and modules an atlas was built on, from the sections `embarch-atlas` writes for it ([embarch-atlas/design/platform.md](../../embarch-atlas/design/platform.md)). Decision 52 stands: the tab draws what the atlas wrote and decides nothing.
+What the tab draws of the Zephyr and modules an atlas was built on, from the sections `embarch-atlas` writes for it ([embarch-atlas/design/platform.md](../../history/archive/atlas/platform.md)). Decision 52 stands: the tab draws what the atlas wrote and decides nothing.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas-platform.md](../spec/atlas-platform.md).
 

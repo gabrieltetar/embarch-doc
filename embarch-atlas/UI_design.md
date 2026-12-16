@@ -13,4 +13,4 @@ The Atlas tab and the map it draws for people: the layout (footprints, zoom leve
 
 ## Where it starts when it thaws
 
-The atlas being migrated describes today's map in [design/map.md](design/map.md) and [design/firmware-planes.md](design/firmware-planes.md), and the tab in [embarch-ui/spec/atlas.md](../embarch-ui/spec/atlas.md). Each part is kept, changed or cut against the new backend then, in the migration's rows ([spec.md](spec.md) §6).
+The archived design describes today's map in [map](../history/archive/atlas/map.md) and [firmware planes](../history/archive/atlas/firmware-planes.md), and the tab in [embarch-ui/spec/atlas.md](../embarch-ui/spec/atlas.md): lessons to read, not a base to migrate. Old code is reused only where it meets a statement ([spec.md](spec.md) §6).
