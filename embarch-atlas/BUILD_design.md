@@ -20,4 +20,4 @@ Building one atlas from nothing: translating the engineer's documents (schematic
 
 ## Where it starts when it thaws
 
-The atlas being migrated: the code repo's `DESIGN.md` (the document pipeline, records, the schematic ingest ladder), [design/platform.md](design/platform.md), [design/library-and-cad.md](design/library-and-cad.md), [design/hardware-configs.md](design/hardware-configs.md), and the `atlas-translate-docs` and `atlas-build` skills. Each part is kept, changed or cut against the new backend, in the migration's rows ([spec.md](spec.md) §6).
+The archived design, as lessons to read: the code repo's `DESIGN.md` (the document pipeline, records, the schematic ingest ladder), [platform](../history/archive/atlas/platform.md), [library and `cad`](../history/archive/atlas/library-and-cad.md), [hardware configurations](../history/archive/atlas/hardware-configs.md), and the `atlas-translate-docs` and `atlas-build` skills. Old code is reused only where it meets a statement ([spec.md](spec.md) §6).

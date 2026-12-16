@@ -1,6 +1,6 @@
 # embarch-atlas: design, the firmware planes
 
-**Status:** active, 2026-12-08. Split by mission from [map.md](map.md), which keeps the map's floor, the organizer and the neighbour table with the firmware planes' rows; [design.md](../design.md) stays the index. The detail of every section is in the `embarch-atlas` repo's `DESIGN.md`, under the section this file names; the code plane's human surface is [embarch-ui decisions 129-135](../../embarch-ui/decisions/atlas-code-plane.md).
+**Status:** retired, 2026-12-16. Archived during the atlas redesign, for reference: the truth is [spec.md](../../../embarch-atlas/spec.md). Split by mission from [map.md](map.md), which keeps the map's floor, the organizer and the neighbour table with the firmware planes' rows; [design.md](design.md) stays the index. The detail of every section is in the `embarch-atlas` repo's `DESIGN.md`, under the section this file names; the code plane's human surface is [embarch-ui decisions 129-135](../../../embarch-ui/decisions/atlas-code-plane.md).
 
 ## The firmware plane: `flow.json` and activities
 

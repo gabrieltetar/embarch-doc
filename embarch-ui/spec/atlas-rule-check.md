@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-08.
 
-Split verbatim from [atlas.md](atlas.md), which holds the map they are drawn on and its schema-4 row. Why: [decisions/atlas-rule-check.md](../decisions/atlas-rule-check.md) (126–128). What the atlas writes: [embarch-atlas/design/rule-check.md](../../embarch-atlas/design/rule-check.md) and [hardware-configs.md](../../embarch-atlas/design/hardware-configs.md).
+Split verbatim from [atlas.md](atlas.md), which holds the map they are drawn on and its schema-4 row. Why: [decisions/atlas-rule-check.md](../decisions/atlas-rule-check.md) (126–128). What the atlas writes: [embarch-atlas/design/rule-check.md](../../history/archive/atlas/rule-check.md) and [hardware-configs.md](../../history/archive/atlas/hardware-configs.md).
 
 ## The rule check
 

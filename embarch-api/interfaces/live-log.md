@@ -35,7 +35,7 @@ One JSON object, one line, UTF-8.
 | `core` | One object per gated call, in order: `{seq, hash, repeat, method, path, status}`. `seq` and `hash` are Core's call-log entry (`null` against a Core that sent none); `repeat` is set when an identical read folded into entry `seq`; `status` is the HTTP status, so a refusal is a `409` here and `ok` false |
 | `session` | `{holder, started_at}` of the live lease, or `null` |
 
-**A writer's own fields.** The fields above are the contract every writer fills. A writer may add others, which is no `schema` bump, and records them in its own docs; a reader tells writers apart by `writer` and ignores a field it does not know. The atlas adds `outcome` (`answered`, `did-not-run`, `refused`, `no-reply`, `may-have-run`; [embarch-atlas design](../../embarch-atlas/design.md)). embarch-api writes none: its `ok` and `core[].status` carry the same fact.
+**A writer's own fields.** The fields above are the contract every writer fills. A writer may add others, which is no `schema` bump, and records them in its own docs; a reader tells writers apart by `writer` and ignores a field it does not know. The atlas adds `outcome` (`answered`, `did-not-run`, `refused`, `no-reply`, `may-have-run`; [embarch-atlas design](../../history/archive/atlas/design.md)). embarch-api writes none: its `ok` and `core[].status` carry the same fact.
 
 The 4096-byte cap is chosen, not measured.
 

@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-08.
 
-What the tab draws once the atlas lays the firmware planes ([embarch-atlas/design/firmware-planes.md](../../embarch-atlas/design/firmware-planes.md)), and the first-screen rules set on the floor under them in the same pass ([map.md](../../embarch-atlas/design/map.md)). Split by mission from [atlas-tab.md](atlas-tab.md), whose decisions stand here, 52 first: the tab draws what the atlas wrote and decides nothing.
+What the tab draws once the atlas lays the firmware planes ([embarch-atlas/design/firmware-planes.md](../../history/archive/atlas/firmware-planes.md)), and the first-screen rules set on the floor under them in the same pass ([map.md](../../history/archive/atlas/map.md)). Split by mission from [atlas-tab.md](atlas-tab.md), whose decisions stand here, 52 first: the tab draws what the atlas wrote and decides nothing.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md).
 

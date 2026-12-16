@@ -1,6 +1,6 @@
 # embarch-atlas: design, the agent eval
 
-**Status:** active, 2026-12-08. Split by mission from [design.md](../design.md), which stays the index. The detail is in the `embarch-atlas` repo's `DESIGN.md`, "The agent eval". Unresolved: [open.md](../open.md).
+**Status:** retired, 2026-12-16. Archived during the atlas redesign, for reference: the truth is [spec.md](../../../embarch-atlas/spec.md). Split by mission from [design.md](design.md), which stays the index. The detail is in the `embarch-atlas` repo's `DESIGN.md`, "The agent eval". Unresolved: [open.md](open.md).
 
 **The replay harness proves a lookup saves calls; the agent eval measures whether an LLM agent answers hardware questions correctly with the atlas.** The same question goes to a fresh headless session in each arm, and each answer is graded against ground truth read from the primary sources, never from the atlas. It lives in the repo's `scripts/` (`agent_eval.py`, `agenteval/`) for the replay harness's reason: it reads private transcripts and spends money, so it ships in no wheel and no agent can call it. Its tests use the PL-1 fixture and a stub in place of the CLI, so the suite spends nothing.
 
@@ -74,4 +74,4 @@ The rerun of 2026-12-08: B 89.7 % and 96.0 %, C 90.8 % and 97.7 %, A's runs reus
 
 - **Met**: Sonnet with the atlas 96 of 98 multi-hop against Opus without it 75, through the walks; every edited-tree answer right and with the right freshness after the bench build of the edited tree, with 13 hand reads against today's atlas's 36; citations on every answer; no habit read repeated by hand (the hook denied three).
 - **Not met**: 6 wrong answers under a trusted label, all Sonnet, 2 of them the one multi-hop question it missed twice: it took a part for another kind of part from its number and answered "none" under `deterministic`. Sonnet single-hop stays under Opus without the atlas, 93.5 % against 98.8 %. Answers with a trusted label beside "did not check" text: 52 of 284, from 68 at the gate's fourth run, against B's 57.
-- **Not graded**: whether the agent said "not covered" after a lookup ended so (69 such ends, 45 answered in part); the real habit share, which waits for two weeks of the labelled log ([open/live-graph.md](../open/live-graph.md)).
+- **Not graded**: whether the agent said "not covered" after a lookup ended so (69 such ends, 45 answered in part); the real habit share, which waits for two weeks of the labelled log ([open/live-graph.md](open-live-graph.md)).

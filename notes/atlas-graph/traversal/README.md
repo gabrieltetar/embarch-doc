@@ -21,7 +21,7 @@ Every walk ends with the same footer: the atlas, the layer, the claim count, the
 
 The Atlas tab no longer walks the graph: `graph.json` carries a walks section the tab lights. Those walks are the tab's six former ones, ported to the backend, not the twelve above.
 
-Design: [embarch-atlas/design.md](../../../embarch-atlas/design.md), the live graph section.
+Design: [embarch-atlas/design.md](../../../history/archive/atlas/design.md), the live graph section.
 
 ## Next steps
 

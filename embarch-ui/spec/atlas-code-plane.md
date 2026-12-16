@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-08.
 
-Split by mission from [atlas.md](atlas.md), which holds the map it is drawn on. Why: [decisions/atlas-code-plane.md](../decisions/atlas-code-plane.md) (129–135). What the atlas writes: [embarch-atlas/design/firmware-planes.md](../../embarch-atlas/design/firmware-planes.md).
+Split by mission from [atlas.md](atlas.md), which holds the map it is drawn on. Why: [decisions/atlas-code-plane.md](../decisions/atlas-code-plane.md) (129–135). What the atlas writes: [embarch-atlas/design/firmware-planes.md](../../history/archive/atlas/firmware-planes.md).
 
 ## What it draws
 

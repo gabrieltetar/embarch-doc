@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-09.
 
-What the tab draws of the Zephyr and modules an atlas was built on, and of its platform previews. Why: [decisions/atlas-platform.md](../decisions/atlas-platform.md) (137, 138). What the atlas writes: [embarch-atlas/design/platform.md](../../embarch-atlas/design/platform.md). Drawn on the map of [atlas.md](atlas.md); the configuration bar it shares: [atlas-rule-check.md](atlas-rule-check.md#hardware-configurations). With no `platform` section in `graph.json` nothing here is drawn.
+What the tab draws of the Zephyr and modules an atlas was built on, and of its platform previews. Why: [decisions/atlas-platform.md](../decisions/atlas-platform.md) (137, 138). What the atlas writes: [embarch-atlas/design/platform.md](../../history/archive/atlas/platform.md). Drawn on the map of [atlas.md](atlas.md); the configuration bar it shares: [atlas-rule-check.md](atlas-rule-check.md#hardware-configurations). With no `platform` section in `graph.json` nothing here is drawn.
 
 ## The row, the panel, the banner
 

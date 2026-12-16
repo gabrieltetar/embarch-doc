@@ -6,7 +6,7 @@
 
 **EmbArch ships premade test suites for standards** (USB PD R3.2 first), and the engineer and agent add **custom suites** for one project's own context. The owner is reworking the atlas, **drafted in [notes/atlas/](../atlas/README.md), and starts there**; this file records what the HIL side needs from it, and [notes/atlas/11-hil.md](../atlas/11-hil.md) says where each need lands.
 
-**Why this fits the atlas:** a standard binds a *role* (a PD source, a sink), not a part, and the atlas already models it that way ([atlas design](../../embarch-atlas/design.md#standards-and-specifications)). A requirement record there already carries a static `fw_check`, which compares the firmware's configuration with the standard ([same doc](../../embarch-atlas/design.md#firmware-configuration-against-a-standard)). **A premade test is the dynamic check of the same requirement**, joined to it by requirement ID: one requirement, three things (the requirement, its static configuration check, its hardware test).
+**Why this fits the atlas:** a standard binds a *role* (a PD source, a sink), not a part, and the atlas already models it that way ([atlas design](../../history/archive/atlas/design.md#standards-and-specifications)). A requirement record there already carries a static `fw_check`, which compares the firmware's configuration with the standard ([same doc](../../history/archive/atlas/design.md#firmware-configuration-against-a-standard)). **A premade test is the dynamic check of the same requirement**, joined to it by requirement ID: one requirement, three things (the requirement, its static configuration check, its hardware test).
 
 ## Decided
 
@@ -29,7 +29,7 @@ The Test runner reads these when an atlas is present; their shape is the rework'
 
 1. **A requirement ID** that is stable across revisions of one standard, matching the IDs the suite cites.
 2. **The join from a suite's test to its requirement record**, so the report quotes the engineer's own distilled text and the static `fw_check` sits beside the dynamic test.
-3. **Applicability from the standard**: the atlas's `applies` lookup already answers what a role must support ([protocol records](../../embarch-atlas/design.md#protocol-records)), and the report's count of the standard's applicable requirements comes from it ([03](03-test.md#the-report)).
+3. **Applicability from the standard**: the atlas's `applies` lookup already answers what a role must support ([protocol records](../../history/archive/atlas/design.md#protocol-records)), and the report's count of the standard's applicable requirements comes from it ([03](03-test.md#the-report)).
 4. **The capabilities the atlas can decode from a build**, so the engineer is asked only for the rest; each one marked `decoded`.
 5. **The hardware a run ran on** (the unit, its board revision and reworks), which [notes/atlas/11-hil.md](../atlas/11-hil.md) already adds.
 

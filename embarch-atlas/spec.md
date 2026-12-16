@@ -92,10 +92,10 @@
 
 ## 6. Transition
 
-**Freeze, then migrate by statement** (owner, 2026-12-16), tracked in EMB-694.
+**Redesign first, then build, reusing old code where it fits** (owner, 2026-12-16), tracked in EMB-694.
 
 - `embarch-atlas` `main` takes fixes only.
-- Every part of today's atlas gets a row (keep, change, cut, new) tied to a statement; each change is a unit behind the eval, no gate below the frozen atlas's last measure.
-- The backend (§1 to §4) first; the tab, the build and the update are designed against it after.
+- The backend (§1 to §4) is designed whole from this document, then built; the tab, the build and the update are designed against it after.
+- Old code is reused only where it meets a statement; no gate falls below the frozen atlas's last measure.
 - An atlas the frozen code built answers until the new code rebuilds it.
-- A section of [design.md](design.md) and its siblings is deleted when its row closes.
+- The old design is [archived](../history/archive/atlas/design.md), for reference.

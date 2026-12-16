@@ -1,6 +1,6 @@
 # embarch-atlas: design, the datasheet library and `cad`
 
-**Status:** active, 2026-11-25. Sections moved verbatim out of [design.md](../design.md) (atlas 107), which stays the index.
+**Status:** retired, 2026-12-16. Archived during the atlas redesign, for reference: the truth is [spec.md](../../../embarch-atlas/spec.md). Sections moved verbatim out of [design.md](design.md) (atlas 107), which stays the index.
 
 ## A shared datasheet library, and a copy of every file an atlas read
 

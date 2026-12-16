@@ -15,13 +15,13 @@
 - embarch-atlas refs lists every section, Kconfig symbol and devicetree node in one read (--json); read-only, for the chat linker (EMB-404).
 - Atlas lookups show a live measured value beside the datasheet claim it bears on; a disagreement is a `measured-vs-datasheet` finding in the mismatch report.
 - Atlas `live write-back` / MCP `write_back` writes a live finding as a `measured` fact, its receipt read from Core's call-log entries and its image named; another build is flagged, never refused.
-- Atlas live tools append a decoded line (answer plus every Core call-log entry) to the live log embarch-api writes; see [design](../embarch-atlas/design.md).
+- Atlas live tools append a decoded line (answer plus every Core call-log entry) to the live log embarch-api writes; see [design](archive/atlas/design.md).
 - Atlas: a module datasheet's pin records may carry a SoC `port`, which gives an unnamed pad its port and DT use in pins.md (design.md).
 - embarch-atlas's Maxim template reads a single B7..B0 bit-column register map with no per-register headings as 8-bit registers; a column span vs [m:n] mismatch is reported (EMB-34).
 - embarch-atlas: `doc regparse --template maxim` also reads `Name Register (0x..)` headings with one summary table carrying DEFAULT; a row or heading missing its twin is a conflict (EMB-34).
 - embarch-atlas: `mcu rm-outline` reads a single-root outline's chapters and `mcu vote` parses Nordic-style register pages (synthetic fixtures only; real-datasheet run owed). See DESIGN.md.
 - atlas: `board-diff` diffs an Altium project's parts and pin nets against a PDF-built atlas's netlist; a renamed net is name-only; exit 1 on a difference (EMB-88)
-- Atlas: `embarch-atlas cad` reads an Altium project's SchDoc sources into parts, pin nets and variant not-fitted parts, read-only; synthetic fixtures only ([design](../embarch-atlas/design.md)).
+- Atlas: `embarch-atlas cad` reads an Altium project's SchDoc sources into parts, pin nets and variant not-fitted parts, read-only; synthetic fixtures only ([design](archive/atlas/design.md)).
 - Atlas `derive strain-budget <file>`: section modulus, strain, deflection, bridge output, noise-limited resolution from loads and geometry, each (derived) with its formula; no atlas read (atlas/081).
 - Atlas `q shell-commands` and MCP `shell_commands`: the shell commands an image has, with argument counts and help, read from its ELF; stale-flagged when the ELF changes (atlas/080).
 - Atlas `q rc_timing` and MCP `rc_timing`: worst-case time for a series R and C node to cross the receiving pin's guaranteed VIH or VIL, each input cited or named assumed (atlas/079).
@@ -32,7 +32,7 @@
 - The atlas gains a nineteenth lookup, `net_find`: every net matching a name pattern across all boards with its pins (CLI `q net-find`, read-only MCP tool).
 - `schematic_text` (CLI `q schematic-text`, MCP): search schematic PDF page text, each hit with board, file, page, sheet; see embarch-atlas DESIGN.md.
 - Atlas schematic ingest recovers a module's rotated pad names from the PDF text layer, marked text-layer; unpairable pads go to issues.md (EMB-89).
-- atlas: `[project] library` names a shared datasheet folder read beside sources; `doc prep` and `schematic` keep a sha256 copy of each file they read ([design](../embarch-atlas/design.md)).
+- atlas: `[project] library` names a shared datasheet folder read beside sources; `doc prep` and `schematic` keep a sha256 copy of each file they read ([design](archive/atlas/design.md)).
 - A session in a git worktree of an atlas-equipped repo now resolves the main clone's atlas (CLI, MCP, `atlas-use` skill); an explicit `--atlas-dir` still wins.
 - scripts/replay.py in embarch-atlas replays recorded shell calls through the lookup that replaces them and prints a numbers-only before/after table; not a verb (reads private transcripts).
 - `embarch-atlas schematic` now writes boards/<label>/issues.md (kind, net, sheet, page per extractor issue), prints its path, and MAP.md links it.
@@ -97,7 +97,7 @@
 - `codecheck` no longer reads `*_OFFSET` / `*_OFS` defines as register addresses, so masks stop being tied to a phantom register by position.
 - codecheck reads only the driver sources the build compiled plus their quoted includes, and skips `*_UA`/`*_MV`/`*_MAX_*`/`*_STEP_*` constants as register addresses (atlas 030).
 - Atlas build directory is keyed on the build arguments too, so changing a target's extra_args (sysbuild or not) no longer fails in CMake on a stale cache.
-- atlas `join` decodes devicetree pin use on Nordic nRF (psels, nordic,nrf-gpio), folds nrfx-only nodes out of dt-no-driver, and says when a family has no decoder: [design](../embarch-atlas/design.md)
+- atlas `join` decodes devicetree pin use on Nordic nRF (psels, nordic,nrf-gpio), folds nrfx-only nodes out of dt-no-driver, and says when a family has no decoder: [design](archive/atlas/design.md)
 - atlas build pins a multi-image sysbuild atlas to the application image, picked by domains.yaml default, else the app directory name.
 
 ### Decided

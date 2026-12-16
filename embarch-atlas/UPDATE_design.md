@@ -61,4 +61,4 @@ Three things, so that Zephyr is one binding and not the model: how to build a st
 
 ## Where it starts when it thaws
 
-The atlas being migrated: [design/freshness.md](design/freshness.md) (the firmware input ledger, per-fact marks, loading a bench build, the push from the build tool), [design.md](design.md) "Bumping when HEAD moves", [design/platform.md](design/platform.md) (building a commit on the platform it pins), [design/work-in-flight.md](design/work-in-flight.md) and the `atlas-update` skill. Each part is kept, changed or cut against the new backend, in the migration's rows ([spec.md](spec.md) §6).
+The archived design, as lessons to read: [freshness](../history/archive/atlas/freshness.md) (the firmware input ledger, per-fact marks, loading a bench build, the push from the build tool), [the index](../history/archive/atlas/design.md) "Bumping when HEAD moves", [platform](../history/archive/atlas/platform.md) (building a commit on the platform it pins), [work in flight](../history/archive/atlas/work-in-flight.md) and the `atlas-update` skill. Old code is reused only where it meets a statement ([spec.md](spec.md) §6).

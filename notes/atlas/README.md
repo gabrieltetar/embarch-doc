@@ -2,7 +2,7 @@
 
 The research behind [embarch-atlas-planes-proposal.md](../../embarch-atlas-planes-proposal.md): the atlas reorganised into **planes**, each a source of truth with its own version and its own update procedure, and **one join that processes the interactions between them**. Gathered in an interview with the owner on 2026-11-15. **Every answer recorded in these files is the owner's, 2026-11-15, unless it sits under Open.**
 
-The atlas as it stands is the `embarch-atlas` repo's `DESIGN.md` and [embarch-atlas/design.md](../../embarch-atlas/design.md); a claim here about the atlas's code or behaviour cites one of them. The HIL side is [notes/hil/](../hil/README.md), whose [04](../hil/04-premade-suites.md#what-the-hil-side-needs-from-the-atlas-rework) lists what it needs from this rework.
+The atlas as it stands is the `embarch-atlas` repo's `DESIGN.md` and [embarch-atlas/design.md](../../history/archive/atlas/design.md); a claim here about the atlas's code or behaviour cites one of them. The HIL side is [notes/hil/](../hil/README.md), whose [04](../hil/04-premade-suites.md#what-the-hil-side-needs-from-the-atlas-rework) lists what it needs from this rework.
 
 ## Files
 
