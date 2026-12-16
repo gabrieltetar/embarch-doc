@@ -9,6 +9,7 @@ Building one atlas from nothing: translating the engineer's documents (schematic
 ## What already holds
 
 - **Token-efficient or token-less** (the owner's words above): scripts read everything a script can read, and an LLM is asked only for what they cannot (prose, tables text extraction mangles, figures), once per page content.
+- **One atlas per firmware project, not per commit** (owner, 2026-12-16: "I would rather have one atlas that covers all commits"). The hardware side is built once per document version and board revision; **a firmware plane is built for one firmware state (a commit, or a working tree with edits) when a question asks for it**: that state is built in the atlas's own worktree on the platform versions it pins, its binding's reader turns the build outputs and sources into chip use and code facts, the plane is kept and the build folder is not. No LLM runs in it. **The chip model is the frame and Zephyr one binding of three** (owner: "don't get stuck in a Zephyr model, it's chip model with zephyr support"): each binding brings its own build command, the sign that a build finished, and its reader.
 - **Its cost is measured**: tokens and dollars per atlas, reported and not gated while this design is frozen ([spec.md](spec.md) §5, D12).
 - **The atlas never fetches a document**: the engineer supplies every file, and a missing one becomes a question ([spec.md](spec.md) §1).
 - **Every LLM draft enters as `proposed` with a cite**, and an uncited claim is refused ([spec.md](spec.md) §1).

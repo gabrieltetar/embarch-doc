@@ -6,18 +6,18 @@
 
 ## 1. Logic: what the atlas is and holds
 
-**A read-only hardware knowledge base for an LLM agent working on one firmware product**: its boards at one firmware commit, from the engineer's documents and the firmware's build, answering hardware questions with cited facts. It never fetches a document or writes in the engineer's repositories.
+**A read-only hardware knowledge base for an LLM agent, one per firmware project**: the boards per document version, and the firmware plane of any commit or working tree built on request, without an LLM, and kept. It answers hardware questions with cited facts, never fetches a document and never writes in the engineer's repositories.
 
 **Six planes:**
 
-- **Silicon**: one chip model per MCU part (peripheral instances, registers, pins and the functions each can carry, clock gates, interrupt lines) from the vendor's SVD, the datasheet and a small per-family table, shared by a project's atlases. One target, one MCU.
+- **Silicon**: one chip model per MCU part (peripheral instances, registers, pins and the functions each can carry, clock gates, interrupt lines) from the vendor's SVD, the datasheet and a small per-family table. One target, one MCU.
 - **Board**: parts, pins, nets, board-to-board connectors and circuit groups, from the schematic and BOM, per hardware configuration (revision, rework, variant).
 - **Binding**: chip use, what one image makes of the chip on its exactly named platform, each line citing the devicetree property, macro, init code or configuration file that set it. Zephyr, the nRF5 SDK and STM32Cube are three bindings onto one chip model, so a pin, clock or interrupt question has one answer whatever the firmware.
 - **Code**: what the image's code reads, writes and calls.
 - **Product**: features, requirements, interface items and modes.
 - **Knowledge**: document records (limits, timings, pins, registers, straps, quirks), each citing a page.
 
-**Records in their stores are the truth**; everything else is an index rebuilt from them, byte-identical. Every relation is a claim in one vocabulary (§2), with its sources, provenance and the image and configuration it holds for. A derived claim stores its premises and is as trusted as the weakest, as fresh as the stalest. Rules read claims (§3).
+**Records in their stores are the truth**; everything else is an index rebuilt from them, byte-identical. Every relation is a claim in one vocabulary (§2), with its sources, provenance, and the firmware state, image and configuration it holds for. A derived claim stores its premises and is as trusted as the weakest, as fresh as the stalest. Rules read claims (§3).
 
 - **Provenance, weakest first**: LLM draft (`proposed`), `llm-verified` (a second look passed it), `deterministic`, engineer-confirmed or -declared. An answer carries the weakest label it uses; a fact the agent did not look up makes it `llm-unverified`, naming what was not checked. No rule asserts from a `proposed` fact.
 - **The LLM never runs inside the atlas.** A session drafts into a worklist with a cite per claim; an uncited claim is refused; the engineer confirms. A missing input is a gap or a question, never a guess.
@@ -33,12 +33,12 @@
 
 - **The walk comes to the agent**: every lookup that returns a hardware fact prints its walk under the answer, and `about <any name>` prints a thing's relations and default walk.
 - **Three end states**: answered; in part, naming the failed hop; not covered, with the reason. Each miss is logged; a recurring gap becomes a use case.
-- **One footer on every answer**: addresses cited, weakest provenance, each fact's freshness, configuration and image, the next call.
+- **One footer on every answer**: addresses cited, weakest provenance, each fact's freshness, configuration, firmware state and image, the next call.
 - **An answer prints what the question needs** and pages the rest.
 
 ## 3. Mismatch: design, schematic and firmware
 
-**A mismatch is two cited sources that disagree, or an absence with its search; never a measurement.** The three sides are compared pairwise, datasheets and standards being the reference each is held to:
+**A mismatch is two cited sources that disagree, or an absence with its search; never a measurement.** The three sides are compared pairwise, against datasheets and standards as reference:
 
 | Pair | For example |
 |---|---|
