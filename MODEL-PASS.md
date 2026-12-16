@@ -20,6 +20,7 @@
 
 Before round 1, for each family:
 
+1. **The shared extraction's contract**: what a firmware state, an image and a hardware configuration are, which board and document versions an image is paired with, and what chip use holds, fixed before any model reads them.
 1. **A build on this host** of each sample, through EmbArch's build tool. A firmware plane comes only from a build the component saw; a family with no host build is reported, not scored. Toolchains and SDKs are the owner's installs.
 2. **The hardware documents** each sample needs, supplied by the owner: the component never fetches one.
 3. **Golden sets of at least 25 questions**, so that two repeats give the 50 paired runs a gate needs, the held-out split fixed.
