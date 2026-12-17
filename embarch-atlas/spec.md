@@ -29,7 +29,7 @@
 
 **One address scheme, `kind:id`, and one vocabulary of predicates, as data**, each with a domain, a range and an inverse; a claim outside them is refused and logged. The vocabulary is counted from real questions' hop chains, never designed top-down, and every predicate has a writer.
 
-**A walk is a named path over predicates, named after the question it answers** (which rail powers this part). **Walks run in code, not in the agent's context**: a covered multi-hop question takes at most two calls.
+**A walk is a named path over predicates, named after the question it answers**. **Walks run in code, not in the agent's context**: a covered multi-hop question takes at most two calls.
 
 - **The walk comes to the agent**: every lookup that returns a hardware fact prints its walk under the answer, and `about <any name>` prints a thing's relations and default walk.
 - **Three end states**: answered; in part, naming the failed hop; not covered, with the reason. Each miss is logged; a recurring gap becomes a use case.
@@ -85,7 +85,7 @@
 | D6 | Wrong answers under a trusted label | None |
 | D7 | Every answer | Cites addresses, provenance, freshness |
 | D8 | A question outside the boundary | Said so; the miss logged |
-| D9 | Blocked calls over 20+ real sessions | None repeated by hand, save a hook or atlas fault then fixed |
+| D9 | Blocked calls over 20+ real sessions, after the build | None repeated by hand, bar a fixed hook or atlas fault |
 | D10 | An uncommitted edit | Answered after the next build; stale, naming the file, before |
 | D11 | Mismatch catch rate, per pair | Set once cases are mined from the samples' history |
 | D12 | Building and updating an atlas | Tokens and dollars reported; not gated while frozen |
@@ -95,7 +95,7 @@
 **Search the design, then build, reusing old code where it fits** (owner, 2026-12-16), tracked in EMB-694.
 
 - `embarch-atlas` `main` takes fixes only and is the frozen baseline; open atlas branches feed the redesign, none lands.
-- The design settles by [the design search](../MODEL-PASS.md): candidate models scored on §5 until one wins twice; its statements become this document.
+- The design settles by [the design search](../MODEL-PASS.md): candidate models scored on §5 until one wins, or is stable after five rounds; its statements become this document.
 - Old code is reused only where it meets a statement.
 - One switch at 1.0, once all three bindings pass and the tab and translation are redone.
 - The old design is [archived](../history/archive/atlas/design.md), for reference.
