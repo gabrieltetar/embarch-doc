@@ -16,10 +16,12 @@
 
 **Only the serving layer varies** (owner, 2026-12-16): every model reads the same fact store. Two kinds of candidate:
 
-- **A variant** changes a parameter of a shared prototype (the always-loaded budget, the answer format, the footer, the severity scheme, the model that reads the output): a configuration, no builder, one variable at a time, so a loss has one cause.
+- **A variant** changes a parameter of a shared prototype (the toolset profile, the always-loaded budget, the answer format, the footer, the severity scheme, the model that reads the output): a configuration, no builder, one variable at a time, so a loss has one cause.
 - **An architecture** changes the ontology or the walks: a branch, a builder, and a card of one page (the hypothesis, what it changes against the frozen design, its predicted result per gate). A round holds at most one or two.
 
 The frozen design (`main`) is variant zero.
+
+**Toolsets are a variant family** (owner, 2026-12-17): the first prototype reads a toolset profile from its configuration (which lookups are on, and how long their descriptions are), because the tool list is re-read every turn. Round 1's designer draws a ladder of three to five profiles from the recorded calls per tool, the need lists and the budget the total-token gate implies, each with full and short descriptions; it always holds today's full surface as the baseline and at least one profile under that budget.
 
 ## 3. Step 4: a round
 
@@ -53,7 +55,7 @@ A gate judged on fewer than 50 paired runs is reported, not passed, and printed 
 
 ## 6. What the atlas search decides
 
-The serving variables the spec review of 2026-12-16 handed to the search: the always-loaded surface's token budget; the firmware state a session outside every worktree answers for; whether pin and peripheral addresses name their MCU; the severity scheme (the frozen design's rule is the one to beat); which model reads the atlas's output for the worker; and the walks and lookups themselves.
+The serving variables the spec review of 2026-12-16 handed to the search: the toolset profile and the always-loaded surface's token budget; the firmware state a session outside every worktree answers for; whether pin and peripheral addresses name their MCU; the severity scheme (the frozen design's rule is the one to beat); which model reads the atlas's output for the worker; and the walks and lookups themselves.
 
 ## 7. Spend
 
