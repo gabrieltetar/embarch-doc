@@ -1,6 +1,6 @@
 # embarch-doc: the design search
 
-**Status:** draft, 2026-12-16. How a design settles by measurement: candidate models of a component are built cheaply, scored on its hard gates against private samples, and the one that wins twice becomes its spec. First use: the atlas redesign ([embarch-atlas/spec.md](embarch-atlas/spec.md) §5 and §6). Roles, models, hard rules and spend follow [FABLE-PASS.md](FABLE-PASS.md); this file adds what a search needs on top.
+**Status:** draft, 2026-12-16. The third of three passes, and the one that settles a design by measurement: candidate models of a component are built cheaply, scored on its hard gates with the tests [TEST-PASS.md](TEST-PASS.md) built on the samples [SAMPLE-PASS.md](SAMPLE-PASS.md) prepared, and the one that wins twice becomes its spec. First use: the atlas redesign ([embarch-atlas/spec.md](embarch-atlas/spec.md) §5 and §6). Roles, models, hard rules and spend follow [FABLE-PASS.md](FABLE-PASS.md); this file adds what a search needs on top.
 
 **The owner's words** (2026-12-16): "Those gates are what we are going to develop towards. Hard gates to score against. I want to use the firmware projects samples I have to make run different modellisations of the atlas to find the best design. Fable can create models to test. Let's develop a procedure for this. When running this procedure enough we will have a settled design."
 
@@ -10,24 +10,13 @@
 
 **A model is a branch and a card.** The branch holds prototype code, never `main`. The card is one page: the hypothesis the model tests, what it changes against the frozen design, and its predicted result on every gate. The frozen design (`main`) and the no-component arm are measured beside every round's models.
 
-## 2. The samples
+## 2. Before round 1
 
-**The owner's private samples, kept on his disk and never in a repository.** For the atlas: real firmware projects of each binding, each with its hardware documents, its firmware repository, golden question sets with answers verified from the primary sources, and mismatch cases mined from the project's git branches and its tracker issues.
+**The samples are prepared and the tests built**: [SAMPLE-PASS.md](SAMPLE-PASS.md) leaves every sample ready or reported, its shared extraction written under a signed contract; [TEST-PASS.md](TEST-PASS.md) leaves the golden sets, the mismatch cases, the harness and the baseline. **A held-out part** (owner, 2026-12-16): a third of each sample's golden questions, and one whole sample where a family has two, is never shown to a designer, a builder or a screening run, and a model passes only on it. A family that is not ready blocks 1.0, not the search: rounds run on the families that are.
 
-**A held-out part** (owner, 2026-12-16): a third of each sample's golden questions, and one whole sample where a family has two, is never shown to a designer, a builder or a screening run. A model passes only on the held-out part. The split is fixed once, before round 1, and its hash recorded.
+## 3. The samples, in short
 
-## 3. Step 0: the samples ready
-
-Before round 1, for each family:
-
-1. **The shared extraction's contract**: what a firmware state, an image and a hardware configuration are, which board and document versions an image is paired with, and what chip use holds, fixed before any model reads them.
-1. **A build on this host** of each sample, through EmbArch's build tool. A firmware plane comes only from a build the component saw; a family with no host build is reported, not scored. Toolchains and SDKs are the owner's installs.
-2. **The hardware documents** each sample needs, supplied by the owner: the component never fetches one.
-3. **Golden sets of at least 25 questions**, so that two repeats give the 50 paired runs a gate needs, the held-out split fixed.
-4. **Mismatch cases mined** from the git branches and the tracker issues, counted per source pair; D11's bar is set from those counts (owner, 2026-12-16).
-5. **The baseline**: the frozen design and the no-component arm measured once on every sample.
-
-A family that is not ready blocks 1.0, not the search: rounds run on the families that are.
+The owner's private samples, kept on his disk and never in a repository. For the atlas: real firmware projects of each binding, each with its hardware documents, its firmware repository and its history.
 
 ## 4. A round
 
