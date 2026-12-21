@@ -25,11 +25,11 @@ The frozen design (`main`) is variant zero.
 
 ## 3. Step 4: a round
 
-1. **Design.** A Fable designer reads the spec, the last round's scores, the critic's reasons and the tune split's transcripts, and proposes the round's variants and architectures. Round 1 also reads the spec review's findings.
+1. **Design.** A Fable designer reads the spec, the last round's scores, the critic's reasons and the tune split's transcripts, and proposes the round's variants and architectures. Round 1 also reads the spec review's findings, and Anthropic's published guidance on tools, context and agent harnesses, kept as local notes in `.atlas-local/references/anthropic/` (owner, 2026-12-20), as a source of variants: consolidated against narrow lookups, response formats, actionable errors, deferred loading, instructions without boosters or fixed steps. Each is a hypothesis scored like any other, never adopted on the guidance alone.
 2. **Build.** One Opus builder per architecture, on its own branch and worktree.
 3. **Screen.** Every candidate on the tune split: one sample per family, Sonnet, one repeat, against the stored floor.
 4. **Confirm.** The best one or two on the confirm split, both models, two repeats, every ready sample, **with the no-component arm and the frozen design in the same run**, on named model versions.
-5. **Critique.** A Fable critic says why each candidate lost and which gate it moved, from the tune transcripts and the confirm numbers, and proposes the next round's directions.
+5. **Critique.** A Fable critic says why each candidate lost and which gate it moved, from the tune transcripts and the confirm numbers, and proposes the next round's directions. It reads the transcripts as that guidance does (redundant calls point at pagination or limits, invalid parameters at descriptions) and runs the claude-api skill's prompt-audit and harness-audit checklists on each candidate's descriptions, instructions and server (owner, 2026-12-20).
 6. **Gate.** The owner keeps, kills, merges or settles, and answers the round's questions, four at a time.
 
 ## 4. The score

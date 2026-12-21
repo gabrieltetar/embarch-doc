@@ -19,7 +19,7 @@
 
 1. **The harness**, built by an Opus builder.
 2. **Fresh golden sets with their need lists**: drafted by an Opus agent from the primary sources, every answer checked by a second agent that did not draft it; a disputed answer goes to the owner.
-3. **The floor run** on the tune and confirm splits.
+3. **The floor run** on the tune and confirm splits, after **an eval audit**: a Fable reviewer reads the harness, the sets and the floor configs against the claude-api skill's eval-audit, harness-audit and prompt-audit checklists, and its findings go to the owner before the paid run (owner, 2026-12-20).
 4. **Mismatch mining**: a Fable agent reads the history snapshot and the tracker export and proposes cases, over-generating; each is checked against its before-state; the owner marks each ✓ or ✕.
 5. **The marked cases' states built**, through the build tool.
 6. **The splits fixed** by hash, and the vault sample chosen.
@@ -30,7 +30,7 @@
 | Step | Who |
 |---|---|
 | The harness, question drafts, the floor run, case builds | Opus agents |
-| Mismatch mining, the second check of answers | Fable agents |
+| Mismatch mining, the second check of answers, the eval audit | Fable agents |
 | The splits, the gate | the owner's session |
 | Disputed answers, the cases' ✓ or ✕, the vault sample, the catch-rate bar | the owner |
 
