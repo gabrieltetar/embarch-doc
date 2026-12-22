@@ -4,13 +4,13 @@
 
 What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.md). Every route, tool, connector and command: [interfaces.md](interfaces.md).
 
-**Built and running on the owner's machine, with Linear, Harvest and GitHub connected [measured 2026-10-22] and the first desk open — the owner's current project.** Driven on a scratch desk (29 browser checks) and once through a real headless Claude Code session; reads ran against the real accounts, write mutations only with invalid ids; no tile has reached Harvest and no draft has been sent. **Deployed** through decision 68 (since 2026-10-31, 122cd64), `embarch-chat`'s mailbox side included; the reference index (56) holds 178 issues and 48 PRs on the open desk [measured 2026-10-25]. Deploys: `changelog.d/`.
+**Built and running on the owner's machine, with Linear and GitHub connected [measured 2026-10-22] and the first desk open — the owner's current project. Clockify replaced Harvest as the time tracker on 2026-12-22 ([decision 95](decisions.md)); no Clockify entry has been sent yet [2026-12-22].** Driven on a scratch desk (29 browser checks) and once through a real headless Claude Code session; reads ran against the real accounts, write mutations only with invalid ids. **Deployed** through decision 68 (since 2026-10-31, 122cd64), `embarch-chat`'s mailbox side included; the reference index (56) holds 178 issues and 48 PRs on the open desk [measured 2026-10-25]. Deploys: `changelog.d/`.
 
 ## 1. What it is
 
 **A work cockpit's backend: the work item, and the connectors that fill it.** A work item is an EmbArch object — usually one Linear issue — that joins the issue to its GitHub PRs, the Claude Code sessions that worked on it, its bench activity and its time ([decision 6](decisions.md)). None of the four services holds that join; the desk does.
 
-**Time captures itself and reaches Harvest only on a ✓.** A Claude Code plugin's hooks report session events; each work item gets one tile per day, and the user sends it (✓) or drops it (✕) from the hand, a card row atop the Desk tab: every desk's waiting tiles, past weeks' behind a button ([decisions 10, 57, 76](decisions.md)). An earlier tile can fold into a later one of its item, sent as one entry (58); part of a tile's hours, with lines, can move to another item's tile on the same day (92), and an agent can type a waiting tile's hours at the owner's ask (93). The entry links the item's Linear issue, as Linear's own Harvest integration does (63).
+**Time captures itself and reaches Clockify only on a ✓.** A Claude Code plugin's hooks report session events; each work item gets one tile per day, and the user sends it (✓) or drops it (✕) from the hand, a card row atop the Desk tab: every desk's waiting tiles, past weeks' behind a button ([decisions 10, 57, 76](decisions.md)). An earlier tile can fold into a later one of its item, sent as one entry (58); part of a tile's hours, with lines, can move to another item's tile on the same day (92), and an agent can type a waiting tile's hours at the owner's ask (93). Each ✓ makes one billable Clockify entry that starts at the item's first session that day and runs for the tile's hours, its description led by the item's issue key (95).
 
 **Suite desks and worktrees** (decisions 70, 80, 82, 91): Start work makes a folder per issue with worktrees and symlinks, opens it as one multi-root window, writes `ZEPHYR_MODULES` for west projects, and `GET /desks` flags a login lacking `embarch-api`: [spec/suite-desk.md](spec/suite-desk.md).
 
@@ -22,7 +22,7 @@ What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.
 
 ## 2. Invariants
 
-- **A tile proposes only what Harvest doesn't already hold** for its item that day (41), and **one with nothing left to propose closes itself** unless a person typed its hours (`null` clears them; ✓'s own hours never count, 61) — computed, so it opens again if the entries go (57).
+- **A tile proposes only what Clockify doesn't already hold** for its item that day (41), and **one with nothing left to propose closes itself** unless a person typed its hours (`null` clears them; ✓'s own hours never count, 61) — computed, so it opens again if the entries go (57).
 - **Time after a ✓ comes back** as a continuation of its entry (64).
 - **A move between items keeps the day's total**: the two tiles' typed hours sum to what they proposed before, both stay open for ✓, and a sent, discarded or folded tile takes no part (92).
 - **An agent's typed hours change the day's total** and nothing else: the tile stays open for ✓, a card with no time that day gets its tile, `null` goes back to computed, and a sent, discarded or folded tile is refused (93).
@@ -30,7 +30,7 @@ What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.
 - **Time is session-open time** — a session's first event to its last, idle gaps included — kept as spans per (session, work item, local day). **A gap over 8 hours ends a span** instead of counting ([decision 23](decisions.md)). Activity across midnight splits at midnight. A tile's seconds are the plain sum of its spans: parallel sessions both count in full.
 - **A session under an ignored path makes no time and is never asked.** EmbArch's own repos are on the owner's list, which is also what keeps the agent fleet out ([decision 12](decisions.md)).
 - **A session with no work item takes an issue key from its opening prompt or a handoff, else is asked on every prompt until it answers** — a work item, an issue key, a new title, or "untracked" ([decision 7](decisions.md)). **The desk checks a key against the connected Linear workspaces before making the card:** one none has (a version tag, another tracker's ticket) is a 404 naming it and the workspaces asked; Linear unreachable is a 502 with its error, not a blame on the key. No card is made either way. Time it ran up while being asked lands on the item it chooses. **A desk with `time` off never asks** (72). **A hidden session is on no list** (73).
-- **A desk note never reaches Harvest** and is never a tile line (74).
+- **A desk note never reaches Clockify** and is never a tile line (74).
 - **No agent tool approves, discards, archives, sends a draft or logs time.** ✓, ✕, archive and Send exist only as HTTP routes the Desk tab calls.
 - **Prose is never sent unseen.** A tile's note is drafted by Claude and sent only as the user left it; status moves (an issue's state, ✓, ✕) go straight through ([decision 15](decisions.md)).
 - **No token or connector data reaches a repo.** Tokens live in `~/.config/embarch-desk/connectors.toml`, state in `~/.local/share/embarch-desk/`, both owner-only.
@@ -54,7 +54,7 @@ HTTP on `127.0.0.1:4891`, bearer token, the plugin, the connectors and the agent
 | Launch claim window | 10 min |
 | Cards shown | the UI's desk's (every desk's, with none selected): pinned, active within 7 days (`EMBARCH_DESK_WINDOW_DAYS`), or holding an open tile with time |
 | Refresh | connectors 5 min, issues 3 min, PRs 5 min |
-| Harvest, issues, notes, brief, mailbox, `claude -p` cost | the rest of the table, with each value's [measured]/[chosen] tag: [spec/constants.md](spec/constants.md) |
+| Clockify, issues, notes, brief, mailbox, `claude -p` cost | the rest of the table, with each value's [measured]/[chosen] tag: [spec/constants.md](spec/constants.md) |
 
 ## 5. What it deliberately does not do
 
