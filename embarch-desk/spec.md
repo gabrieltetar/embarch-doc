@@ -4,7 +4,7 @@
 
 What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.md). Every route, tool, connector and command: [interfaces.md](interfaces.md).
 
-**Built and running on the owner's machine, with Linear and GitHub connected [measured 2026-10-22] and the first desk open — the owner's current project. Clockify replaced Harvest as the time tracker on 2026-12-22 ([decision 95](decisions.md)); no Clockify entry has been sent yet [2026-12-22].** Driven on a scratch desk (29 browser checks) and once through a real headless Claude Code session; reads ran against the real accounts, write mutations only with invalid ids. **Deployed** through decision 68 (since 2026-10-31, 122cd64), `embarch-chat`'s mailbox side included; the reference index (56) holds 178 issues and 48 PRs on the open desk [measured 2026-10-25]. Deploys: `changelog.d/`.
+**Built and running on the owner's machine, with Linear and GitHub connected [measured 2026-10-22] and the first desk open — the owner's current project. Clockify replaced Harvest as the time tracker on 2026-12-22 ([decision 95](decisions.md)); the first Clockify entry went through and read back the same day [measured 2026-12-22].** Driven on a scratch desk (29 browser checks) and once through a real headless Claude Code session; reads ran against the real accounts, write mutations only with invalid ids. **Deployed** through decision 68 (since 2026-10-31, 122cd64), `embarch-chat`'s mailbox side included; the reference index (56) holds 178 issues and 48 PRs on the open desk [measured 2026-10-25]. Deploys: `changelog.d/`.
 
 ## 1. What it is
 
