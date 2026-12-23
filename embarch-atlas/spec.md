@@ -87,7 +87,7 @@
 | D8 | A question outside the boundary | Said so; the miss logged |
 | D9 | Blocked calls over 20+ real sessions, after the build | None repeated by hand, bar a fixed hook or atlas fault |
 | D10 | An uncommitted edit | Answered after the next build; stale, naming the file, before |
-| D11 | Mismatch catch rate, per pair | Beats both baselines, per pair of 10+ cases |
+| D11 | Mismatch catch rate, per family | Beats both baselines on cross-side cases |
 | D12 | Building and updating an atlas | Tokens and dollars reported; not gated while frozen |
 
 ## 6. Transition
