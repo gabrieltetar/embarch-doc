@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-01.
 
-An agent's handoff of its chat to a fresh session, a turn the plan's usage limit cuts off, and a chat handed to another login with its whole conversation (126, added 2026-12-01). Split out of [logins.md](logins.md) on 2026-11-29, verbatim, when decision 125 took it past its cap.
+An agent's handoff of its chat to a fresh session, a turn the plan's usage limit cuts off, and a chat handed to another login with its whole conversation (129, added 2026-12-01). Split out of [logins.md](logins.md) on 2026-11-29, verbatim, when decision 125 took it past its cap.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md).
 
@@ -14,9 +14,9 @@ Decided by the owner, 2026-11-07 (EMB-61); **built 2026-11-09** (embarch-chat ta
 
 Decided by the owner, 2026-11-16; **built 2026-11-16**, tested against a fake CLI and headless Firefox, never seen on a real hit over the panel's wire. A hit is the CLI's made-up reply, `error: "rate_limit"`, "You've hit your 5-hour limit · resets 11:30pm" [measured from a 2.1.322 transcript]; its reset is the turn's rejected `rate_limit_event`, else the reply's words. A minute past it the chat sends the menu's message, `continue`. **The menu**, above the gear: after the 5-hour limit, on by default; after a weekly limit, off; the message; the handoff's switch (103), on meaning no card. A turn starting meanwhile or Cancel ends the wait; two continues turned back before a step ran stop it; a reload keeps it. **Amends 63**: the switch is the owner's click. **Rejected:** the CLI's own `autoContinueAtUsageLimit`, whose wait ends with the process the idle close ends; one switch per window.
 
-### 126 — A chat shows its own login in its header, and hands itself to another login with the whole conversation
+### 129 — A chat shows its own login in its header, and hands itself to another login with the whole conversation
 
-Decided by the owner, 2026-11-30, in six rounds of questions; **built 2026-12-01**. The owner runs two logins and could not tell which one a chat ran on: the status item names the window's pick for new chats, not the open chat's login.
+Decided by the owner, 2026-11-30, in six rounds of questions; **built 2026-12-01**. Numbered 126 on its branch until 2026-12-26, when it moved to 129 because main had given 126 to the Memory menu's Enforced group; the branch's first commits still say 126. The owner runs two logins and could not tell which one a chat ran on: the status item names the window's pick for new chats, not the open chat's login.
 
 **The chip.** In the header's second row (18), left of the context meter: the login's label as text alone, in its colour from `embarchChat.logins.<name>.color`, a theme colour id, dimmed toward the background; ⚠ while another login holds the same account (106); hovering names the account. The status item stays uncoloured, in the theme's dimmed `descriptionForeground` unless it warns. The owner's call, 2026-12-01, on first sight: a bordered, filled chip and a coloured status item read too bright.
 
