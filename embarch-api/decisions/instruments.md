@@ -37,3 +37,13 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 **One subcommand per tool, by the same name**, as [tools.md](../interfaces/tools.md)'s one-table premise and its parity test (`tests/tool_subcommand_parity.rs`) ask of every tool; an `analyzer` group with five actions was tried first and is not a documented asymmetry. The tools sit in their own router (`tools/analyzer.rs`) merged into the server's, so `tools.rs` changes by a few lines, and the parity test reads that file beside `tools.rs`. The read tools keep no state: the caller passes `next_offset` back as `after`, as `capture_read` does.
 
 **Checked on the bench through the CLI only** (2026-12-27), run on the Windows host because a dev Core on a new executable is not reachable from WSL through the host firewall; the MCP tools were not driven live.
+
+### 167 — Seven scope tools and subcommands; a usbtmc declaration; the files are written where the API runs
+
+**`scope_identify`, `scope_measure`, `scope_arm`, `scope_wait`, `scope_waveform`, `scope_screenshot`, `scope_query`**, each a tool and a kebab-case subcommand, over [embarch-core decision 175](../../embarch-core/decisions/scope.md)'s one route through one `CoreClient::scope_call(name, action, body, waits_ms)`. The client's request timeout is the action's own wait plus 30 s, so a 300 s `wait` is not cut short by `status_timeout_secs`. A body-less `404` names a Core older than decision 175.
+
+**`scope_waveform` and `scope_screenshot` write a file on the machine the API runs on** (`out`; a screenshot's extension becomes `.png`) and answer the path with the preambles or the byte count, never the samples: a screen's CSV in a tool result would spend a session's context on numbers it reads better from a file. The CLI's `scope-arm` takes `--chan CHANNEL:VOLTS_PER_DIV[:OFFSET_V]` repeated, as the script it replaces did.
+
+**`armed: false` and `triggered: false` are failures on both surfaces**, though Core answers them `200`: the caller asked for a trigger, and an exit code or a tool error is where a script and an agent look for whether it came.
+
+**`declare_instrument` takes `usbtmc` in the `protocol` parameter decision 165 added.** A protocol that is not `scpi` refuses `baud`, `write_terminator` and `read_terminator` before Core is called, as it already refused a preset, and a re-declare that changes protocol does not carry the stored `safe_off` over.

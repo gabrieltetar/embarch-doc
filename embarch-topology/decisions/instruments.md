@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-28.
 
-Decision 49 is the `instruments` table: a bench instrument Core drives over a USB serial line, declared with the line facts it needs. Phase 2 of [embarch-host-study-proposal.md](../../embarch-host-study-proposal.md), landed as `tasks/suite/049`; [embarch-core decision 104](../../embarch-core/decisions/instruments.md) is the route that talks to one, [embarch-api decision 97](../../embarch-api/decisions/instruments.md) the tools.
+Decision 49 is the `instruments` table: a bench instrument Core drives over a USB serial line, declared with the line facts it needs. Decision 53 adds a USB PD analyzer and a table of its own for every non-scpi row; decision 54 adds a USB-TMC instrument there. Phase 2 of [embarch-host-study-proposal.md](../../embarch-host-study-proposal.md), landed as `tasks/suite/049`; [embarch-core decision 104](../../embarch-core/decisions/instruments.md) is the route that talks to one, [embarch-api decision 97](../../embarch-api/decisions/instruments.md) the tools.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md).
 
@@ -43,3 +43,9 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 **What an older build sees.** Checked with a reader built from origin/main `b30181d`: a store holding an analyzer loads, with its boards, signals, bootload ports and `scpi` instruments (their safe-off included), and the analyzer is invisible. The same reader refuses the earlier layout with the analyzer in `instruments`. **An older build that writes the store drops `non_scpi_instruments`** (seen: re-declaring the e-load with that reader removed the analyzer row), so after a rollback that wrote the store, declare the analyzer again on the newer build. **`GET /instruments` still breaks an older embarch-api or embarch-ui**: Core returns the merged list and an older client's `Instrument` refuses `usbpd-analyzer`, so its `list_instruments`, its re-declare (which reads the list first) and the UI's instrument view fail while an analyzer is declared. Core, the API and the UI are deployed together.
 
 *Rejected:* a separate `analyzers` table. An analyzer has a name, a USB identity and a place in `list_instruments`, and the overlap check between two instruments one device could match applies to it unchanged. *Rejected:* `#[serde(other)]` on the protocol enum, which would hide an unknown protocol only in builds made after it, never in the ones already deployed.
+
+### 54 — `protocol: usbtmc` declares a USB-TMC instrument, stored with the other non-scpi rows
+
+**A bench oscilloscope is a USB Test and Measurement Class device, not a serial bridge**, so it is a third protocol in decision 53's enum, `usbtmc`, declared by the same `UsbPortId` (VID, PID, optional serial and interface), which [embarch-core decision 175](../../embarch-core/decisions/scope.md) matches against the VISA library's USB resources (2026-12-27). It is not serial: `baud` is not needed, and `check()` refuses `ack_ok`, `ack_err` and `safe_off`, naming that Core never writes a serial line to it (decision 53's refusal, reworded so it is true of both a usbtmc instrument, written over VISA, and an analyzer, never written).
+
+**Its rows go to `non_scpi_instruments`** with the analyzer's, so a build that knows only `scpi` still reads the store and does not see the scope; checked by a test that loads a store holding a usbtmc row and an analyzer row with decision 53's older-build reader. A client that predates the variant still fails to parse `GET /instruments` once one is declared, so Core, `embarch-api` and `embarch-ui` are deployed together.
