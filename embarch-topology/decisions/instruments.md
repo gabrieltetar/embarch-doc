@@ -1,6 +1,6 @@
 # embarch-topology decisions: Bench instruments
 
-**Status:** active, 2026-12-27.
+**Status:** active, 2026-12-28.
 
 Decision 49 is the `instruments` table: a bench instrument Core drives over a USB serial line, declared with the line facts it needs. Phase 2 of [embarch-host-study-proposal.md](../../embarch-host-study-proposal.md), landed as `tasks/suite/049`; [embarch-core decision 104](../../embarch-core/decisions/instruments.md) is the route that talks to one, [embarch-api decision 97](../../embarch-api/decisions/instruments.md) the tools.
 
@@ -38,4 +38,8 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 
 **One place says what a protocol is**: `InstrumentProtocol::as_str`, `FromStr` and `is_serial`, so Core, the API's declare verbs and an error message name the same strings. A protocol the parse does not know is refused naming the known ones.
 
-*Rejected:* a separate `analyzers` table. An analyzer has a name, a USB identity and a place in `list_instruments`, and the overlap check between two instruments one device could match applies to it unchanged.
+**A non-`scpi` instrument is stored in its own table, `non_scpi_instruments`, so an older build still reads the file** (amended 2026-12-28, owner). `Store` parses `enrollment.toml` whole, and a build that knows only `scpi` refuses an unknown protocol in `instruments`, so one analyzer row there would cost an older Core, the topology CLI or umbrella every board, signal, bootload port and instrument, an e-load's safe-off with them. `instruments` keeps `scpi` rows only; every other protocol is written to `non_scpi_instruments`, which an older `Store` ignores as an unknown key. `list`, `get`, `declare` and `remove` merge the two (`declared`, `put`), so Core and the API see one list. Each `non_scpi_instruments` row is parsed alone: a protocol this build does not know (the scope's `usbtmc` in a build without it) stays as raw TOML, hidden from `list` and written back unchanged, and declaring its name is refused; a known protocol that does not parse is an error. So a new protocol adds its variant and nothing else here. A store with only `scpi` rows is written byte for byte as before.
+
+**What an older build sees.** Checked with a reader built from origin/main `b30181d`: a store holding an analyzer loads, with its boards, signals, bootload ports and `scpi` instruments (their safe-off included), and the analyzer is invisible. The same reader refuses the earlier layout with the analyzer in `instruments`. **An older build that writes the store drops `non_scpi_instruments`** (seen: re-declaring the e-load with that reader removed the analyzer row), so after a rollback that wrote the store, declare the analyzer again on the newer build. **`GET /instruments` still breaks an older embarch-api or embarch-ui**: Core returns the merged list and an older client's `Instrument` refuses `usbpd-analyzer`, so its `list_instruments`, its re-declare (which reads the list first) and the UI's instrument view fail while an analyzer is declared. Core, the API and the UI are deployed together.
+
+*Rejected:* a separate `analyzers` table. An analyzer has a name, a USB identity and a place in `list_instruments`, and the overlap check between two instruments one device could match applies to it unchanged. *Rejected:* `#[serde(other)]` on the protocol enum, which would hide an unknown protocol only in builds made after it, never in the ones already deployed.
