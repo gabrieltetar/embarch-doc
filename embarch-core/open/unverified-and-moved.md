@@ -6,7 +6,7 @@
 
 - **Whether probe-rs writes killed the nRF54L15 is evidence, not proof** (decision 36): a J-Link erase-and-program recovered the board, but a full reprogram may have cleared something else.
 
-- **A slope trigger's level B did not hold once** (decision 176): the first slope `arm` on the bench scope read `BLEVel` back equal to `ALEVel` (3 V, sent 1 V) though the order A, B, A converges by the guide's rules; four later arms set both. Unknown whether the mode switch, the window type (`:TRIGger:SLOPe:WINDow`, read TB then TA) or the starting levels did it. Settles with a few `arm` calls from varied starting levels, each read back with `query`; until then, read `:TRIGger:SLOPe:BLEVel?` after arming a slope trigger.
+- **A slope trigger's level B did not hold once** (decision 176): the first slope `arm` on the bench scope read `BLEVel` back equal to `ALEVel` (3 V, sent 1 V) though the order A, B, A converges by the guide's rules; four later arms set both. Unknown whether the mode switch, the window type (`:TRIGger:SLOPe:WINDow`, read TB then TA) or the starting levels did it. `arm` now reads every trigger setting back, re-sends once and refuses to arm when a level still differs (decision 176), so it is caught, not fixed. Settles with a few `arm` calls from varied starting levels: how often the re-send is needed says whether it is a dropped command or a clamp.
 
 ## Moved elsewhere, not resolved
 
