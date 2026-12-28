@@ -4,7 +4,7 @@
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md). HTTP surface: [../interfaces/topology.md](../interfaces/topology.md). Builds on [signal-capture.md](signal-capture.md) (decisions 92 and 94) and on the bench lease (decisions 93, 123 and 135).
 
-### 172 — A capture can last as long as the bench lease, streamed to disk, and be read back as filtered lines with host times
+### 173 — A capture can last as long as the bench lease, streamed to disk, and be read back as filtered lines with host times
 
 Sessions watching a console for a whole bench session ran a shell loop around decision 92: a 600 s capture polled every 2 s, restarted on expiry (each restart reopened the port, a stray NUL, and missed bytes), every byte appended to one file and the log lines, cleaned and stamped with the host's UTC time, to another.
 
@@ -16,11 +16,11 @@ Sessions watching a console for a whole bench session ran a shell loop around de
 
 **Reads.** `format=lines` answers `entries: [{t, offset, text}]`, `t` the `started_utc_ms` plus the `rx_ms` of the line holding the entry's first byte (decision 94's host clock), RFC 3339 UTC to the millisecond. While running only complete lines come back, so `next_offset` starts a line. `clean` strips ANSI escapes (CSI, OSC, two-byte), `\r`, NUL and every `prompt` (default `uart:~$ `), dropping a line left empty; `include` and `exclude` are one regex each on the cleaned text; the port markers always pass; `dropped` counts the rest. A filter without `format=lines`, or a bad regex, is a `400`. `format=raw` answers the bytes, `application/octet-stream`, with `x-embarch-capture-*` headers. `DELETE ?keep=true` stops without dropping. All additive.
 
-*Rejected: an export route writing to a path Core is given*: the session's path is on its machine, not Core's (WSL beside a Windows service); the client downloads (api decision 165).
+*Rejected: an export route writing to a path Core is given*: the session's path is on its machine, not Core's (WSL beside a Windows service); the client downloads (api decision 166).
 
 Proven on scripted ports, on Linux and on Windows (NTFS), and on a dev Windows Core over a USB-UART bridge whose console stayed silent: release, expiry, renew, `keep`, export and file deletion ran, but no byte was captured; the Test-run handover and keeping by `id` on scripted ports only. No board's console has been captured this way yet.
 
-### 173 — A capture read never holds the capture's lock while it works, and a reader's regex is bounded
+### 174 — A capture read never holds the capture's lock while it works, and a reader's regex is bounded
 
 A filtered read ran the caller's `include` and `exclude` on every line while holding the capture's lock, on an async worker. A pattern such as `(?:a|\w){1,200}x` took 3.5 s over one 4 MiB read, and for that long the capture thread could not append: the port went undrained, bytes were lost with no gap marker, and exchanges through the capture timed out. The registry's pruning read kept captures under its own lock, so the stall also reached a Test run's tap.
 

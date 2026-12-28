@@ -4,8 +4,8 @@
 
 Index: [../decisions.md](../decisions.md). Interface rows: [../interfaces/tools-capture.md](../interfaces/tools-capture.md). Builds on [tool-wrapping.md](tool-wrapping.md) decision 88.
 
-### 165 — A lease-long capture, filtered line reads and `capture_export`: the loop a session wrote, absorbed
-The surface half of `embarch-core` decision 172. Sessions kept a shell loop beside them: `capture-start --max-s 600`, `capture-read --after` every 2 s, a restart on expiry, every byte appended to one file and the log lines, cleaned and stamped with the host's UTC time, to another.
+### 166 — A lease-long capture, filtered line reads and `capture_export`: the loop a session wrote, absorbed
+The surface half of `embarch-core` decisions 173 and 174. Sessions kept a shell loop beside them: `capture-start --max-s 600`, `capture-read --after` every 2 s, a restart on expiry, every byte appended to one file and the log lines, cleaned and stamped with the host's UTC time, to another.
 
 **Additive parameters on the three tools, mirrored as flags.** `capture_start` takes `until_lease_end` (`--until-lease-end`, which conflicts with `--max-s`; the tool refuses both at once before asking Core). `capture_read` takes `lines`, `clean`, `prompt`, `include` and `exclude` (`--lines`, `--clean`, `--prompt`, `--include`, `--exclude`); any filter implies `lines`, and the reply then carries `entries: [{t, offset, text}]` and `dropped`, the CLI printing `<t> <text>` a line. **An older Core is caught, not trusted**: one that ignores `until_lease_end` starts a 60 s capture, so the client stops it and says Core predates the mode; one that ignores `format=lines` or `format=raw` answers without `entries` or the `x-embarch-capture-*` headers, and the call fails saying so.
 

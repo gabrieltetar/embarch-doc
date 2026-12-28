@@ -1,6 +1,6 @@
 # embarch-api: capture tools
 
-**Status:** active, 2026-12-27. Split out of [tools.md](tools.md) (the one-table premise there applies). Why: [decisions/tool-wrapping.md](../decisions/tool-wrapping.md) 88, [165](../decisions/capture-lease-export.md), [89](../decisions/bench-exchange.md). Core's side: `embarch-core` decisions 92 and 172, [interfaces/topology.md](../../embarch-core/interfaces/topology.md).
+**Status:** active, 2026-12-27. Split out of [tools.md](tools.md) (the one-table premise there applies). Why: [decisions/tool-wrapping.md](../decisions/tool-wrapping.md) 88, [166](../decisions/capture-lease-export.md), [89](../decisions/bench-exchange.md). Core's side: `embarch-core` decisions 92, 173 and 174, [interfaces/topology.md](../../embarch-core/interfaces/topology.md).
 
 | Tool / subcommand | Params | Behaviour |
 |---|---|---|
