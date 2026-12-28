@@ -2,11 +2,11 @@
 
 **Status:** active, 2026-12-27.
 
-Decision 172: Core drives a declared USB-TMC bench oscilloscope ([embarch-topology decision 53](../../embarch-topology/decisions/instruments.md)) through one lease-gated route, over the machine's VISA library. [embarch-api decision 165](../../embarch-api/decisions/instruments.md) is the tools.
+Decision 175: Core drives a declared USB-TMC bench oscilloscope ([embarch-topology decision 54](../../embarch-topology/decisions/instruments.md)) through one lease-gated route, over the machine's VISA library. [embarch-api decision 167](../../embarch-api/decisions/instruments.md) is the tools.
 
 Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.md). Route: [../interfaces/instruments.md](../interfaces/instruments.md).
 
-### 172 — A usbtmc scope is one route, `POST /instruments/{name}/scope/{action}`, over VISA, open per call, never under `hw_lock`
+### 175 — A usbtmc scope is one route, `POST /instruments/{name}/scope/{action}`, over VISA, open per call, never under `hw_lock`
 
 **The owner asked for a session to drive the bench scope through Core under the lease (2026-12-27)**, in place of a throwaway VISA script run beside it. So unlike decision 104's serial instrument, a scope has direct routes: a scope is watched while the DUT is driven, and arming it, waiting on its trigger and reading its screen are what a session does between a reset and a console read. Decision 104's refusal of `POST /instruments/{name}/exchange` is unchanged, and a host study's `Instrument` step naming a usbtmc instrument is `400` at submission: that step writes a serial line.
 

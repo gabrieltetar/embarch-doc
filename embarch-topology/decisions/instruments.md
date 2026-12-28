@@ -44,8 +44,6 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 
 *Rejected:* a separate `analyzers` table. An analyzer has a name, a USB identity and a place in `list_instruments`, and the overlap check between two instruments one device could match applies to it unchanged. *Rejected:* `#[serde(other)]` on the protocol enum, which would hide an unknown protocol only in builds made after it, never in the ones already deployed.
 
-### 54 — `protocol: usbtmc` declares a USB-TMC instrument, stored with the other non-scpi rows
+### 54 — `protocol: usbtmc`, a USB-TMC instrument, in the non-scpi table
 
-**A bench oscilloscope is a USB Test and Measurement Class device, not a serial bridge**, so it is a third protocol in decision 53's enum, `usbtmc`, declared by the same `UsbPortId` (VID, PID, optional serial and interface), which [embarch-core decision 175](../../embarch-core/decisions/scope.md) matches against the VISA library's USB resources (2026-12-27). It is not serial: `baud` is not needed, and `check()` refuses `ack_ok`, `ack_err` and `safe_off`, naming that Core never writes a serial line to it (decision 53's refusal, reworded so it is true of both a usbtmc instrument, written over VISA, and an analyzer, never written).
-
-**Its rows go to `non_scpi_instruments`** with the analyzer's, so a build that knows only `scpi` still reads the store and does not see the scope; checked by a test that loads a store holding a usbtmc row and an analyzer row with decision 53's older-build reader. A client that predates the variant still fails to parse `GET /instruments` once one is declared, so Core, `embarch-api` and `embarch-ui` are deployed together.
+A bench oscilloscope, matched by [embarch-core decision 175](../../embarch-core/decisions/scope.md) against VISA's USB resources (2026-12-27). Not serial: no `baud`; acks and `safe_off` refused, the refusal reworded as "Core never writes a serial line to it", true of both protocols. Its rows go to `non_scpi_instruments`, so an older build reads the store (tested with decision 53's older-build reader).

@@ -11,8 +11,8 @@
 | `flash_backend.rs` | per-chip-family backend choice and vendor-tool discovery (decision 36) |
 | `chip_resolve.rs` | Zephyr SoC → probe-rs chip target, validated against probe-rs's own registry |
 | `serial.rs` | fixed-duration UART capture (not a stream) |
-| `scope.rs` | `POST /instruments/{name}/scope/{action}`: the seven actions' SCPI, IEEE 488.2 block reads, preamble scaling, the waveform CSV, BMP to PNG, the per-scope claim (decision 172) |
-| `visa.rs` | the VISA library loaded at the first call on Windows, USB resource strings matched to a `UsbPortId`, VISA status to an end-of-message flag or an error (decision 172) |
+| `scope.rs` | `POST /instruments/{name}/scope/{action}`: the seven actions' SCPI, IEEE 488.2 block reads, preamble scaling, the waveform CSV, BMP to PNG, the per-scope claim (decision 175) |
+| `visa.rs` | the VISA library loaded at the first call on Windows, USB resource strings matched to a `UsbPortId`, VISA status to an end-of-message flag or an error (decision 175) |
 | `logs.rs` | `latest_log_file`/`tail_lines`, one implementation behind the CLI and `/logs/recent` |
 | `dev_bench_log.rs` | the bench's own daily-rolling debug file, plus `classify()` and Core's boundary markers |
 | `service.rs` | registration via `service-manager`; a `windows` submodule for the real SCM dispatch |
