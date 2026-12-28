@@ -34,7 +34,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [Bootloading over MCUboot serial recovery](decisions/bootload.md) | 77, 78 | 4.5 KB |
 | [Writing to a declared signal](decisions/signal-exchange.md) | 79, 85, 96 | 9.6 KB |
 | [Capturing a signal in the background](decisions/signal-capture.md) | 92, 94, 102 | 5.7 KB |
-| [A capture as long as the bench lease](decisions/signal-capture-lease.md) — on disk, read back as filtered lines with host times | 172 | 4.3 KB |
+| [A capture as long as the bench lease](decisions/signal-capture-lease.md) — on disk, read back as filtered lines with host times; reads that never hold its lock | 172, 173 | 5.8 KB |
 | [The bench lease](decisions/lease.md) | 93 | 5.5 KB |
 | [Reading a target's memory](decisions/live-read.md) | 81, 97 | 4.1 KB |
 | [Host-run studies](decisions/host-study.md) | 95, 98, 99 | 8.0 KB |

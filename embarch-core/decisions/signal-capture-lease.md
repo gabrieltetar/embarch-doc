@@ -19,3 +19,11 @@ Sessions watching a console for a whole bench session ran a shell loop around de
 *Rejected: an export route writing to a path Core is given*: the session's path is on its machine, not Core's (WSL beside a Windows service); the client downloads (api decision 165).
 
 Proven on scripted ports, on Linux and on Windows (NTFS), and on a dev Windows Core over a USB-UART bridge whose console stayed silent: release, expiry, renew, `keep`, export and file deletion ran, but no byte was captured; the Test-run handover and keeping by `id` on scripted ports only. No board's console has been captured this way yet.
+
+### 173 — A capture read never holds the capture's lock while it works, and a reader's regex is bounded
+
+A filtered read ran the caller's `include` and `exclude` on every line while holding the capture's lock, on an async worker. A pattern such as `(?:a|\w){1,200}x` took 3.5 s over one 4 MiB read, and for that long the capture thread could not append: the port went undrained, bytes were lost with no gap marker, and exchanges through the capture timed out. The registry's pruning read kept captures under its own lock, so the stall also reached a Test run's tap.
+
+**The lock covers a copy, nothing else.** A read takes the state, the offsets and, for a capture in memory, the bytes and line times under the lock, then releases it. A file capture's bytes and index are read through fresh handles outside it: the files only grow, and nothing below the length read under the lock changes. Cleaning, filtering, UTF-8 and every regex then run unlocked, and the route runs the whole read in `spawn_blocking`. When a capture ended, and its directory, are fields set once, so the registry's lock never waits on a capture's.
+
+**Bounded patterns.** `include` and `exclude` compile with `size_limit` and `dfa_size_limit` of 256 KiB (`REGEX_LIMIT_BYTES`); a larger one is a `400` that names the limit. Measured 2026-12-28 on the bench host (regex 1.13.1, a 4 MiB read of 80-byte lines): the slowest pattern this admits took 11 ms in a release build, the two above are refused, and a realistic log pattern with a Unicode `\w`, which 64 KiB refused, compiles. A slow read now costs only its own caller's request.
