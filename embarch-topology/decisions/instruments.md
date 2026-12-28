@@ -1,6 +1,6 @@
 # embarch-topology decisions: Bench instruments
 
-**Status:** active, 2026-10-28.
+**Status:** active, 2026-12-27.
 
 Decision 49 is the `instruments` table: a bench instrument Core drives over a USB serial line, declared with the line facts it needs. Phase 2 of [embarch-host-study-proposal.md](../../embarch-host-study-proposal.md), landed as `tasks/suite/049`; [embarch-core decision 104](../../embarch-core/decisions/instruments.md) is the route that talks to one, [embarch-api decision 97](../../embarch-api/decisions/instruments.md) the tools.
 
@@ -18,7 +18,7 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 
 **A safe-off is declared beside the line facts, on both halves of a bench** (amended 2026-11-24, `tasks/topology/072`). `Instrument.safe_off` is the lines sent in order, with the instrument's own terminators and pacing, to switch its output off; `SignalLink.safe_off: Option<String>` is the one shell line sent to the bench board that signal leaves (decision 48's origin) to switch its outputs off. They exist so Core's safe-off, at a graceful stop and at start, builds its command from the declaration, never from a step's text. Both are optional, omitted when empty (a store written before them loads and is rewritten byte for byte), and a declaration with none is not refused: Core lists it as "no safe-off declared". Each line is checked like an exchange's `line`: not empty, no CR or LF, at most 4096 bytes (`MAX_SAFE_OFF_LINE_LEN`, Core's `MAX_WRITE_BYTES` repeated because this crate cannot depend on Core, assumed equal). Declared like any other field: the person's act on an attested Core, the agent's and labelled so on an unattested one. Using the field is Core's work, not this crate's.
 
-**A name is a URL path segment**: ASCII letters, digits, `-`, `_`, `.`, at most 64 bytes. Only `scpi` exists; `protocol` is an enum so a second one is a new variant, not a reinterpretation.
+**A name is a URL path segment**: ASCII letters, digits, `-`, `_`, `.`, at most 64 bytes. `protocol` is an enum so a second one is a new variant, not a reinterpretation: `usbpd-analyzer` is decision 53.
 
 **What an instrument's reading is worth is declared beside it: decision 51** (2026-11-25).
 
@@ -31,3 +31,11 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 **`check` refuses, naming the field**: a negative or non-finite `resolution` or `U`; a `k` not above zero; a `range` whose `min` is not below its `max`; an empty `quantity` or `unit`; an empty `serial` or `certificate_ref`; a `due` that is not a real date written `yyyy-mm-dd`; a `certificate_sha256` that is not 64 lower-case hex digits. **`U` keeps its capital on the wire**, as `embarch-study-designer`'s `ObservedNumber` does. **`basis` is an enum**, `datasheet`, `certificate` or `declared`, so the report's label is a closed set. **`k` is required**, where a person's observed number defaults it to 2: a datasheet or certificate states its own, and an instrument's declaration is the root a guard band rests on. Two entries for one quantity are not refused; which applies to a measurement is Core's, when it stamps them (EMB-360).
 
 **Nothing reads them yet.** Core's `PUT /instruments` accepts and checks them through this type; `embarch-api`'s `declare_instrument` and `embarch-ui`'s Make live build an `Instrument` with neither, so **a re-declaration through either writes none, and replaces a stored one** — passing and keeping them is EMB-375's. **Rejected for now: metrology in Core's own store**, with no topology change (plan choice 14, the owner's to strike): the declaration is one row read by Core, the API and the UI, and a second store for its numbers is two places for one instrument.
+
+### 53 — A USB PD analyzer is an instrument of its own protocol, with no baud and no lines
+
+**`protocol: "usbpd-analyzer"`** declares a USB Power Delivery analyzer Core reaches over its own USB bulk endpoints ([embarch-core decision 172](../../embarch-core/decisions/usbpd-analyzer.md)), beside `scpi` (2026-12-27). `port` is then the USB device's own VID:PID (`04b4:f67e` for the first, an EZ-PD Analyzer on its stock firmware), serial and interface as for any instrument. **`baud` defaults to 0** and is refused at 0 only for `scpi`, so an analyzer row stores `baud = 0` and every row declared before stays byte for byte. An analyzer is never written a line, so `ack_ok`, `ack_err` and `safe_off` on one are refused rather than stored to decide nothing; terminators and pacing keep their defaults and are not read.
+
+**One place says what a protocol is**: `InstrumentProtocol::as_str`, `FromStr` and `is_serial`, so Core, the API's declare verbs and an error message name the same strings. A protocol the parse does not know is refused naming the known ones.
+
+*Rejected:* a separate `analyzers` table. An analyzer has a name, a USB identity and a place in `list_instruments`, and the overlap check between two instruments one device could match applies to it unchanged.

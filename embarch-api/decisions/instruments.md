@@ -1,6 +1,6 @@
 # embarch-api decisions: Bench instruments
 
-**Status:** active, 2026-10-28.
+**Status:** active, 2026-12-27.
 
 Decision 97: the tools and subcommands over [embarch-core decision 104](../../embarch-core/decisions/instruments.md)'s routes, for an instrument [embarch-topology decision 49](../../embarch-topology/decisions/instruments.md) declares. Phase 2 of [embarch-host-study-proposal.md](../../embarch-host-study-proposal.md), landed as `tasks/suite/049`.
 
@@ -29,3 +29,11 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 **Not verified:** against a mock Core and in unit tests only; no Core with decision 51 has been given a declaration from here, and what Core stamps on a measurement was not read back.
 
 **Not verified:** run only against a mock Core and in unit tests; no Core with decision 104 is deployed and no instrument has been declared.
+
+### 165 — Five analyzer tools and an `analyzer` subcommand group over Core's PD analyzer routes
+
+**`analyzer_version`, `analyzer_read`, `analyzer_capture_start`, `analyzer_capture_read`, `analyzer_capture_stop`**, and the CLI's `embarch-api analyzer version|read|capture-start|capture-read|capture-stop <name>`, over [embarch-core decision 172](../../embarch-core/decisions/usbpd-analyzer.md)'s routes (2026-12-27). A capture's rows come back as Core sends them (JSON objects); `csv` (CLI `--csv`) turns the scope rows into one `i,t_us,rx_ms,vbus_mv,ibus_ma,cc1_mv,cc2_mv` text and asks Core for scope rows only, because a second of scope is 1,000 rows and an agent pays for every brace. The CLI prints one JSON line per row on stdout and the capture's summary on stderr, `--json` the whole answer. `declare_instrument` and `declare-instrument` take `protocol` (`scpi`, the default, or `usbpd-analyzer`): an analyzer needs no baud and refuses a preset, whose facts are a serial line's.
+
+**A group, not five top-level verbs**, so the shared subcommand enum gains one arm; the tools sit in their own router (`tools/analyzer.rs`) merged into the server's, for the same reason. The read tools keep no state: the caller passes `next_offset` back as `after`, as `capture_read` does.
+
+**Not verified on a bench through the API**: the live check ran the Core routes from the Windows host, because a dev Core on a new executable is not reachable from WSL through the host firewall.

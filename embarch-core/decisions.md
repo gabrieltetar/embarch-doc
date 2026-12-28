@@ -47,6 +47,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [The executor of a started Test run](decisions/test-run-executor.md) | 136, 137 | 5.5 KB |
 | [The setup window between two benches](decisions/test-run-setup.md) | 139 | 3.6 KB |
 | [An instrument's metrology and calibration on its measurements](decisions/instrument-metrology.md) | 140 | 2.9 KB |
+| [The USB PD analyzer](decisions/usbpd-analyzer.md) | 172 | 5.2 KB |
 | [The run log, retention before publish, and the discard](decisions/run-log.md) | 111, 112, 165 | 7.1 KB |
 | [Measurements at a study's end](decisions/measurements.md) | 113, 114, 115, 121 | 7.3 KB |
 | [Core's side of publish](decisions/publish.md) | 116, 117, 118, 119, 120, 170 | 8.3 KB |
