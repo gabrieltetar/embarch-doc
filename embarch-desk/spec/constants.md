@@ -17,5 +17,6 @@
 | A folder has no window | no `GET /mailbox?folder=` poll for it for 180 s, three of the chat's 60 s back-off, counted from the later of the last poll and the desk's start [chosen] (84) |
 | Memory note versions kept | 20 per file (52) |
 | Notes, worst case | 8.2 MB of state, 20 ms a write [measured 2026-10-23] (55) |
+| Draft images | 20 per draft, 10 MiB each, PNG, JPEG, GIF or WebP by their first bytes [chosen: well above a screenshot, the cap `linear_get_file` reads to] (96) |
 | Polish model | `sonnet`, `EMBARCH_DESK_MODEL` |
 | `claude -p` cost, stripped | $0.0007 for a trivial prompt [measured 2026-10-22], against $0.20 unstripped ([decision 19](../decisions.md)) |

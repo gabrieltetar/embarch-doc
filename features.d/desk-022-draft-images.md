@@ -1,0 +1,1 @@
+| Draft images: `linear_draft_issue` and `linear_draft_comment` take local image files placed by `{{image:N}}`; the desk keeps a copy and uploads each to Linear on Send, creating nothing if one fails | Built on a branch, not deployed; upload paths tested against a fake Linear, never a live workspace; the Desk tab shows only the placeholders | unit | 96 |

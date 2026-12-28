@@ -33,6 +33,7 @@ What is true now. Why: [decisions.md](decisions.md). Unresolved: [open.md](open.
 - **A desk note never reaches Clockify** and is never a tile line (74).
 - **No agent tool approves, discards, archives, sends a draft or logs time.** ✓, ✕, archive and Send exist only as HTTP routes the Desk tab calls.
 - **Prose is never sent unseen.** A tile's note is drafted by Claude and sent only as the user left it; status moves (an issue's state, ✓, ✕) go straight through ([decision 15](decisions.md)).
+- **A draft's images go all or nothing**: copied when the draft is made, uploaded to Linear only on Send and before anything is created, so a failed upload creates nothing and the draft waits; every image shows in the text as its `{{image:N}}` (96).
 - **No token or connector data reaches a repo.** Tokens live in `~/.config/embarch-desk/connectors.toml`, state in `~/.local/share/embarch-desk/`, both owner-only.
 - **A hook never fails a session**: no desk, a slow desk or a bad event all exit 0 silently.
 - **A session's own desk scopes its agents and its default build, the UI's desk only what the UI shows, and neither what is tracked**: a session's time lands on the desk whose repo it is in (36, 77).
