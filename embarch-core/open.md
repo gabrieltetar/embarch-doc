@@ -22,7 +22,7 @@ What is unresolved, and what closes it. Truth: [spec.md](spec.md). Why: [decisio
 
 ## Unverified, and moved elsewhere
 
-- **Whether probe-rs writes killed the nRF54L15** (36); **stale bytes a signal port's open cannot discard** (30, `embarch-ui` 19): [open/unverified-and-moved.md](open/unverified-and-moved.md).
+- **Whether probe-rs writes killed the nRF54L15** (36); **stale bytes a signal port's open cannot discard** (30, `embarch-ui` 19); **a slope trigger's level B that did not hold once** (176): [open/unverified-and-moved.md](open/unverified-and-moved.md).
 
 ## Designed, not built
 
