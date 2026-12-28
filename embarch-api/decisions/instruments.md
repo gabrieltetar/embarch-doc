@@ -1,6 +1,6 @@
 # embarch-api decisions: Bench instruments
 
-**Status:** active, 2026-12-27.
+**Status:** active, 2026-12-28.
 
 Decision 97: the tools and subcommands over [embarch-core decision 104](../../embarch-core/decisions/instruments.md)'s routes, for an instrument [embarch-topology decision 49](../../embarch-topology/decisions/instruments.md) declares. Phase 2 of [embarch-host-study-proposal.md](../../embarch-host-study-proposal.md), landed as `tasks/suite/049`.
 
@@ -47,3 +47,7 @@ Index: [../decisions.md](../decisions.md). Current truth: [../spec.md](../spec.m
 **`armed: false` and `triggered: false` are failures on both surfaces**, though Core answers them `200`: the caller asked for a trigger, and an exit code or a tool error is where a script and an agent look for whether it came.
 
 **`declare_instrument` takes `usbtmc` in the `protocol` parameter decision 165 added.** A protocol that is not `scpi` refuses `baud`, `write_terminator` and `read_terminator` before Core is called, as it already refused a preset, and a re-declare that changes protocol does not carry the stored `safe_off` over.
+
+### 168 — `scope_run`, `scope_stop`, and `scope_arm`'s slope and pulse triggers and channel attenuation, passed through for Core to check
+
+**Two tools and subcommands, `scope_run` and `scope_stop`, and `scope_arm`'s new options** over [embarch-core decisions 176 to 178](../../embarch-core/decisions/scope-setup.md): flat tool parameters (`trigger_type`, `polarity`, `when`, `lower_s`, `upper_s`, `level_a_v`, `level_b_v`, `holdoff_s`, `noise_reject`, `trigger_coupling`), each channel's `attenuation`, `coupling` and `bw_limit`, and `slope` and `level_v` optional, so a decision 167 call still works. The CLI's `--chan` grows `,attenuation=10,coupling=dc,bw_limit=20M` after `CHANNEL[:VOLTS_PER_DIV[:OFFSET_V]]`. Names are lowercased and the ranges left to Core, so one place holds them. An edge body carries no `type`, so a Core older than decision 176 still parses it. `running: false` and `stopped: false` are failures, as `armed: false` is; `triggered: true` says the trigger already fired. `scope_identify` prints each channel's attenuation and scale.

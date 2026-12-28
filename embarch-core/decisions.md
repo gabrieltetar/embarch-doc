@@ -40,6 +40,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [Host-run studies](decisions/host-study.md) | 95, 98, 99 | 8.0 KB |
 | [Bench instruments](decisions/instruments.md) | 104 | 4.4 KB |
 | [A bench oscilloscope over VISA](decisions/scope.md) | 175 | 8.5 KB |
+| [A bench oscilloscope's triggers, channels and run state](decisions/scope-setup.md) — slope and pulse triggers, probe attenuation, leaving STOP before `:SINGle`, `run` and `stop` | 176 to 178 | 3.8 KB |
 | [A host step's declared number](decisions/host-parse.md) | 131 | 4.3 KB |
 | [Operator prompts in a host study](decisions/host-prompt.md) | 105, 107, 138, 151 | 9.6 KB |
 | [Signing a study run's record](decisions/signing.md) | 110, 166 | 8.3 KB |
