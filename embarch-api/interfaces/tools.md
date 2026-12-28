@@ -18,7 +18,7 @@
 - [Dev bench](tools-dev-bench.md) — `build_dev_bench`, `flash_dev_bench`, `build_and_flash_dev_bench`, `reset_dev_bench`, `dev_bench_hello`, `dev_bench_link`
 - [Topology](tools-topology.md) — `enroll_probe`, `set_role_board`, `unenroll_probe`, `validate`, `alerts`, `declare_signal`, `list_signals`, `remove_signal`, `signal_exchange`
 - [Lease](tools-lease.md) — `lease_take`, `lease_renew`, `lease_release`, `lease_show`; and what `status` now carries
-- [Capture](tools-capture.md) — `capture_start`, `capture_read`, `capture_stop`, `bench_exchange`
+- [Capture](tools-capture.md) — `capture_start`, `capture_read`, `capture_stop`, `capture_export`, `bench_exchange`
 - [Instruments](tools-instruments.md) — `declare_instrument`, `list_instruments`, `remove_instrument`, and the USB PD analyzer's `analyzer_version`, `analyzer_read`, `analyzer_capture_start`, `analyzer_capture_read`, `analyzer_capture_stop`
 - [Test ledger](tools-test-ledger.md) — `test_show`, `test_pending`, `test_add`, from Core's run log
 - [Tests](tools-tests.md) — `test_propose`, `test_plan`, `run_test`, `resume_test`, `test_status`, and the `embarch/tests/` layout
