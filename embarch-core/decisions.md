@@ -39,7 +39,7 @@ Why it is the way it is, split by mission — Core owns more distinct jobs than 
 | [Reading a target's memory](decisions/live-read.md) | 81, 97 | 4.1 KB |
 | [Host-run studies](decisions/host-study.md) | 95, 98, 99 | 8.0 KB |
 | [Bench instruments](decisions/instruments.md) | 104 | 4.4 KB |
-| [A bench oscilloscope over VISA](decisions/scope.md) | 172 | 7.2 KB |
+| [A bench oscilloscope over VISA](decisions/scope.md) | 172 | 8.5 KB |
 | [A host step's declared number](decisions/host-parse.md) | 131 | 4.3 KB |
 | [Operator prompts in a host study](decisions/host-prompt.md) | 105, 107, 138, 151 | 9.6 KB |
 | [Signing a study run's record](decisions/signing.md) | 110, 166 | 8.3 KB |
