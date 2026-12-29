@@ -92,11 +92,11 @@
 5. Take the popup fix (`fix/emb-707-708-schematic-outline`) by hand in P2: it conflicts in `smartpdf.py`.
 6. Bring over `main`'s fixes.
 
-**Users and stores.** The new store goes beside the old files, which never change. The importer already reads the old translated documents, netlists and pin names, so no page is translated again. P2 adds old answers and reworks, P8 waivers. What the store cannot hold is listed.
+**Users and stores.** The new store goes beside the old files. They change only where a load or an update translates a board or a document again, so [switch.md](switch.md) archives them first. The importer already reads the old translated documents, netlists and pin names, so no page is translated again. P2 adds old answers and reworks, P8 waivers. What the store cannot hold is listed.
 
 **The switch, in one sitting, when the owner asks**: tag the old `main` of each repo; land `embarch-api`, the atlas, the tab, the chat, then the docs. The `mcp` and `load --build-dir` commands keep their names, so project settings and the build tool keep working. P10 settles what replaces `graph.json` (tab) and `refs --json` (chat).
 
-**Going back**: check out the matching tag in each repo, run the installer, reinstall the old plugin. Answers given since the switch are listed, not converted. Go back when a wrong answer under a trusted label is not fixed at once, or lookups fail in real sessions.
+**Going back**: take the plugin out, check out the matching tag in each repo, run its installer. The commands, both ways: [switch.md](switch.md). Answers given since the switch are listed, not converted. Go back when a wrong answer under a trusted label is not fixed at once, or lookups fail in real sessions.
 
 ## 5. The computed label
 
