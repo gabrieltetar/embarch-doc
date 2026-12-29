@@ -1,0 +1,142 @@
+# embarch-atlas 1.0: the build plan
+
+**Status:** active, 2026-12-28, the owner's call. Built from [spec.md](spec.md).
+
+**Read**: the contract, rules, server, hooks, gates, plugin branch, readers and importer, some in part. **Not read**: any private result; the brief says which gates are red. **Run**: the tests, on throwaway copies of the local join `design-search/pass-through` (`dbb13dc`). Six fail: three also on `main`, three harness sandbox tests for a reason I did not find.
+
+**S** = `design-search/disputed-pads` (store, readers, tracer), **V** = `design-search/index-cache` (server), **H** = `design-search/grader-forms` (harness), **G** = `feature/suite-agent-layer` (plugin). "Pn" is the package in §3 that finishes a row.
+
+## 1. What exists against the spec
+
+| Spec | Exists | State | Check |
+|---|---|---|---|
+| §1 six planes | S `factstore/data/contract.toml` 2.6.0 | kept; features, interfaces, modes, groups never filled (P2) | import test per kind |
+| §1 one chip model, four bindings | S `readers/` | kept; kept: Zephyr, `nrf5`, `stm32cube`, `cmsis` | one pin question on each binding |
+| §1 plane of any commit or tree, on request | S reads a finished build; main builds Zephyr only | **missing** (P4) | push and pull give the same bytes |
+| §1 a refused store is never served | S `store.check`; V never calls it | changed (P4) | a broken store ends "not covered" |
+| §1 a covered plane holds its facts | S `_dropped_errors`, registers and fields only | changed: every kind (P1) | drop a kind, the check fails |
+| §1 index rebuilt byte-identical | V `serve/cache.py`; tests compare answers, not bytes | changed (P4) | build twice, compare bytes |
+| §1 provenance; inferred values `proposed`; no rule on `proposed` | S readers, `rules.run` | kept | existing tests |
+| §1 label computed by code | V `answer.label_reply`, a seventh tool behind a switch | changed (P6) | §5 |
+| §1 drafts to a worklist, the engineer confirms | S `bridges.py`, declarations file | changed: one worklist (P8) | an uncited draft is refused |
+| §1 freshness per fact | S `store.marks`, V `serve/fresh.py` | kept; findings print none (P8) | edit a file, the row reads stale |
+| §1 correction rate per predicate | none | **missing** (P8) | a correction is counted |
+| §2 predicates as data: domain, range, inverse, writer | main `ontology.toml` (no writer); S has typed fields only | changed: one list in the contract (P1) | an outside claim is refused and logged |
+| §2 walks run in code, named | V `serve/walks.py`, five walks | changed: steps name predicates (P5) | at most two calls per multi-hop question |
+| §2 every hardware answer prints its walk | V: `about`, `net` only | changed: the others too (P5) | one test per lookup |
+| §2 end states, miss log, footer, paging; D8 | V `serve/answer.py`, H | kept | existing tests; paid runs |
+| §3 one ledger, both sides cited, not-run listed | S `rules.py`: three rules plus bridges | kept, more rules (P8) | D11 |
+| §3 key: rule, configuration, fewest addresses | S adds image, field, setting, maybe a net's name | changed (P1, P8) | rename a net, the key stays |
+| §3 configurations, `fixed` | S rules handle it; the importer writes one configuration, no base | changed (P2) | a confirmed rework turns a finding `fixed` |
+| §3 waivers, severity | main `waivers.py`; none in S | **missing** in the store (P8) | a changed premise ends the waiver |
+| §4 six lookups | V lists eleven; the harness can filter them | changed: only six exist (P5) | tool list test |
+| §4 engineer's answers relayed | S reads a declarations file | changed: a command, not a seventh tool (P8) | an answer without a basis is refused |
+| §4 blocked calls | main `steer.py`; V `serve/hook.py`; G hand-build rule | changed: `steer.py` on the store (P7) | event fixtures per spec row |
+| §4 token budget | V, for the map only | **missing** (P5); six definitions take 4.2 KB, eleven 7.4 KB | a size test that only goes down |
+| D1 to D5 | H `gates.py` | bars changed (P9) | paid runs, §6 |
+| D6, D7 | H, on the label the agent writes | changed (P6, P9) | replay, then paid runs |
+| D9 | main usage log | after the switch | 20+ real sessions |
+| D10 | S marks; V picks a store by commit only | changed (P4) | edit, ask, build, ask |
+| D11, D12 | S `score.py`, `cost.json`; H `cases.py` | kept | case runs; score table |
+
+**Left out, no statement needs them**: `files-first`, `review-sheet`, the SQL lookup, the imitated old surface, the losing switches.
+
+## 2. Where a prototype disagrees with the spec, which wins
+
+1. The server lists eleven lookups, not six.
+2. The label is an extra tool, and the server tells the agent how to label. The agent must never write it.
+3. The harness grades D6 and D7 on the agent's own label.
+4. The harness has no "level" for D1 and D3, and asks D2's 30 % of Opus too.
+5. The server loads a store without checking it.
+6. All stores at one commit are served mixed. The spec wants one per firmware state.
+7. Finding keys carry image, field and setting, and can move with a net's name.
+8. Two of the six lookups print a walk; the spec wants all that return a hardware fact. The power walk guesses roles from pin names, not claims.
+9. The prototype hook denies once per kind of file, and one old miss opens every read. The spec denies each call once.
+10. Findings print as plain text: no freshness, and no label can count them.
+11. The prototype hook misses web fetches, `.ioc`, init code and hand builds.
+
+## 3. Work packages
+
+**P0 and P1 run alone.** P2 to P9 then run in parallel; no two own the same file. P1 first splits `findings` out of `lookups.py`.
+
+| # | Scope | Owns | Reuses | Accepted when | Size |
+|-|-|-|-|-|-|
+| P0 Join | one branch, `atlas-1.0` (§4) | the whole repo, briefly | S, V, H, G | only `main`'s own test failures remain | S |
+| P1 Contract | contract 3.0: predicates, key, label and ledger formats, worklist, corrections | `contract.toml`, `schemas/`, `store.py`, `cli.py`, `hooks.json` | S, `ontology.toml` | contract tests on an invented fixture | M |
+| P2 Hardware import | configurations, reworks, product records, old answers, the popup fix; a second look that can verify one disputed pad (`proposed` to `llm-verified`), which today covers document records only | `hwimport.py`, `bridges.py`, `smartpdf.py`, `geom.py`, `pinnames.py` | S, main `rework.py` | each record of an old atlas is held or listed | M |
+| P3 Readers | the four readers on contract 3.0, with the `emulator` branch | `readers/` | S | same bytes twice, per binding; needs held no lower than today | M |
+| P4 Firmware states | load a build, build a commit, pick the state, check, cache, evict | `states.py` (new), `load.py`, `build.py`, `serve/{stores,fresh,cache}.py`; `atlas_load.rs` in `embarch-api` | main, V | D10 by script on each binding; push equals pull | L |
+| P5 Surface | six lookups, walks on predicates, map, budget | `serve/` except P4's, P6's and P8's files | V with `byhand` | protocol tests; nothing the store holds is out of the six's reach | L |
+| P6 Label | §5 | `label.py`, `labelhook.py` (new) | V `answer.py` rules | §5's tests | M |
+| P7 Blocking hook | the spec's four rows, the exemptions, the logged override | `steer.py`, `plugin/rules/` | main, G | fixtures: blocked once, repeat passes, build denied always | M |
+| P8 Mismatch | rules, waivers, severity, freshness, worklist, corrections | `rules.py`, `serve/findings.py`, `waivers.py`, `relay.py` (new) | S, main rules that meet a statement | no fewer mined cases raised by script | L |
+| P9 Harness | bars as in the spec, computed label, calls per question | `scripts/agenteval/` | H | stored runs regrade, each changed verdict explained | M |
+| P10 Tab, chat | the UI design thaws first | `embarch-ui`, `embarch-chat` | none assumed | the tab and the agent give the same answer | L |
+| P11 Translation, build, update | two designs thaw first | `skills/`, the document pipeline | main | one atlas from nothing, one update, both costs printed | L |
+| P12 Switch | §4 | `install.py`, docs, removal of old code | all | install, go back, install again | M |
+
+**Inputs from work in flight**: no-connect facts in the lookups, and crossing multi-channel parts from cited pairing records. P0 takes both.
+
+**Order**: P0, P1; then P5, P6 and P4's Zephyr part (milestone 1), the rest of P2 to P9 beside them; P10 and P11 after run E2; P12 last.
+
+**Milestone 1: one Zephyr project answers with an honest label.** From an existing translated atlas and one finished build, it makes a checked store, serves the six lookups, and shows the computed label after each answer. That alone tells an engineer how far to trust an answer. It runs from the branch, in one project, beside the old atlas. **Test, end to end**: on the invented fixture, load a build, ask over the real protocol, feed the hook events, read the label; then edit a file and see it stale. No paid run.
+
+## 4. Joining, switching, going back
+
+**Until the switch, `main` takes fixes only**; all else goes on `atlas-1.0`.
+
+1. Land the spec branch in `embarch-doc`, when the owner asks.
+2. Tag the ends of S, V and H and keep the tags. The harness reads old commits (`cdd555a` for the contract), lost if the branches go.
+3. Start `atlas-1.0` from the local join of S, V and H, once its owner finishes it. Make it linear then, and compare trees.
+4. Join G; it merges cleanly. Its hand-build rule needs `embarch-api hook`, still on a branch of that repo; that lands first.
+5. Take the popup fix (`fix/emb-707-708-schematic-outline`) by hand in P2: it conflicts in `smartpdf.py`.
+6. Bring over `main`'s fixes.
+
+**Users and stores.** The new store goes beside the old files, which never change. The importer already reads the old translated documents, netlists and pin names, so no page is translated again. P2 adds old answers and reworks, P8 waivers. What the store cannot hold is listed.
+
+**The switch, in one sitting, when the owner asks**: tag the old `main` of each repo; land `embarch-api`, the atlas, the tab, the chat, then the docs. The `mcp` and `load --build-dir` commands keep their names, so project settings and the build tool keep working. P10 settles what replaces `graph.json` (tab) and `refs --json` (chat).
+
+**Going back**: check out the matching tag in each repo, run the installer, reinstall the old plugin. Answers given since the switch are listed, not converted. Go back when a wrong answer under a trusted label is not fixed at once, or lookups fail in real sessions.
+
+## 5. The computed label
+
+**Proposal: two hooks shipped by the plugin, and one function.**
+
+1. The server records what each reply printed: addresses, pages, provenance, freshness. The reply's footer carries the record's id.
+2. A hook after each atlas call adds that record to the session's ledger. The server cannot: it is never told the session.
+3. A hook at the end of the turn finds the addresses and pages in the final message and calls `label.py`. The engineer sees one line: label, stale files, and any cite never printed.
+4. The rule is the spec's: the weakest cited row, if every cite was printed; else `llm-unverified`. A walk hop with no row takes its walk's weakest row. No cite, or no ledger, gives `llm-unverified`. No atlas call, no line.
+5. The harness runs `label.py` on transcripts, so D6 measures what engineers see.
+
+**Tests**: cites printed, not printed and mixed; page cites; a subagent's lookup; two sessions at once; a resumed one. **Try first**: that the after-call hook receives the reply's text. The documentation gives hooks a session id, the last message and a line shown to the user; I tested none of it.
+
+**Alternative: a skill step.** The agent runs `embarch-atlas label <cites>` and copies the reply. Not recommended: the agent writes the label, can skip the step, and pays a turn each time.
+
+## 6. Paid runs
+
+None is started. Each waits for the owner's yes on the cost its dry run prints. On record: the search's confirm rounds cost $340 and $210, its vault run $81 for 1,120 runs. The confirm questions have judged this design in two rounds, so E3 measures 1.0 against known questions, not unseen ones.
+
+| Run | When | What | Decides |
+|---|---|---|---|
+| E0, free | P6 and P9 done | stored runs regraded | D6 and D7 under the computed label |
+| E1 | milestone 1 and P9 | tune split, Zephyr, Sonnet, one repeat | whether the new surface is as good as `byhand` |
+| E2 | P2 to P8 done | tune split and cases, four bindings, Sonnet, one repeat | D2, D3, D6 and D11 before P10 and P11 |
+| E3 | 1.0 candidate | confirm split and cases (the owner allowed another run on it, 2026-12-28), both models, two repeats, with no atlas and the frozen design | every gate but D9 and D12 |
+
+## 7. Risks
+
+- **D6 may stay red**: no label catches a wrong conclusion from right rows. Each known wrong answer becomes a bug with a test, in P2, P3 or P5.
+- **The leading surface changes**: no label text, more walks printed. E1 is there to catch a loss.
+- **D2 on Sonnet has no known fix.** Fewer calls may help; nothing shows they reach 30 %.
+- **Non-Zephyr builds.** Today the build tool hands over, and the old atlas builds, Zephyr only. P4 must cover the others.
+- **P10 and P11 are not designed**, so their size is a guess.
+
+## 8. The owner's decisions (2026-12-28)
+
+1. **Every red gate stops the switch.** If only D2 on Sonnet is red at E3, the owner decides then.
+2. **A firmware plane** comes from every build by EmbArch's tool; the atlas itself builds only a commit someone asks about, never a dirty tree.
+3. **Bare CMSIS is a binding**; the spec names it.
+4. **The atlas keeps its git-excluded folder** in the firmware repository; the spec says so.
+5. **The UI, build and update designs thaw** after E2.
+6. **1.0 is scored on the confirm questions**, run once more at E3. There is no second set. The cost still goes to the owner first.
+7. **A signal crosses a part with an enable pin**, and the answer prints the condition.

@@ -6,13 +6,13 @@
 
 ## 1. What the atlas is and holds
 
-**A read-only hardware knowledge base for an LLM agent, one per firmware project**: the boards per document version, and the firmware plane of any commit or working tree, built on request by a build the atlas saw, without an LLM, and kept. It answers hardware questions with cited facts, and never fetches a document or writes in the engineer's repositories.
+**A read-only hardware knowledge base for an LLM agent, one per firmware project**: the boards per document version, and the firmware plane of any commit or working tree, built on request by a build the atlas saw, without an LLM, and kept. It answers hardware questions with cited facts, and never fetches a document or writes in the engineer's repositories, bar its git-excluded folder.
 
 Six planes:
 
 - Silicon: one chip model per MCU part (peripheral instances, registers, pins and their possible functions, clock gates, interrupt lines) from the vendor's SVD, the datasheet and a small per-family table. One target, one MCU.
 - Board: parts, pins, nets, board-to-board connectors and circuit groups, from the schematic and BOM, per hardware configuration (revision, rework, variant).
-- Binding: chip use, what one image makes of the chip on its exactly named platform, each line citing the devicetree property, macro, init code or configuration file that set it. The three bindings (Zephyr, nRF5 SDK, STM32Cube) share one chip model, so a pin, clock or interrupt question has one answer whatever the firmware.
+- Binding: chip use, what one image makes of the chip on its exactly named platform, each line citing the devicetree property, macro, init code or configuration file that set it. The four bindings (Zephyr, nRF5 SDK, STM32Cube, bare CMSIS) share one chip model, so a pin, clock or interrupt question has one answer.
 - Code: what the image's code reads, writes and calls.
 - Product: features, requirements, interface items and modes.
 - Knowledge: document records (limits, timings, pins, registers, straps, quirks), each citing a page.
@@ -101,4 +101,4 @@ D1 to D3 are against no atlas. A D1 or D3 difference within the no-atlas arm's o
 - `embarch-atlas` `main` takes fixes only and is the frozen baseline; open atlas branches feed the redesign, none lands.
 - [The design search](../MODEL-PASS.md) settles the design on §5's score; its own §5 is the stop rule, its §6 the variables. Settled after three rounds, not five, stable and not won, by the owner's call; its statements become this document.
 - Old code is reused only where it meets a statement; the old design is [archived](../history/archive/atlas/design.md).
-- One switch at 1.0, once all three bindings pass and the tab and translation are redone.
+- One switch at 1.0, once all bindings pass and the tab and translation are redone.
