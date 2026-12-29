@@ -69,7 +69,7 @@ Six planes:
 - reading the atlas's own build outputs (compiled devicetree, `.config`, ELF), by hand or script;
 - building or flashing the product's firmware outside EmbArch's build tool: denied every time, with one named override, each use logged.
 
-Never blocked: a file the session edited; anything outside the boundary (code behaviour, bench state); a read after a lookup that ended in part or not covered; host-side test runs.
+Never blocked: a file the session edited; anything outside the boundary (code behaviour, bench state); a read soon after a lookup by the same agent; host-side test runs.
 
 **The always-loaded surface has a token budget** (tool definitions, server instructions, the map given to the agent); a tool stays on it only by measured calls.
 
