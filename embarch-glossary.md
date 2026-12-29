@@ -61,7 +61,7 @@ The load-bearing terms used across every doc in this repo. **This doc restates n
 | **product story** | What the product is for: its purpose, its chains from the physical world to an output, and a tier per top-level feature. Claims and the engineer's answers only, never a build fact | [atlas map](history/archive/atlas/map.md) |
 | **tier** | One of eight, asked in order, the first yes winning: dormant, service, core, transport, interface, auxiliary, power, platform. **It decides where a feature sits on the floor** | [atlas map](history/archive/atlas/map.md) |
 | **origin** | The MCU's tile corner every map position is measured from; the core is laid out around it | [atlas map](history/archive/atlas/map.md) |
-| **neighbour table** | Each entity's pointers along fixed moves, per atlas. **The Atlas tab's keys and an LLM agent's `near` read the same rows** | [atlas map](history/archive/atlas/map.md) |
+| **neighbour table** | Each entity's pointers along fixed moves, per 0.x atlas: an LLM agent's `near` reads it, and the Atlas tab's keys did until its map went | [atlas map](history/archive/atlas/map.md) |
 | **activity** | A firmware entry point and the path the image allows from it. **Its name is a product claim, its presence a fact of one build** | [atlas firmware planes](history/archive/atlas/firmware-planes.md) |
 | **ghost** | A removed part or group drawn where it last stood, while the map shows what changed since a base atlas | [atlas map](history/archive/atlas/map.md) |
 | **portal** | One side of a mated connector pair, drawn as a tile that leads to the far side: another board of the product, or another module of the same design in a stack | [atlas map](history/archive/atlas/map.md) |

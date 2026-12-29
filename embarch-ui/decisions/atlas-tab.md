@@ -1,51 +1,113 @@
 # embarch-ui decisions: The Atlas tab
 
-**Status:** active, 2026-10-01.
+**Status:** active, 2026-12-29.
 
-A sixth tab that draws the open project's `embarch-atlas` output: firmware modules, the MCU's peripherals and pins, and every part on every board, as one stacked map; since schema 2, the product cut into features over its schematic. The research it folds in was `embarch-atlas/research/06-ui-concept.md`; git holds it. The map's backend: [embarch-atlas/design/map.md](../../history/archive/atlas/map.md).
+What the open project's hardware atlas looks like to the engineer. The floor map the tab opened with, and everything drawn on it, is retired below; git holds the full entries.
 
-Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas-map.md](../spec/atlas-map.md). Schema 4's rule check and hardware configurations: [atlas-rule-check.md](atlas-rule-check.md).
+Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md).
 
-### 52 — An SVG stack map that draws a file the atlas writes, and decides nothing
+### 140 — The tab asks the agent's six lookups and draws the replies; the floor map is gone
 
-The tab reads `<project>/embarch/atlas/atlases/<id>/graph.json` and draws it: a schema-1 file as flat swimlanes, tiltable to stacked planes, one column per feature cluster; a file with a `map` as 118 says. **Clustering and layout run in `embarch-atlas`, not here** (owner, 2026-10-01): agents share the same feature areas, positions are keyed by native ID so a part keeps its place across rebuilds, and this binary only lists atlases and serves files. Read-only, no Core call; layer, kind, status and symbol names are served in the file. It opens on the atlas built at HEAD, else the newest. Requirement links stay hidden until a check for them exists (owner). A selection is a chain up and down the stack; a hub (peripheral, in-tree Zephyr module, the MCU) is shown, not walked through. *Rejected:* three.js (first third-party script, WebGL untestable in headless Firefox); atlas serving its own page (a second localhost UI, against decision 1); a static HTML export (a second renderer, client pages inside a sendable file).
+Owner, 2026-12-29, agreeing that the map goes at the switch to 1.0. The tab asks `embarch-atlas serve --data` what an agent asks and draws the reply: read-only, no Core call, nothing written in the project, no walk, count or label of its own. The design, and what was dropped with it: [embarch-atlas/UI_design.md](../../embarch-atlas/UI_design.md). *Why:* the 1.0 atlas holds no positions, tiers or neighbour table, and a tab with a data file of its own could tell the engineer something else than the agent.
 
-### 53 — Every part is a generic schematic symbol, its pins labelled with the net and the firmware's name
+**A link of the old map still opens.** Chats and reports hold `#atlas?focus=<address>`. The tab looks the thing up in the atlas's names, under the kind's name of today (`hw` is `part`, `dt` is `node`, `code` is `unit`, `api` is `symb`, `cfg` is `sym`), and asks `about` it. An address the atlas does not hold opens the overview with a sentence; the map's other parameters open the overview. *Rejected:* passing the old address on unchecked, which would show "not covered" for a thing the atlas has under another name; keeping the map behind a button, a second truth to maintain.
 
-Owner, 2026-10-01. ANSI shapes (zigzag resistor, plates, diode, transistor; an IC or connector is a box) with stubs placed by `embarch-atlas`. **Inside a box: the pin's name (`SDA`), never its package number**, which says nothing here; a connector shows numbers. Outside each stub: the net, then, where the MCU drives that net, its port and DT use (`I2C1_SDA · PB9 · i2c1_sda`). Both boards are drawn, one band each, mated connectors in the first column. **Connections are net labels; a wire is drawn only for the selection**, from beyond the label, and a hub (the MCU, a mated connector) draws none: its nets open one at a time from a label click. Labels exist only when one pin pitch is ≥ 11 px. On the map (118) the symbols and labels are these, with no board band and no wire, and labels show from 6.2 px. *Rejected:* wires always (a hairball at ~240 nets); only the MCU's board, others behind a port.
+### 52 — An SVG stack map that draws a file the atlas writes, and decides nothing (retired 2026-12-29, see decision 140)
 
-### 54 — Citation tiers open the source; a page is rendered on first request
+Drew `graph.json` as swimlanes in one SVG. That it is read-only, makes no Core call and decides nothing stands, in 140.
 
-A problem is rows of claims per source, each with its citation. A document cite opens its card, its tier-2 section, the page with the cited box, or the PDF at `#page=N`; a code cite shows the lines at the atlas's commit, *unchanged/changed since*, and a VS Code link. **The page is rendered by this binary with `pdftoppm` on first request** into `<atlas>/cache/pages/`, not by the atlas build: a build would render hundreds of pages nobody opens, and one render costs ~0.4 s. A cache, not atlas content. Document paths come from the graph's `docs` table, so nothing here parses a PDF or guesses where one is.
+### 53 — Every part is a generic schematic symbol, its pins labelled with the net and the firmware's name (retired 2026-12-29, see decision 140)
 
-### 118 — A file with a `map` is drawn as one footprint: one plane from above, the stack beside it
+Every part a symbol, its pins labelled with the net and the firmware's name.
 
-Owner, 2026-12-05: the "One footprint" concept and map defaults M1 to M7 of the stretch proposal. `assets/atlas-map.js` draws it, reaching 52's inspector, citations and camera through one host object. One plane from above, the five-plane stack as a side elevation on the left, schematic and features drawn and three greyed; it opens on the features. **Zoom is altitude**: the level in force is the deepest whose container fills its `fill` of the view, and the tab draws only that level's token lists. A selection is a core sample: the breadcrumb, the strip of its chain on every plane, a problem as a break. The why panel is the served ladder with 54's cites; lenses are `map.lenses`. **The tab routes no wire**: every pin carries its net label. *Rejected:* a tilted 3D stack as the working view (tilt only orients); every part drawn up front (~800 symbols nobody looks at); in-group wires the tab routed itself, and role sentences, roll-ups or lens sets it composed (52: layout is the atlas's).
+### 54 — Citation tiers open the source; a page is rendered on first request (retired 2026-12-29, see decision 140)
 
-### 119 — A draft is drawn as a draft, with the command that confirms it; the tab never runs it
+A cite opened a card, a section, a page or the PDF. A page is still rendered with `pdftoppm` when asked for, now to a pipe: the cache under the atlas is gone.
 
-Owner, 2026-12-05 (proposal Q4). The outline is the item's provenance from `vocab.prov`: dotted a rule draft, dashed and tagged "proposed" an LLM draft, solid confirmed. A drafted name or purpose never shows without its tag; where a narrow head cannot hold both, the name wins and the tag shrinks to a dot. `u` hides every address the backend's `proposed` lens marks, links included, and a map with nothing confirmed says so. A draft prints its `confirm_cmd`, a decided devicetree change its overlay line, each with a copy button; the product's panel lists every waiting command with a Copy all. **Confirming stays an `embarch-atlas` CLI or MCP act**, so 52 stands. *Rejected:* a Confirm button (a second writer of engineer-owned files); hiding drafts until confirmed (nobody could review the groups by eye); a link's provenance guessed from its two features.
+### 118 — A file with a `map` is drawn as one footprint: one plane from above, the stack beside it (retired 2026-12-29, see decision 140)
 
-### 120 — A schema-3 atlas opens on its organized floor; an unknown schema is refused
+One plane from above, the stack beside it, zoom as altitude.
 
-The organizer's floor, drawn as served. It opens on `map.home`, the floor without the drawer; `f` and Fit go to `map.core` and back. Zone headings count drafted tiers, a tile's tier tag is outlined by its provenance, core tiles are heavy, the origin is marked; the chain ribbon from `map.chains` is dashed while proposed, with a mark at each break. Peripheral blocks, faces on the origin tile, origin cards, cards, drawer chips and ghosts are footprints like any other; an enabled peripheral serving no feature is an amber warning pill. The panel follows `map.panel`: the purpose, the story's state with its open questions and commands, then the tiers. `map.moved` is one notice. **A `graph.json` of a schema the tab does not know is not drawn**: one sentence names its schema and says embarch-ui needs an update. *Rejected:* half-drawing a newer contract, which shows wrong things as fact; restating a strip name, a block's scope or a head band the file serves.
+### 119 — A draft is drawn as a draft, with the command that confirms it; the tab never runs it (retired 2026-12-29, see decision 140)
 
-### 121 — `#atlas?focus=<address>` opens the tab on one entity
+A draft dashed, its confirm command printed. That the tab never confirms stands, in 140.
 
-Owner, 2026-12-05 (proposal Q5: a link is only an address). Decision 58's pattern: `focus` takes any address of the atlas's map contract, aliases included, beside optional `plane`, `mark`, `lens`, `trail`, `note` and `atlas`. `atlas=` opens that atlas first; one with no `graph.json`, or an older atlas of a target the project holds, leaves the current one with a note, as does an address the atlas lacks. **An atlas of a target the project holds none of leaves the tab where it is, focusing nothing**: a chat in another repository must not mark the same address on the wrong board (`embarch-chat` decision 127). On schema 1, `focus` takes a node id or `net:<board>:<net>`. The route is held until the reader acts and followed again when the project event reloads the graph. `embarch-atlas`'s `map_link` and every mismatch row write these links. *Rejected:* no link into the tab, an earlier note's call, since 58 gave three other tabs one; a `prob:` link across atlases, whose problem numbers are per atlas.
+### 120 — A schema-3 atlas opens on its organized floor; an unknown schema is refused (retired 2026-12-29, see decision 140)
 
-### 122 — Every move reads the neighbour table
+Opened on the organizer's floor and refused a schema it did not know.
 
-The atlas's `near` rows decide every key; the tab computes no neighbour. Arrows read `w e n s`; Enter, and Esc or Backspace, read `down` and `up`; `[` `]` read `below` and `above`, stepping the drawn plane only when the row has no such pointer; `.` `,` `b` read `next`, `prev`, `beside`. With nothing selected, arrows start from the `origin` row and every other move from `product`. A pointer the map cannot draw is passed over, and a move the table lacks says so in a hint. The breadcrumb is the `up` chain; the core sample the `below` chain, the containers and the `above` chain. A schema-2 file has no table: Enter and Esc stay containment, the arrows say they need one. *Rejected:* the tab's own neighbour code (siblings by distance, nearest child, camera heuristics), deleted so an LLM agent walking `near` and a person pressing keys land on the same entity.
+### 121 — `#atlas?focus=<address>` opens the tab on one entity (retired 2026-12-29, see decision 140)
 
-### 123 — "Changed since" draws what `join` found; the tab compares no two graphs
+Opened the map on one address. The links still work, onto the lookups: 140.
 
-A picker in the plane stack lists the project's atlases. The base `graph.json` was built against turns on the served `changed` lens and the ghosts, removed parts and groups dashed and struck at their tombstones; the atlas on the map says "no change", or how many changed since an earlier build of its id; any other prints `embarch-atlas join <atlas> --base <id>`. The why panel opens with a changed rung (was → now, the reason); a confirmed member that changed carries a was → now badge; the changes' tool-version warnings come first. *Rejected:* diffing two graphs in the browser: a second change model, and the reason for a moved home is a chain link only the atlas holds.
+### 122 — Every move reads the neighbour table (retired 2026-12-29, see decision 140)
 
-### 124 — A mated connector pair is drawn as two portals
+Every key read the atlas's neighbour table.
 
-Each side of a mated connector pair is a portal: a tile in the drawer row at the floor's south edge, labelled with the far side ("→ board B J9", or "→ another module" for a stack of identical modules), holding the connector groups it stands in for, so an interconnect is no longer an unassigned group. Selecting a portal outlines its mate; `a` walks across, reading the neighbour table's `across`; `#atlas?focus=portal:<board>:<ref>` opens on it. A declared mating is drawn solid; the atlas's own unit-to-unit proposal dashed, with no confirm command until one exists. Owner's concept, 2026-12-06: "adding another board concept and it can be the same board". *Rejected:* leaving board-to-board connectors unassigned: they serve almost every feature, and a reader loses where a net goes.
+### 123 — "Changed since" draws what `join` found; the tab compares no two graphs (retired 2026-12-29, see decision 140)
 
-### 125 — Test points hidden by default; a build gap and a variant say so on the tile
+Changed entities and ghosts from `graph.json`'s own comparison.
 
-Test points are hidden by default; the `test-points` lens is the visible toggle, and on it each is a small dot inside its net's group with its refdes (owner, 2026-12-06: on a board where four parts in ten are test points, the dots crowd every group). A feature another target of the repository drives while this build does not reads "driven by <app> (<board>), not this build" in place of "unused by this build"; a feature fitted on some builds only carries a `variant` tag, its panel printing the engineer's sentence and basis. *Rejected:* drawing test points by default with a lens to hide them, the M4 default before.
+### 124 — A mated connector pair is drawn as two portals (retired 2026-12-29, see decision 140)
+
+Each side of a mated connector pair as a tile leading to the other.
+
+### 125 — Test points hidden by default; a build gap and a variant say so on the tile (retired 2026-12-29, see decision 140)
+
+A lens showed the test points; a feature of another build said so.
+
+### 126 — The rule check's panel draws the served ledger, and a fixed finding is never hidden (retired 2026-12-29, see decision 140)
+
+The served violations as a panel, a fixed finding never hidden. The Findings view shows 1.0's, `fixed` among them.
+
+### 127 — A configuration is a served patch applied in the browser; the tab computes none and runs no atlas command (retired 2026-12-29, see decision 140)
+
+A served patch applied to the map, an uncomputed one printing its command.
+
+### 128 — A rework is drawn where each operation acts, from marks the atlas serves (retired 2026-12-29, see decision 140)
+
+A mark at each operation of a rework.
+
+### 129 — The first screen names before it tags (retired 2026-12-29, see decision 140)
+
+Names drawn before tags at the whole floor.
+
+### 130 — Hiding what is unconfirmed dims it (retired 2026-12-29, see decision 140)
+
+Drafts dimmed, not removed.
+
+### 131 — A peripheral block is named after its devicetree node, cut at 24 characters (retired 2026-12-29, see decision 140)
+
+The node's label and class in place of the vendor's instance name.
+
+### 132 — The code plane is drawn by a planes registry, and the tab still opens on the feature plane (retired 2026-12-29, see decision 140)
+
+One registry entry a firmware plane; the map opened on the features.
+
+### 133 — The firmware strip is one row (retired 2026-12-29, see decision 140)
+
+One strip row a feature, whatever the firmware.
+
+### 134 — The origin's roster lists the firmware's own objects (retired 2026-12-29, see decision 140)
+
+Threads and kernel objects of the firmware's own tree on the origin's panel.
+
+### 135 — A driver card starts below its group's head (retired 2026-12-29, see decision 140)
+
+Placed so that the group's name stays readable.
+
+### 136 — Work in flight is a hatched overlay the atlas lays, over a map that keeps its breaks (retired 2026-12-29, see decision 140)
+
+`flight.json` drawn hatched over the map's breaks.
+
+### 137 — The platform is a row, a panel and a banner drawn from backend fields only (retired 2026-12-29, see decision 140)
+
+`platform.row`, the panel and the platform-moved banner as served.
+
+### 138 — A platform preview is selected like a configuration, and its candidate run is drawn dashed (retired 2026-12-29, see decision 140)
+
+A served patch, its candidate run dashed.
+
+### 139 — The tab walks nothing: a selection lights the walks the atlas served, and an edge takes its predicate's style (retired 2026-12-29, see decision 140)
+
+The walks of `graph.json` lit, none worked out in the browser. That stands for the lookups' walks, in 140.

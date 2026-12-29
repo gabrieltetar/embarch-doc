@@ -1,6 +1,6 @@
 # embarch-atlas: the UI design
 
-**Status:** active, 2026-12-28. Designed, not built; §7 waits for the owner. Package P10 of the [build plan](build-plan.md): the Atlas tab and the chat's use of the atlas.
+**Status:** active, 2026-12-28. Built on branches, not landed. §7's first question is answered; the other two wait for the owner. Package P10 of the [build plan](build-plan.md): the Atlas tab and the chat's use of the atlas.
 
 **The tab asks the server's six lookups what the agent asks them, and draws the reply.** It computes nothing of its own ([spec.md](spec.md) §2), is read-only and never calls the bench.
 
@@ -19,7 +19,7 @@
 
 One ask box serves all. Enter runs `about`; when it finds nothing, the tab offers its `next`, a `search`. Suggestions come from the names list (§3), so typing logs no miss.
 
-**Dropped from today's tab:**
+**Dropped from 0.x's tab:**
 
 | Dropped | Why |
 |---|---|
@@ -129,6 +129,6 @@ Faults to fix in A3 (the first two seen on the sample, the others read in the co
 
 ## 7. The owner's questions
 
-1. **May the floor map go?** Recommended: yes, for 1.0. A map could come back later as a drawing over claims.
+1. **May the floor map go?** Yes, at the switch (owner, 2026-12-29): [embarch-ui decision 140](../embarch-ui/decisions/atlas-tab.md). A map could come back later as a drawing over claims.
 2. **Is it enough to show one hardware configuration, the project's default?** Recommended: yes. An engineer with a reworked board sets the default in `atlas.toml`, and the agent follows. The alternative, a `config` argument on the lookups, costs tokens on every agent turn.
 3. **May "changed since" and work in flight wait until after 1.0?** Recommended: yes. The contract holds no claim for either.

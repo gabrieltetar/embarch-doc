@@ -2,9 +2,7 @@
 
 **Status:** active, 2026-12-29. Built on the branch `atlas-1.0-p10-ui`, not landed. It needs embarch-atlas 1.0.
 
-**The tab asks the atlas's six lookups what the agent asks them, and draws the reply.** It works out no provenance, freshness, count or label, never writes and never calls the bench. Why, and what was dropped: [embarch-atlas/UI_design.md](../../embarch-atlas/UI_design.md). Routes: [interfaces/atlas.md](../interfaces/atlas.md).
-
-**The old map is still there**, behind the button "Old map" and `#atlas?view=map`: [atlas-map.md](atlas-map.md). A link with one of the map's own parameters opens it. It is removed when the owner agrees; `assets/atlas-switch.js` goes with it.
+**The tab asks the atlas's six lookups what the agent asks them, and draws the reply.** It works out no provenance, freshness, count or label, never writes and never calls the bench. Why: [decision 140](../decisions/atlas-tab.md); the design, and what was dropped: [embarch-atlas/UI_design.md](../../embarch-atlas/UI_design.md). Routes: [interfaces/atlas.md](../interfaces/atlas.md).
 
 ## The views
 
@@ -25,6 +23,8 @@
 
 **A link**: `#atlas?ask=<tool>&<its arguments>&tree=<worktree>&state=<fs-id>`. If the tree has moved to another state, or is not one of the project's, the tab says so.
 
+**A link of the old map**, `#atlas?focus=<address>`, opens the thing by the name the atlas has for it now, or the overview with a sentence when it holds none; the map's other parameters open the overview (140).
+
 ## The same answer
 
 `tests/browser/drive_atlas_same_answer.py` puts twelve questions, every lookup among them, to `embarch-atlas mcp` and to the tab. Addresses, values, cites, provenance, freshness, walk steps and end state must be equal and in the same order. The tab adds to the agent's words:
@@ -37,4 +37,4 @@ Findings are read page after page as one view, so the strip names no weakest sou
 
 ## Verified
 
-`tests/atlas_facts.rs`, `tests/atlas_routes.rs`, and in a browser `drive_atlas_facts.py` (views, source pane, links, keyboard, markup shown as text, nothing written in the project) and `drive_atlas_same_answer.py`, on an invented project. Run in headless Edge through a stand-in for geckodriver, not in Firefox. Not measured: time and memory on a full-size store.
+`tests/atlas_facts.rs`, `tests/atlas_routes.rs`, and in a browser `drive_atlas_facts.py` (views, source pane, links and the old map's, keyboard, markup shown as text, nothing written in the project) and `drive_atlas_same_answer.py`, on an invented project. Run in headless Edge through a stand-in for geckodriver, not in Firefox. Not measured: time and memory on a full-size store.

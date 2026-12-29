@@ -8,6 +8,6 @@
 
 - **The code plane's claims are read by regular expression** ([firmware-planes.md](firmware-planes.md)): only names written out in a unit count, and a header edit stales no unit's claims. **Trigger:** a `code` answer that misses a reference a compiler sees.
 
-- **The tab's walks are the browser's old ones, ported**, not the twelve named walks the lookups print ([embarch-ui decision 139](../../../embarch-ui/decisions/atlas-walks.md)); `near.json` is still the map's neighbour table. **Trigger:** an engineer asking the tab what a lookup's walk answers.
+- **The tab's walks are the browser's old ones, ported**, not the twelve named walks the lookups print ([embarch-ui decision 139](../../../embarch-ui/decisions/atlas-tab.md)); `near.json` is still the map's neighbour table. **Trigger:** an engineer asking the tab what a lookup's walk answers.
 
 - **Two measures were not run**: the edited-tree set with no bench build loaded, where the edited facts read stale (unit tests cover it), and the tab's new walks by an engineer (driven in a browser only). **Trigger:** the next eval run; the first engineer at the tab.

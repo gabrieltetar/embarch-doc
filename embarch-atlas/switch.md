@@ -5,7 +5,7 @@
 ## Before
 
 - E3's gates are green, or the owner has decided on the red one ([build-plan.md](build-plan.md) §8).
-- The Atlas tab's new pages are on `atlas-1.0-p10-ui` and open by default; the old map stays behind a button until the owner lets it go.
+- The Atlas tab's new pages are on `atlas-1.0-p10-ui` and open by default. The old map is gone from it, by the owner's call (2026-12-29), so the tab needs a 1.0 atlas: a 0.x one shows only in the binary kept in step 1. Old `#atlas?focus=` links open the lookups.
 - `atlas-1.0-p12-switch` is joined to `atlas-1.0` in `embarch-atlas`. Here `atlas-1.0-p10-ui-docs` holds it, and `atlas-1.0-p10-chat`.
 - Close every Claude session: `embarch-atlas` on `PATH` runs from the checkout, so it changes as soon as `main` moves.
 
@@ -47,5 +47,5 @@ When a wrong answer under a trusted label is not fixed at once, or lookups fail 
 ## 0.x code to delete
 
 - **At the switch**: the verb `refs`; the 46-tool server behind `mcp`'s flags, with the eval's 0.x arms; `q` and what only it uses (`nearq`, `card`, `crop`, `decode`, `cmsisalias`, `walks`, `cases`), once `load` no longer makes 0.x's build layer.
-- **With the old tab**: what writes `graph.json` and its overlays: `join`, `graph`, `update <target>`, `hook`, `config build`, `platform preview`, `flight`, `diff`, `drc`, and the 46 modules, 27,000 lines, that only they and `q` reach. The `live` verbs are among them: the owner says whether they stay.
+- **Free to go too, its reader the old map being gone**: what writes `graph.json` and its overlays: `join`, `graph`, `update <target>`, `hook`, `config build`, `platform preview`, `flight`, `diff`, `drc`, and the 46 modules, 27,000 lines, that only they and `q` reach. The `live` verbs are among them: the owner says whether they stay.
 - **Kept, old atlases are read with it**: `answers`, `boardfiles`, `bomfile`, `hw`, `hwissues`, `interfaces`, `overlay`, `rework`, `measured`, the document pipeline, and the old schemas.
