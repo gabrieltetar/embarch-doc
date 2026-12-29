@@ -17,7 +17,7 @@ Six planes:
 - Product: features, requirements, interface items and modes.
 - Knowledge: document records (limits, timings, pins, registers, straps, quirks), each citing a page.
 
-**One fact store per firmware state**, on a versioned contract; a store its check refuses is never served. **A covered plane holds its facts**: a source whose records were all dropped fails the check, since an agent reads the gap as "does not exist".
+**One fact store per firmware state and target**, on a versioned contract; a store its check refuses is never served. **A covered plane holds its facts**: a source whose records were all dropped fails the check, since an agent reads the gap as "does not exist".
 
 **Records in their stores are the truth**; everything else is an index rebuilt from them, byte-identical. Every relation is a claim (§2) with its sources, provenance, and the firmware state, image and configuration it holds for. A derived claim stores its premises and is as trusted as the weakest, as fresh as the stalest.
 
