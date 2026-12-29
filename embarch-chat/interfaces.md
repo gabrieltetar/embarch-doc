@@ -21,7 +21,7 @@ Reference: the settings, commands, keys and views the extension contributes; how
 | `embarchChat.autosave` | `true` | Save an open file's unsaved changes before Claude reads, edits or writes it (61) |
 | `embarchChat.continueAfterReload` | `true` | A chat cut off by a reload offers Continue, never by itself (63) |
 | `embarchChat.diagnosticsTool` | `false` | Give Claude `getDiagnostics`, the Problems panel (65) |
-| `embarchChat.handoff` | `card` | Claude's `handoff(prompt)`: `card` asks, `immediate` switches at once, `off` declares no tool (103); `immediate` also starts a chat's Limits menu with Automatic handoff on, the chat's switch then deciding (109) |
+| `embarchChat.handoff` | `card` | Claude's `handoff(prompt, title?)`: `card` asks, `immediate` switches at once, `off` declares no tool (103); `immediate` also starts a chat's Limits menu with Automatic handoff on, the chat's switch then deciding (109) |
 | `embarchChat.continueAfterSessionLimit` | `true` | A new chat's Limits menu: continue on its own once the 5-hour limit that cut a turn off resets (109) |
 | `embarchChat.continueAfterWeeklyLimit` | `false` | The same, for a weekly limit, all models' or one model's (109) |
 | `embarchChat.continueMessage` | `continue` | What a chat sends on its own at a limit's reset; each chat's menu can change it (109) |
