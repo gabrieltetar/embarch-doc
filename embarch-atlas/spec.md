@@ -1,6 +1,6 @@
 # embarch-atlas: the single source of truth
 
-**Status:** active, 2026-12-28. The redesign's target: what must hold, never what holds today. Its [build](BUILD_design.md) and [update](UPDATE_design.md) designs are active; the [UI](UI_design.md) design is frozen until the backend is built. A statement changes only by the owner's call.
+**Status:** active, 2026-12-28. The redesign's target: what must hold, never what holds today. Its [build](BUILD_design.md), [update](UPDATE_design.md) and [UI](UI_design.md) designs are active. A statement changes only by the owner's call.
 
 **The owner's words** (2026-12-16): "... This document will contain statement and gates we have to dev towards/review for."
 
