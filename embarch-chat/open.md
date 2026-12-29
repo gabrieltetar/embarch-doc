@@ -1,6 +1,6 @@
 # embarch-chat: open
 
-**Status:** active, 2026-12-03.
+**Status:** active, 2026-12-25.
 
 Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decisions.md).
 
@@ -28,6 +28,7 @@ Unresolved only. Current truth: [spec.md](spec.md). Why: [decisions.md](decision
 - **Slack's `app_redirect` link** (87), for a channel with no permalink, is untested.
 - **A container login** (122): golden-tested (`test/container.test.mjs`) against a stand-in runtime only; no container was started. The panel's three switches (checkpointing, the rerun's two) are passed as `-e` pairs but their behaviour in a real container is unseen. First session on the owner's machine: a chat starts in the container, its transcript is found under the exchange folder, a handoff stays in the container, no host hook runs, a rewind and a rerun after a reload work, a stopped container names `embarch agent up`.
 - **One pick for every panel** (106): tested against a fake CLI and, for the wrapper, in a scratch home; not installed, never seen in a window.
+- **Outgoing in the owner's window** (130): tested in node and headless Firefox only; estimates never set against Claude Code's counts. Its breakdown reads `get_context_usage` fields seen once (2026-12-26), not documented.
 
 ## Structural limits
 
