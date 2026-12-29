@@ -79,7 +79,7 @@ Both registries' `save` rewrite the whole TOML through `to_string_pretty`, so **
 
 ## The Atlas tab's own routes
 
-Under `/api/atlas`, all `GET`, files only: [interfaces/atlas.md](interfaces/atlas.md).
+Under `/api/atlas`, read-only: [interfaces/atlas.md](interfaces/atlas.md).
 
 ## Tab folders
 
@@ -114,4 +114,4 @@ File names are relative, with no `..`, in letters, digits and `._-/`. Every rout
 |---|---|
 | `GET /tab/<id>/<file>` | A file from the folder, with an `ETag`. `403` for a path outside it, a symlink out included. |
 | `ANY /api/tab/<id>/<backend>/<rest>` | One call to the backend: method, undecoded path, query, body and `Content-Type`, plus `Authorization: Bearer` with the token. The answer's status, `Content-Type` and body come back; a redirect is not followed. `503` for a manifest that fails its checks, a token that cannot be read, or nothing listening. |
-| `GET /api/tab-events/<id>/<backend>/<path>` | SSE. Polls that path with the token every 10 s while the page listens: `view` with the body, or `view-error` with why there is none. |
+| `GET /api/tab-events/<id>/<backend>/<path>` | SSE. Polls that path with the token every 10 s while the page listens: `view` with the body, or `view-error` with why there is none. A tab opens it through `window.embarchStream(() => new EventSource(…))`, or a page kept for Back holds the connection. |

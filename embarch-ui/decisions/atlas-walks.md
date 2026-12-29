@@ -4,7 +4,7 @@
 
 What the tab lights when something is selected, and how it styles an edge, now that `embarch-atlas` serves `graph.json` as a view of its claims ([embarch-atlas/design/claims.md](../../history/archive/atlas/claims.md)). Decision 52 stands and is carried further: the tab draws what the atlas wrote and decides nothing, a walk included.
 
-Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md).
+Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas-map.md](../spec/atlas-map.md).
 
 ### 139 — The tab walks nothing: a selection lights the walks the atlas served, and an edge takes its predicate's style
 

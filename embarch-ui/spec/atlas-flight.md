@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-12-12.
 
-Split verbatim from [atlas.md](atlas.md), which keeps what the tab draws and its keys. Why: [decisions/atlas-flight.md](../decisions/atlas-flight.md) (136). Its link parameter `flight=`: [atlas.md](atlas.md#a-link-into-the-tab). Tested in `tests/browser/drive_atlas_flight.py`, listed with the rest in [atlas.md](atlas.md#verified).
+Split verbatim from [atlas-map.md](atlas-map.md), which keeps what the tab draws and its keys. Why: [decisions/atlas-flight.md](../decisions/atlas-flight.md) (136). Its link parameter `flight=`: [atlas-map.md](atlas-map.md#a-link-into-the-tab). Tested in `tests/browser/drive_atlas_flight.py`, listed with the rest in [atlas-map.md](atlas-map.md#verified).
 
 ## Work in flight
 

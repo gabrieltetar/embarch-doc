@@ -4,7 +4,7 @@
 
 What the tab draws once the atlas lays the firmware planes ([embarch-atlas/design/firmware-planes.md](../../history/archive/atlas/firmware-planes.md)), and the first-screen rules set on the floor under them in the same pass ([map.md](../../history/archive/atlas/map.md)). Split by mission from [atlas-tab.md](atlas-tab.md), whose decisions stand here, 52 first: the tab draws what the atlas wrote and decides nothing.
 
-Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas.md](../spec/atlas.md).
+Index: [../decisions.md](../decisions.md). Current truth: [../spec/atlas-map.md](../spec/atlas-map.md).
 
 ### 129 — The first screen names before it tags
 
