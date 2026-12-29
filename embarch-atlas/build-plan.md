@@ -114,7 +114,7 @@
 
 ## 6. Paid runs
 
-None is started. Each waits for the owner's yes on the cost its dry run prints. On record: the search's confirm rounds cost $340 and $210, its vault run $81 for 1,120 runs. The confirm questions have judged this design in two rounds, so E3 measures 1.0 against known questions, not unseen ones.
+None is started. None needs the owner's yes on its cost: the budget is 85 % of the weekly limit (owner, 2026-12-28), and the cost is reported afterwards. On record: the search's confirm rounds cost $340 and $210, its vault run $81 for 1,120 runs. The confirm questions have judged this design in two rounds, so E3 measures 1.0 against known questions, not unseen ones.
 
 | Run | When | What | Decides |
 |---|---|---|---|
@@ -138,5 +138,5 @@ None is started. Each waits for the owner's yes on the cost its dry run prints. 
 3. **Bare CMSIS is a binding**; the spec names it.
 4. **The atlas keeps its git-excluded folder** in the firmware repository; the spec says so.
 5. **The UI, build and update designs thaw** after E2.
-6. **1.0 is scored on the confirm questions**, run once more at E3. There is no second set. The cost still goes to the owner first.
+6. **1.0 is scored on the confirm questions**, run once more at E3. There is no second set.
 7. **A signal crosses a part with an enable pin**, and the answer prints the condition.
