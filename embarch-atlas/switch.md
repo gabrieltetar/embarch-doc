@@ -5,8 +5,8 @@
 ## Before
 
 - E3's gates are green, or the owner has decided on the red one ([build-plan.md](build-plan.md) §8).
-- **The Atlas tab's browser half is not on a branch.** `embarch-ui` `atlas-1.0-p10-ui` holds the server half only, so after the switch the tab still draws 0.x's `graph.json`, which no 1.0 command renews. The owner waits for it or accepts that.
-- `atlas-1.0-p12-switch` is joined to `atlas-1.0` in `embarch-atlas`. Here it already contains `atlas-1.0-p10-chat`.
+- The Atlas tab's new pages are on `atlas-1.0-p10-ui` and open by default; the old map stays behind a button until the owner lets it go.
+- `atlas-1.0-p12-switch` is joined to `atlas-1.0` in `embarch-atlas`. Here `atlas-1.0-p10-ui-docs` holds it, and `atlas-1.0-p10-chat`.
 - Close every Claude session: `embarch-atlas` on `PATH` runs from the checkout, so it changes as soon as `main` moves.
 
 ## Switch
@@ -19,7 +19,7 @@
 3. **`embarch-atlas`**: `git switch main && git merge --squash origin/atlas-1.0 && git commit`. Check: `git diff HEAD origin/atlas-1.0` is empty. Then `./install.py`, once per Claude login (`CLAUDE_CONFIG_DIR=<login> ./install.py`). Check: `./install.py --check` says `current`, and `.venv/bin/pytest -q` is green but for the known `test_dtprops` failure. Then `git push`.
 4. **`embarch-ui`**: as step 2 with `origin/atlas-1.0-p10-ui` and `embarch-ui`, then `systemctl --user restart embarch-ui`. Check: the Atlas tab opens.
 5. **`embarch-chat`**: `git switch main && git merge --ff-only origin/atlas-1.0-p10-chat && npm test && git push && ./reinstall.sh`, then reload the VS Code window. Check: a chat opens, with no line that the atlas is older than 1.0.
-6. **`embarch-doc`**: `git switch main && git merge --ff-only origin/atlas-1.0-p12-switch && python3 scripts/check-docs.py && git push`.
+6. **`embarch-doc`**: `git switch main && git merge --ff-only origin/atlas-1.0-p10-ui-docs && python3 scripts/check-docs.py && git push`.
 7. **Each firmware project**, in its main checkout:
    - `tar -C embarch/atlas --exclude=./states --exclude=./worktrees --exclude=./atlases -czf ~/atlas-0x/$(basename $PWD).tgz .` The first load translates again each board an older translator made, and writes over its files in `boards/`.
    - `cat embarch/atlas/waivers.json`, where there is one: 1.0 does not read 0.x's waivers, so the engineer gives those that still matter again (`embarch-atlas relay waive`).
