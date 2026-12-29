@@ -125,7 +125,7 @@ Faults to fix in A3 (the first two seen on the sample, the others read in the co
 
 **Order.** A1's schema and sample replies come first, alone. Then A1's code, A2, A3, U1, U2, U3 and C2 run in parallel on those samples. C1 follows A2; X1 is last. P12 removes the `graph` and `refs` verbs.
 
-**Try first, untested**: that the chat's stream carries the label hook's line (else the hook also writes it beside the session's ledger); that "ask" shows a card in every permission mode.
+**Tried first, both hold** ([chat decision 127](../embarch-chat/decisions/readouts.md)): the chat's stream carries the label hook's line, and "ask" shows a card in every permission mode; auto mode is still to be seen with the API's own safety check.
 
 ## 7. The owner's questions
 

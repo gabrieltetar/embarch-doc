@@ -1,1 +1,1 @@
-| The 💡 linker offers the atlas's datasheet and spec sections (`embarch-atlas refs`), gated by cue words or a part name, written as a citation head | Built, not installed — **tested on a fake `embarch-atlas` only; not seen against a real atlas** | unit | 114 |
+| The 💡 linker offers the atlas's facts by name (`embarch-atlas names`), gated by cue words or a part name, written as the address, its name and its page | Built, not installed — **seen on the atlas's made-up store only** | unit | 114 |
