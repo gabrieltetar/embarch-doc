@@ -105,7 +105,7 @@
 1. The server records what each reply printed: addresses, pages, provenance, freshness. The reply's footer carries the record's id.
 2. A hook after each atlas call adds that record to the session's ledger. The server cannot: it is never told the session.
 3. A hook at the end of the turn finds the addresses and pages in the final message and calls `label.py`. The engineer sees one line: label, stale files, and any cite never printed.
-4. The rule is the spec's: the weakest cited row, if every cite was printed; else `llm-unverified`. A walk hop with no row takes its walk's weakest row. No cite, or no ledger, gives `llm-unverified`. No atlas call, no line.
+4. The rule is the spec's: the weakest cited row, if every cite was printed and the cited rows say what the answer says; else `llm-unverified`. Every number, name and word that carries the answer must stand in a cited row (`support.py`). The check is lexical, so the wrong item taken from the right row still passes. An "unknown" or "the sources don't say" answer is always `llm-unverified` (owner, 2026-12-29). A walk hop with no row takes its walk's weakest row. No cite, or no ledger, gives `llm-unverified`. No atlas call, no line.
 5. The harness runs `label.py` on transcripts, so D6 measures what engineers see.
 
 **Tests**: cites printed, not printed and mixed; page cites; a subagent's lookup; two sessions at once; a resumed one. **Try first**: that the after-call hook receives the reply's text. The documentation gives hooks a session id, the last message and a line shown to the user; I tested none of it.

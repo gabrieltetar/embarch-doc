@@ -22,7 +22,7 @@ Six planes:
 **Records in their stores are the truth**; everything else is an index rebuilt from them, byte-identical. Every relation is a claim (§2) with its sources, provenance, and the firmware state, image and configuration it holds for. A derived claim stores its premises and is as trusted as the weakest, as fresh as the stalest.
 
 - Provenance, weakest first: LLM draft (`proposed`), `llm-verified` (a second look passed it), `deterministic`, engineer-confirmed or -declared. No rule asserts from a `proposed` fact. A firmware value comes from build outputs (preprocessor, ELF debug information); one still inferred is `proposed` until confirmed once.
-- **An answer's label is computed by code from its cites, never written by the agent**: the weakest among the cited rows when the atlas printed every cited address or page in that session, else `llm-unverified`.
+- **An answer's label is computed by code from its cites, never written by the agent**: the weakest among the cited rows when the atlas printed every cited address or page in that session and the cited rows say what the answer says, else `llm-unverified`. An answer of "unknown", or that the sources don't say, never gets a trusted label.
 - **The LLM never runs inside the atlas.** A session drafts into a worklist; an uncited claim is refused; the engineer confirms. A missing input is a gap or a question, never a guess.
 - Every fact knows its source's version, so an answer says per fact whether the working tree still agrees.
 - The correction rate per predicate is measured: every engineer correction is logged against its claims.
