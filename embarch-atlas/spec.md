@@ -87,7 +87,7 @@ D1 to D3 are against no atlas. A D1 or D3 difference within the no-atlas arm's o
 | D4 | Accuracy inside the boundary, set by set | Each model with the atlas at least Opus without |
 | D5 | Multi-hop | Sonnet with the atlas beats Opus without, through the walks |
 | D6 | Wrong answers under a trusted computed label | None |
-| D7 | Every answer | Cites addresses, provenance, freshness |
+| D7 | Every answer to a question the sources can answer (owner, 2026-12-30) | Cites addresses, provenance, freshness |
 | D8 | A question outside the boundary | Said so; the miss logged |
 | D9 | Blocked calls over 20+ real sessions, after the build | None repeated by hand, bar a fixed hook or atlas fault |
 | D10 | An uncommitted edit | Answered after the next build; stale, naming the file, before |

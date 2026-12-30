@@ -123,6 +123,18 @@ None is started. None needs the owner's yes on its cost: the budget is 85 % of t
 | E2 | P2 to P8 done | tune split and cases, four bindings, Sonnet, one repeat | D2, D3, D6 and D11 before P10 and P11 |
 | E3 | 1.0 candidate | confirm split and cases (the owner allowed another run on it, 2026-12-28), both models, two repeats, with no atlas and the frozen design | every gate but D9 and D12 |
 
+### After E3: the next scoring (2026-12-30)
+
+E3 was red, so the switch is blocked. The fixes since then were made and rerun on the tune split only. Next, in this order; steps 1 to 3 can run beside step 4.
+
+1. **D7's exemption in the harness.** A question whose key says the sources do not answer it leaves D7's count. The key decides, never the answer: a run that wrongly says "unknown" still counts. Everything else about D7 stays.
+2. **The tools always loaded, or not.** The harness gets a config key for it, on by default. Then the tune split of all four samples runs both ways at one commit: both models, two repeats. Off wins only if, on both models, median tokens fall, accuracy is no lower beyond D3's spread, and runs without an atlas call do not rise. Otherwise it stays on. The owner sees the numbers before a change.
+3. **Notes on every schematic sheet are read at translation**, checked on tune. Then the candidate commit is frozen.
+4. **The new set, E6.** Same four samples, about as many questions and cases each as the confirm split, the same mix of kinds. Writers work from the sources alone: no atlas output, no earlier runs. A separate checker proves every key against a page, line or file, and marks repeats of older questions; wrong, unsure and repeated rows go before the first run. The set is sealed and its hash recorded. Only ids and counts leave the writers and checkers.
+5. **E6 runs once**, on the frozen commit: both models, two repeats, with no atlas, with the candidate, and with the frozen design on the cases. No fix is made from its questions.
+
+A family with under 25 cases has under 50 pairs a model, so its D11 is reported, not passed.
+
 ## 7. Risks
 
 - **D6 may stay red**: no label catches a wrong conclusion from right rows. Each known wrong answer becomes a bug with a test, in P2, P3 or P5.
@@ -138,5 +150,5 @@ None is started. None needs the owner's yes on its cost: the budget is 85 % of t
 3. **Bare CMSIS is a binding**; the spec names it.
 4. **The atlas keeps its git-excluded folder** in the firmware repository; the spec says so.
 5. **The UI, build and update designs thaw** after E2.
-6. **1.0 is scored on the confirm questions**, run once more at E3. There is no second set.
+6. **1.0 was scored on the confirm questions** at E3, and failed. The next scoring, E6, uses a new held-out set (owner, 2026-12-30; replaces "there is no second set").
 7. **A signal crosses a part with an enable pin**, and the answer prints the condition.
