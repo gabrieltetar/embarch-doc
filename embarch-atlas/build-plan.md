@@ -143,9 +143,14 @@ A family with under 25 cases has under 50 pairs a model, so its D11 is reported,
 
 ### After E6: aim at what the models miss (owner, 2027-01-01)
 
-The switch stays blocked. E6 left almost no room to gain accuracy on its questions, but without the atlas the models found only about half of the mismatches in two samples. All work is on the tune split; E6's set is used up and no fix comes from it. In this order:
+The switch stays blocked. E6 left almost no room to gain accuracy on its questions, but without the atlas the models found only 52 % of the mismatches in one sample and 63 % in another. All work is on the tune split; E6's set is used up and no fix comes from it. In this order:
 
-1. **Where the models fail without the atlas**, counted from the stored tune runs, by kind of question and case: mismatches and harder questions first. New tune rows are written only if the stored ones are too few to tell.
+1. **Where the models fail without the atlas**, counted from the stored tune runs, by kind of question and case: mismatches and harder questions first. New tune rows are written only if the stored ones are too few to tell. **Done 2027-01-01**, from the stored case runs and a new no-atlas run of the 96 tune questions; two repeats a model in both.
+   - **Mismatches are where they fail.** Of the 32 tune cases they found 23 of 64 on Sonnet and 33 of 64 on Opus. In 68 of the 72 missed runs the report met none of the required points: the models do not misjudge the mismatch, they hardly ever raise it.
+   - **A design document on one side is the hard kind.** Datasheet, product spec or BOM against the schematic or the firmware: 8 of 42 on Sonnet, 14 of 42 on Opus. All other pairs: 15 and 19 of 22.
+   - **21 cases were missed in at least half of their four runs.** 9 set a value against a datasheet's rule, 5 turn on a part or path that is not there, 3 need the USB standard, 2 the product's or panel's specification, 2 are firmware against itself.
+   - **Questions are near the ceiling.** Right: 166 of 192 on Sonnet, 182 of 192 on Opus. Only 11 of the 96 were missed in at least half of their runs; 4 of those ask what the sources do not say. One run was invalid and counts as missed. Multi-hop is the weak kind on Sonnet, 45 of 56; on Opus it is 54 of 56.
+   - **Picked for step 3: all 32 cases, both arms run anew**, the 21 reported on their own. Rows picked because the no-atlas arm missed them make the atlas look better than it is, so the stored no-atlas runs cannot be the comparison. The atlas was also fixed on these cases, so new tune cases of the missed kinds are written beside them, and no fix is made from those before they have run. The 11 questions are too few to gate on, so they are reported.
 2. **Why runs skip the atlas**, on tune: in E6, 52 of 240 runs of one sample never called it. Then a fix, measured on tune.
 3. **Does the atlas gain where the models fail?** Both models, with and without it, on the rows step 1 picked. No gain: stop, and tell the owner.
 4. **New bars, proposed to the owner.** The bars in the spec hold until the owner approves others.
