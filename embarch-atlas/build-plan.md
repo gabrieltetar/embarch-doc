@@ -141,6 +141,16 @@ E3 was red, so the switch is blocked. The fixes since then were made and rerun o
 
 A family with under 25 cases has under 50 pairs a model, so its D11 is reported, not passed.
 
+### After E6: aim at what the models miss (owner, 2027-01-01)
+
+The switch stays blocked. E6 left almost no room to gain accuracy on its questions, but without the atlas the models found only about half of the mismatches in two samples. All work is on the tune split; E6's set is used up and no fix comes from it. In this order:
+
+1. **Where the models fail without the atlas**, counted from the stored tune runs, by kind of question and case: mismatches and harder questions first. New tune rows are written only if the stored ones are too few to tell.
+2. **Why runs skip the atlas**, on tune: in E6, 52 of 240 runs of one sample never called it. Then a fix, measured on tune.
+3. **Does the atlas gain where the models fail?** Both models, with and without it, on the rows step 1 picked. No gain: stop, and tell the owner.
+4. **New bars, proposed to the owner.** The bars in the spec hold until the owner approves others.
+5. **Only then a new sealed set**, written and checked as E6's was, and run once.
+
 ## 7. Risks
 
 - **D6 may stay red**: no label catches a wrong conclusion from right rows. Each known wrong answer becomes a bug with a test, in P2, P3 or P5.
@@ -158,3 +168,4 @@ A family with under 25 cases has under 50 pairs a model, so its D11 is reported,
 5. **The UI, build and update designs thaw** after E2.
 6. **1.0 was scored on the confirm questions** at E3, and failed. The next scoring, E6, used a new held-out set (owner, 2026-12-30; replaces "there is no second set") and failed too (2027-01-01, §6).
 7. **A signal crosses a part with an enable pin**, and the answer prints the condition.
+8. **After the red E6, aim at what the models miss** (2027-01-01, §6): no switch, and no new sealed set before the owner approves the bars.
