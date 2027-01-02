@@ -159,6 +159,8 @@ The switch stays blocked. E6 left almost no room to gain accuracy on its questio
    - **Measured on the two samples the fix touches**, two repeats a model, before and after. Answerable questions with no atlas call: 14 to 1 of 136. Answers that cite an address: 116 to 132 of 136. Right: 186 to 185 of 192. Median tokens: Sonnet 36.9k to 29.7k and 44.3k to 47.3k, Opus 59.5k to 62.8k and 59.3k to 66.2k.
    - **For step 4**: a question about firmware that was never built is outside what the atlas holds, and no hint changes that. Either D7 leaves such questions out, or a new sealed set asks only about built images.
 3. **Does the atlas gain where the models fail?** Both models, with and without it, on the rows step 1 picked. No gain: stop, and tell the owner.
+   - **The rule, fixed before any result.** The new cases decide, because the atlas was fixed on the 32 stored ones; those are reported beside them, and so are the 21. *Gain*: on the new cases the atlas arm finds more on each model, and a permutation test over the cases, both models together, gives p of 0.05 or less, one-sided. *No gain*: over both models together it finds no more than the other arm. Anything between is reported as unclear, and the owner decides.
+   - Each new case is proved by a second agent before it runs; wrong, unsure and repeated ones are dropped. Writers and checkers see nothing the atlas made, and the session that runs the cases learns only counts and ids until they have run.
 4. **New bars, proposed to the owner.** The bars in the spec hold until the owner approves others.
 5. **Only then a new sealed set**, written and checked as E6's was, and run once.
 
